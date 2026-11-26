@@ -30,16 +30,43 @@ filesystem access.
 | `GOOS=js GOARCH=wasm CGO_ENABLED=0 go build` | succeeds |
 | cgo packages reachable from the spike | none |
 | `node wasm_exec_node.js dist/wasmspike.wasm` | prints the full report: 3 sections, 5 headers, table cells |
-| size | 5,784,946 B raw / 1,587,695 B gzip |
+| size | 5,785,064 B raw / 1,587,796 B gzip |
 | two builds byte-compare | identical |
 
-The size figure is a spike, not a budget: it includes docxgo and the embedded
-fixture. S4 owns the real budget.
+Measured value. The size is **not an acceptance threshold**: it moves with the
+build inputs (Go toolchain, embedded fixture, module graph) and the measurement
+is only meaningful next to the commit that produced it. The wasm binary also
+embeds Go's VCS stamp, so the figure below is from a **clean** checkout; an
+uncommitted tree reports a few bytes more (5,785,070 B raw measured dirty).
 
-## Gaps that S2 must close
+| Measurement | Toolchain | Commit | raw | gzip |
+|---|---|---|---|---|
+| this line | Go 1.26.7 | S2 tip, clean tree | 5,785,064 B | 1,587,796 B |
+| S1 audit | Go 1.26.7 | `8328d05` | 5,785,064 B | 1,587,800 B |
+
+The few-byte gzip difference between the two measured runs is build-input
+noise, not a regression. The figure is a spike size, not a budget: it includes
+docxgo and the embedded fixture. S4 owns the real budget.
+
+## Gaps S2 closes with `internal/docx`
 
 The adapter exposes each gap as an interface and a test that fails if docxgo
-ever grows the feature, so the plan cannot silently drift.
+ever grows the feature, so the plan cannot silently drift. S2 answers them with
+`internal/docx`, a cgo-free reader (`archive/zip` + `encoding/xml`) whose text
+extraction matches python-docx 1.2.0 paragraph for paragraph
+(`internal/docx/testdata/parity.json`, generated from the oracle's own
+python-docx and asserted by `TestParagraphParity`).
+
+| Gap | S2 answer |
+|---|---|
+| numbering definitions | `docx.Numbering` parses `num -> abstractNum -> lvl -> start/lvlText`; `Document.Numbering.Start(numId, ilvl)` feeds the loader's display-number state machine (`[0001]` / `1.`), and `Level()` exposes `lvlText` for the TW `0001/0109` form |
+| tracked changes | `Document.Revisions` records every `w:ins` / `w:del` with id/author/date; `HasTrackedChanges` is the oracle's flag |
+| ZIP / XML limits | `Limits` bounds entries, per-part and total uncompressed bytes, XML depth and node count, and the paragraph count; `TestResourceLimits` exercises each bound |
+| header inheritance | `Section.HeaderRefs` distinguishes "no reference" from "empty header", and `HeaderTextResolved` applies ECMA-376 §17.10.5 inheritance (`HeaderTextDirect` stays for python-docx parity) |
+
+Table paragraphs are read (`Document.TableParagraphs`) but excluded from
+`Document.Paragraphs`, exactly like python-docx: a claim typed into a table is
+therefore not analysed, which is the frozen `us_table.docx` behaviour.
 
 | Gap | Evidence | Seam |
 |---|---|---|

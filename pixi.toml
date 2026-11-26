@@ -27,14 +27,16 @@ snowballstemmer = "==2.2.0"
 click = ">=8.1,<9"
 
 [tasks]
-test = { cmd = "go test ./...", description = "Run the Go test suite (contract, jsonenc, regexcompat, spike)" }
+test = { cmd = "go test ./...", description = "Run the Go test suite (contract, jsonenc, docx, parser, rules, report)" }
 vet = { cmd = "go vet ./...", description = "Static checks" }
 docs = { cmd = "go doc ./internal/contract", description = "Print the frozen ReportData contract" }
 "wasm:build" = { cmd = "bash scripts/build-wasm.sh", description = "Build the wasm spike and the analysis core for GOOS=js GOARCH=wasm" }
-"oracle:test" = { cmd = "bash scripts/oracle-test.sh", description = "Compare Go contract output against frozen oracle JSON" }
+"oracle:test" = { cmd = "bash scripts/oracle-test.sh", description = "Verify frozen hashes (manifest, fixtures, regex matrix) and Go contract round-trip" }
 "oracle:refresh" = { cmd = "bash scripts/oracle-refresh.sh", description = "Regenerate the oracle from the frozen wheel (requires PATENTLINT_WHEEL)" }
-"regex:harness" = { cmd = "bash scripts/regex-harness.sh", description = "Run the 601x47x3 regex consistency matrix (Python re vs regexp2)" }
+"regex:harness" = { cmd = "bash scripts/regex-harness.sh", description = "Run the 721x47x3 regex consistency matrix (101,661 cases; Python re vs regexp2)" }
 "regex:extract" = { cmd = "bash scripts/regex-extract.sh", description = "Extract the pattern matrix from the frozen wheel" }
+"analyze:diff" = { cmd = "bash scripts/analyze-diff.sh", description = "Re-analyse every US fixture and diff the report bytes against the frozen oracle" }
+coverage = { cmd = "bash scripts/coverage.sh", description = "Report check-emission coverage (live/dead/unregistered keys) vs the 346-key registry" }
 "unicode:report" = { cmd = "bash scripts/unicode-report.sh", description = "Compare Go 1.26 Unicode tables with the CPython 3.12.7 oracle" }
 "order:report" = { cmd = "bash scripts/order-report.sh", description = "Report the emission-order baseline for the frozen fixtures" }
 verify = { cmd = "bash scripts/verify.sh", description = "Run the full S1 acceptance sweep" }
