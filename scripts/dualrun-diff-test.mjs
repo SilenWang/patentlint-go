@@ -12,6 +12,7 @@
    not in this repository. This script therefore exercises the comparator
    contract, not a live Pyodide session; docs/dual-run.md records that boundary. */
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, mkdtempSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname, basename, extname } from "node:path";
@@ -70,6 +71,18 @@ async function main() {
   }
   check("frozen corpus self-compares clean", selfClean === names.length, `${selfClean}/${names.length} reports`);
 
+  // sha256Hex takes report strings as well as bytes. Node hashed a string as
+  // UTF-8 via Buffer.from; keep that byte-identical and (in the browser leg,
+  // see dualrun:web) accept a string at all.
+  const sample = '{"term":"耦接 20.0"}\n';
+  const sampleBytes = new TextEncoder().encode(sample);
+  const expectedSHA = createHash("sha256").update(sample, "utf8").digest("hex");
+  check(
+    "string input hashes as UTF-8 bytes",
+    (await sha256Hex(sample)) === expectedSHA && (await sha256Hex(sampleBytes)) === expectedSHA,
+    expectedSHA,
+  );
+
   // 2. An injected status change is attributed to the same path by both.
   const base = readFileSync(join(EXPECTED, "cn_ok.json"), "utf8");
   const mutated = base.replace('"status":"verify"', '"status":"pass"');
@@ -108,6 +121,11 @@ async function main() {
   // 5. Number spellings stay distinct (pydantic-version regression guard).
   const spelling = compare('{"n":1e16}\n', '{"n":1e+16}\n', []);
   check("number spelling difference is reported", spelling.unclassified.length === 1 && spelling.unclassified[0].path === "n");
+  check(
+    "number spelling keeps the source text",
+    spelling.unclassified[0].left_text === "1e16" && spelling.unclassified[0].right_text === "1e+16",
+    { left: spelling.unclassified[0].left_text, right: spelling.unclassified[0].right_text },
+  );
 
   // 6. Key-order-only differences are reported as a root difference, not hidden.
   const order = compare('{"a":1,"b":2}\n', '{"b":2,"a":1}\n', []);

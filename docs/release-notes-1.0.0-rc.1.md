@@ -66,8 +66,12 @@ All errors are structured and leave the app usable for the next file.
 - **Display text can differ off-corpus.** Some locative phrases keep a verb
   fragment in the element name (KD-002); findings, claims and counts are
   unaffected.
-- **In-browser Python comparison is unverified end-to-end** in this environment
-  (KD-004); use the command-line dual run when you have the wheel.
+- **In-browser Python comparison works but reports 5 numeric spelling
+  differences.** `effective_weight` comes back as `20.0` from Python and `20`
+  after the Go report is re-serialised, so the comparator lists five
+  `…effective_weight` fields as unclassified rather than hiding them (KD-004).
+  The same comparison needs the wheel under its PEP 427 name; a renamed file is
+  refused with `python_wheel_name_invalid`.
 
 ## Licence
 

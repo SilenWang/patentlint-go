@@ -51,7 +51,8 @@ See `docs/known-differences.md`. The user-visible ones:
   2026-11-26 (SIL-1025 comment `01a2186a-0f26-7590-84d7-171757af03e2`); see
   `docs/m8-gate.md`. Later threshold changes are new M8 versions.
 - Peak memory is not measured; the gate proves no per-run leak.
-- The in-browser Pyodide leg is not exercised end-to-end in this environment
-  (KD-004); the build-layer dual run is.
+- The in-browser Pyodide leg runs end-to-end, but reports 5 `effective_weight`
+  number-spelling differences (`20.0` vs `20`) as unclassified (KD-004). The
+  wheel must keep its PEP 427 filename.
 - No real customer drafts in the corpus (KD-006).
 - Non-UTF-8 CNIPA XML is rejected as `xml_malformed` (KD-007).

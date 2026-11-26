@@ -128,7 +128,15 @@ export function parse(text) {
 
 const isObject = (v) => v && typeof v === "object" && v.map instanceof Map;
 const isArray = (v) => v && typeof v === "object" && Array.isArray(v.arr);
+const isNumber = (v) => v && v[NUMBER] !== undefined;
 const isScalar = (v) => !isObject(v) && !isArray(v);
+
+function scalarText(v) {
+  if (isNumber(v)) return v[NUMBER];
+  if (v.null) return "null";
+  if (v.bool !== undefined) return String(v.bool);
+  return String(v.str);
+}
 
 function scalarEqual(a, b) {
   if (a[NUMBER] !== undefined && b[NUMBER] !== undefined) return a[NUMBER] === b[NUMBER];
@@ -183,7 +191,15 @@ export function walk(path, left, right, out) {
     return;
   }
   if (!scalarEqual(left, right)) {
-    out.push({ path: rootPath(path), kind: KIND.CHANGED, left: scalarJSON(left), right: scalarJSON(right) });
+    const diff = { path: rootPath(path), kind: KIND.CHANGED, left: scalarJSON(left), right: scalarJSON(right) };
+    // Keep the source spelling for numbers: `20.0` vs `20` is a real
+    // difference for a pydantic-version regression, but JSON.stringify would
+    // render both as `20` and the UI would look self-contradictory.
+    if (isNumber(left) || isNumber(right)) {
+      diff.left_text = scalarText(left);
+      diff.right_text = scalarText(right);
+    }
+    out.push(diff);
   }
 }
 
@@ -285,8 +301,17 @@ export function compare(leftText, rightText, whitelist = [], hashes = {}) {
   return result;
 }
 
-/** Hex SHA-256 of bytes, using WebCrypto or Node's crypto. */
-export async function sha256Hex(bytes) {
+/**
+ * Hex SHA-256, using WebCrypto or Node's crypto.
+ *
+ * Accepts bytes or a string. Strings are UTF-8 encoded first because
+ * `crypto.subtle.digest` rejects a string outright in the browser
+ * (`The provided value is not of type '(ArrayBuffer or ArrayBufferView)'`).
+ * Node already hashed a string as UTF-8 via `Buffer.from`, so this keeps both
+ * runtimes on the same bytes.
+ */
+export async function sha256Hex(input) {
+  const bytes = typeof input === "string" ? new TextEncoder().encode(input) : input;
   const nodeCrypto = globalThis.process && globalThis.process.versions && globalThis.process.versions.node
     ? await import("node:crypto")
     : null;

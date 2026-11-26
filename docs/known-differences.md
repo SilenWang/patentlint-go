@@ -55,25 +55,43 @@ hides one.
 - **Direction:** matches the reference by construction; listed so a reviewer
   does not read the matrix count as a defect.
 
-## KD-004 — in-browser Pyodide dual run is not exercised end-to-end here
+## KD-004 — browser dual run works; numeric spelling is reported as a difference
 
-- **Status:** open — environment limitation, not a code gap.
-- **Why:** the Python reference is a PolyForm-Strict wheel that is deliberately
-  not in this repository, and Pyodide must be able to install the pinned
-  `pydantic==2.10.5` / `python-docx==1.2.0` into its own environment. Neither
-  could be verified in the S5 build environment.
-- **What is verified:** the comparator agrees with the Go implementation on the
-  whole frozen corpus, attributes injected differences to the same paths, and
-  refuses unsigned whitelist entries (`pixi run dualrun:diff`, 11/11). The UI is
-  present, off by default and fails closed with `pyodide_not_configured` /
-  `pyodide_load_failed` (`pixi run dualrun:web`).
-- **Residual risk:** a Pyodide environment whose pydantic wheels differ could
-  report float-spelling differences (`1e16` vs `1e+16`); the comparator reports
-  them as `n` differences instead of hiding them, which is the intended
-  behaviour.
-- **Mitigation:** byte-level dual-run against the same version is available
-  without a browser wherever the wheel exists: `PATENTLINT_WHEEL=… pixi run oracle:refresh`
-  followed by `pixi run analyze:diff`.
+- **Status:** open — verified browser support boundary, not an environment
+  limitation any more.
+- **Fixed defect (2026-11-27, SIL-1027):** the compare tail passed JSON
+  *strings* to `sha256Hex`, and browser `crypto.subtle.digest` accepts only
+  `ArrayBuffer` / `ArrayBufferView`. Every live dual run therefore failed at
+  the last step with `pyodide_load_failed` + `TypeError: … digest … not of type
+  '(ArrayBuffer or ArrayBufferView)'`. Node's `Buffer.from(string)` hashed the
+  same strings, so `dualrun:diff` never saw it. `sha256Hex` now UTF-8 encodes a
+  string with `TextEncoder`; Node still hashes the identical bytes.
+- **Verified in Chromium (ego-browser, Pyodide 0.27.7, pydantic 2.10.5 /
+  python-docx 1.2.0 from the Pyodide CDN, local
+  `patentlint-1.0.0-py3-none-any.whl`):** `cn_ok`, `us_clean` and `tw_ok` each
+  complete the Python leg and the compare tail, reporting 5 differences each
+  and 0 errors.
+- **Known difference — `effective_weight` spelling:** the five
+  `rubric_grade.section_grades[*].effective_weight` fields arrive as `10.0`,
+  `15.0`, `20.0`, `20.0`, `45.0` from Python and as `10`, `15`, `20`, `20`,
+  `45` after the decoded Go report is re-serialised for comparison. That is a
+  JSON *spelling* difference only: same numeric value, same grade, no change to
+  findings or thresholds. The comparator deliberately keeps number spellings,
+  so it lists them as 5 unclassified differences instead of hiding them; no
+  whitelist entry is signed for them. The browser regression in
+  `pixi run dualrun:web` reproduces exactly this set from the frozen
+  `cn_ok` oracle text.
+- **Wheel filename requirement:** the wheel must keep its PEP 427 name, e.g.
+  `patentlint-1.0.0-py3-none-any.whl`. Renaming it to `patentlint.whl` used to
+  surface micropip's bare `InvalidWheelFilename` traceback; it now returns the
+  structured `python_wheel_name_invalid` error with the expected pattern.
+- **Still not in the harness:** the live Pyodide download/install leg (network,
+  ~10 MB runtime, PolyForm-Strict wheel). The Pyodide-free tail (string hashing
+  + compare) is covered in Chromium with a stub Python output, and the
+  comparator contract against Go is covered by `pixi run dualrun:diff` (13/13).
+- **Mitigation:** byte-level dual run against the same version needs no
+  browser wherever the wheel exists: `PATENTLINT_WHEEL=… pixi run analyze:diff`
+  and `pixi run s5:regression`.
 
 ## KD-005 — peak memory is not measured
 

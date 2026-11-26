@@ -16,6 +16,7 @@
      pyodide_not_configured     no Pyodide URL and no wheel
      pyodide_load_failed        script/lookup failed (offline, blocked CDN)
      python_wheel_missing       no wheel file/URL provided
+     python_wheel_name_invalid  the file name is not PEP 427 (micropip rejects it)
      python_wheel_install_failed
      python_dependency_failed   pydantic/python-docx pins unavailable in Pyodide
      python_analysis_failed     the reference raised on this document
@@ -89,19 +90,58 @@ async function ensurePyodide(indexURL) {
   return state.pyodide;
 }
 
+// PEP 427: {distribution}-{version}(-{build})?-{python tag}-{abi tag}-{platform tag}.whl
+// micropip raises a bare `InvalidWheelFilename` for anything else, which the
+// old code surfaced as an opaque traceback. Validate before installing so the
+// UI can explain the rename.
+const WHEEL_NAME = /^[^-]+-[^-]+(?:-\d[^-]*)?-[^-]+-[^-]+-[^-]+\.whl$/;
+const WHEEL_EXAMPLE = "patentlint-1.0.0-py3-none-any.whl";
+
+export function wheelNameProblem(name) {
+  const value = String(name || "").trim();
+  if (!value) return "the filename is empty";
+  if (!WHEEL_NAME.test(value)) return `"${value}" is not a PEP 427 wheel filename`;
+  return "";
+}
+
+function wheelNameError(name, problem) {
+  return Object.assign(
+    new Error(`Wheel file name must look like "${WHEEL_EXAMPLE}" (${problem}). Rename the file and choose it again; Pyodide's package installer only accepts PEP 427 names.`),
+    {
+      code: "python_wheel_name_invalid",
+      details: { wheelName: String(name || ""), example: WHEEL_EXAMPLE },
+    },
+  );
+}
+
+function nameFromURL(url) {
+  try {
+    const path = new URL(url).pathname;
+    return decodeURIComponent(path.slice(path.lastIndexOf("/") + 1));
+  } catch (error) {
+    return "";
+  }
+}
+
 async function readWheel(options) {
+  let bytes;
+  let name;
   if (options.wheelBytes) {
-    const bytes = options.wheelBytes instanceof Uint8Array
+    bytes = options.wheelBytes instanceof Uint8Array
       ? options.wheelBytes
       : new Uint8Array(options.wheelBytes);
-    return { bytes, name: options.wheelName || "patentlint.whl" };
-  }
-  if (options.wheelUrl) {
+    name = String(options.wheelName || "").trim();
+  } else if (options.wheelUrl) {
     const response = await fetch(options.wheelUrl);
     if (!response.ok) throw Object.assign(new Error(`wheel HTTP ${response.status}`), { code: "python_wheel_missing" });
-    return { bytes: new Uint8Array(await response.arrayBuffer()), name: options.wheelName || "patentlint.whl" };
+    bytes = new Uint8Array(await response.arrayBuffer());
+    name = String(options.wheelName || nameFromURL(options.wheelUrl) || "").trim();
+  } else {
+    throw Object.assign(new Error("no wheel provided"), { code: "python_wheel_missing" });
   }
-  throw Object.assign(new Error("no wheel provided"), { code: "python_wheel_missing" });
+  const problem = wheelNameProblem(name);
+  if (problem) throw wheelNameError(name, problem);
+  return { bytes, name };
 }
 
 async function installWheel(pyodide, wheel, dependencies) {
@@ -149,6 +189,36 @@ async function runPython(pyodide, bytes, filename, jurisdiction) {
 }
 
 /**
+ * Compare a Go report with Python report text: the tail of the dual run,
+ * independent of Pyodide. `run()` calls it after executing the reference, and
+ * the browser regression harness calls it directly with a stub Python output
+ * so the hash + compare path is covered without downloading a ~10 MB runtime.
+ *
+ * @param {object|string} goReport  decoded Go report, or its JSON text
+ * @param {string} pythonText       normalized Python report JSON + newline
+ * @param {Array} [whitelist]
+ */
+export async function compareReports(goReport, pythonText, whitelist = []) {
+  const goText = typeof goReport === "string" ? goReport : JSON.stringify(goReport) + "\n";
+  const rightText = String(pythonText);
+  const leftSha = await sha256Hex(goText);
+  const rightSha = await sha256Hex(rightText);
+  const result = compare(goText, rightText, whitelist || [], {
+    leftSha256: leftSha,
+    rightSha256: rightSha,
+  });
+  return {
+    identical: result.identical,
+    byteIdentical: leftSha === rightSha,
+    left_sha256: leftSha,
+    right_sha256: rightSha,
+    differences: result.differences,
+    whitelisted: result.whitelisted,
+    unclassified: result.unclassified,
+  };
+}
+
+/**
  * Run the reference implementation in Pyodide and compare it with a Go report.
  * @param {{goReport: object, bytes: ArrayBuffer|Uint8Array, filename: string,
  *          jurisdiction: string, pyodideIndexURL?: string, wheelBytes?: ArrayBuffer,
@@ -164,6 +234,15 @@ export async function run(options) {
       "Dual-run needs a Pyodide URL and PatentLint's own wheel. Neither ships with this app; see docs/dual-run.md.",
       { pyodideIndexURL: indexURL || null, wheel: hasWheel });
   }
+  // Fail on an uninstallable name before loading Pyodide (network + ~10 MB).
+  const declaredName = String(options.wheelName || "").trim();
+  if (declaredName) {
+    const problem = wheelNameProblem(declaredName);
+    if (problem) {
+      const error = wheelNameError(declaredName, problem);
+      return fail(error.code, error.message, error.details);
+    }
+  }
   const started = performance.now();
   try {
     const pyodide = await ensurePyodide(indexURL);
@@ -177,24 +256,10 @@ export async function run(options) {
         detail: String(error && error.message || error),
       });
     }
-    // Both sides go through the same JSON text shape: the Go envelope carries
-    // the decoded report, the Python side a normalized string.
-    const goText = JSON.stringify(options.goReport) + "\n";
-    const leftSha = await sha256Hex(goText);
-    const rightSha = await sha256Hex(pythonText);
-    const result = compare(goText, pythonText, options.whitelist || [], {
-      leftSha256: leftSha,
-      rightSha256: rightSha,
-    });
+    const result = await compareReports(options.goReport, pythonText, options.whitelist || []);
     return {
       ok: true,
-      identical: result.identical,
-      byteIdentical: leftSha === rightSha,
-      left_sha256: leftSha,
-      right_sha256: rightSha,
-      differences: result.differences,
-      whitelisted: result.whitelisted,
-      unclassified: result.unclassified,
+      ...result,
       elapsedMs: Math.round(performance.now() - started),
       python: {
         pyodide: pyodide.version || "",
@@ -204,7 +269,7 @@ export async function run(options) {
     };
   } catch (error) {
     const code = (error && error.code) || "pyodide_load_failed";
-    return fail(code, String(error && error.message || error), {});
+    return fail(code, String(error && error.message || error), (error && error.details) || {});
   }
 }
 
@@ -239,6 +304,13 @@ function short(value) {
   const text = typeof value === "string" ? value : JSON.stringify(value);
   if (text === undefined) return "";
   return text.length > 120 ? text.slice(0, 117) + "…" : text;
+}
+
+// Prefer the source spelling when reportdiff kept it (numbers: `20.0` vs `20`).
+function diffText(diff, side) {
+  const raw = side === "left" ? diff.left_text : diff.right_text;
+  if (raw !== undefined) return short(String(raw));
+  return short(side === "left" ? diff.left : diff.right);
 }
 
 function showError(error) {
@@ -280,8 +352,8 @@ function renderResult(result) {
       row.append(
         el("td", "mono", diff.path),
         el("td", "", diff.kind),
-        el("td", "mono", short(diff.left)),
-        el("td", "mono", short(diff.right)),
+        el("td", "mono", diffText(diff, "left")),
+        el("td", "mono", diffText(diff, "right")),
         el("td", whitelisted ? "chip chip-pass" : "chip chip-review", whitelisted ? "signed" : "unclassified"),
       );
       body.append(row);

@@ -788,6 +788,15 @@
         jurisdiction: opts.jurisdiction || (state.meta && state.meta.jurisdiction) || state.detectedJurisdiction || "US",
       }));
     },
+    // The Pyodide-free tail of the dual run (hash + compare). The browser
+    // regression harness uses it with a stub Python output so the string-hash
+    // path is exercised even when Pyodide/wheel are unavailable.
+    dualRunCompare: async (goReport, pythonText, whitelist) => {
+      const mod = await import("/dualrun.js");
+      const report = goReport || state.report;
+      if (!report) return { ok: false, error: { code: "go_report_missing", message: "Analyze a document first." } };
+      return { ok: true, ...(await mod.compareReports(report, pythonText, whitelist || [])) };
+    },
     state: () => ({
       ready: !!core && !!core.build,
       build: core ? core.build : "",

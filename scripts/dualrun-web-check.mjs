@@ -3,15 +3,22 @@
 
    Proves the optional Python-reference view is present, off by default, and
    fails closed with a structured code when Pyodide or the wheel is missing.
-   A live Pyodide comparison needs Pyodide plus PatentLint's PolyForm-Strict
-   wheel; neither is bundled, so this harness deliberately stops at the
-   boundary and records it (see docs/dual-run.md).
+   It also drives the Pyodide-free tail of the dual run (`compareReports`) in
+   Chromium with a stub Python output, so the browser SHA-256 path and the
+   difference report are exercised for real: the regression that the S5 audit
+   missed was `crypto.subtle.digest` rejecting a string only in the browser.
+
+   A live Pyodide session still needs Pyodide plus PatentLint's PolyForm-Strict
+   wheel; neither is bundled, so the network/install leg stops at that boundary
+   (see docs/dual-run.md).
 
      S4_VERSION=s4.0.0 pixi run web:build
      pixi run dualrun:web        # writes docs/evidence/s5/dualrun-web.json
 
-   The comparison itself is covered without a browser by scripts/dualrun-diff-test.mjs. */
+   The comparator contract against the Go implementation is covered without a
+   browser by scripts/dualrun-diff-test.mjs. */
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { launch, sleep } from "./lib/cdp.mjs";
@@ -67,8 +74,82 @@ async function main() {
     check("dual-run panel is present", panel.present && panel.visible, panel);
     check("dual-run is off by default", panel.checked === false && panel.fieldsHidden === true && panel.runDisabled === true, panel);
 
-    // No configuration: structured refusal, not a crash and not a network call.
     const reportJSON = JSON.stringify(envelope.report);
+    const reportSHA = createHash("sha256").update(reportJSON + "\n", "utf8").digest("hex");
+
+    // Regression: the dual-run tail used to pass JSON *strings* to
+    // crypto.subtle.digest, which only accepts bytes in the browser. Node's
+    // Buffer.from(string) hid it. Drive the real hash + compare path in
+    // Chromium with a stub Python output that is byte-identical to the Go
+    // report: this is the step that MUST succeed for a live run to finish.
+    const selfStub = await page.evaluate(`(async () => {
+      const go = ${reportJSON};
+      return window.PatentLint.dualRunCompare(go, JSON.stringify(go) + "\\n");
+    })()`);
+    summary.checks.compare_self = {
+      ok: selfStub.ok,
+      identical: selfStub.identical,
+      byteIdentical: selfStub.byteIdentical,
+      left_sha256: selfStub.left_sha256,
+      right_sha256: selfStub.right_sha256,
+      differences: selfStub.differences && selfStub.differences.length,
+    };
+    check(
+      "browser compare tail hashes UTF-8 strings and completes",
+      selfStub.ok === true && selfStub.identical === true && selfStub.byteIdentical === true &&
+        selfStub.differences.length === 0 && selfStub.left_sha256 === reportSHA &&
+        selfStub.right_sha256 === reportSHA,
+      summary.checks.compare_self,
+    );
+
+    // Stub Python output = the frozen oracle text for the same document. It
+    // carries pydantic's `20.0` spelling while the Go report re-serialised in
+    // the browser carries `20`; the five effective_weight fields must be
+    // reported, not hidden, and never silently absorbed.
+    const oracleText = readFileSync(join(ROOT, "oracle/expected/fixtures/cn_ok.json"), "utf8");
+    const oracleSHA = createHash("sha256").update(oracleText, "utf8").digest("hex");
+    const spellingStub = await page.evaluate(`(async () => {
+      const go = ${reportJSON};
+      return window.PatentLint.dualRunCompare(go, ${JSON.stringify(oracleText)});
+    })()`);
+    summary.checks.compare_number_spelling = {
+      ok: spellingStub.ok,
+      identical: spellingStub.identical,
+      byteIdentical: spellingStub.byteIdentical,
+      left_sha256: spellingStub.left_sha256,
+      right_sha256: spellingStub.right_sha256,
+      unclassified: spellingStub.unclassified.length,
+      paths: spellingStub.unclassified.map((d) => d.path),
+    };
+    check(
+      "number-spelling differences reach the difference report",
+      spellingStub.ok === true && spellingStub.identical === false && spellingStub.byteIdentical === false &&
+        spellingStub.unclassified.length === 5 &&
+        spellingStub.unclassified.every((d) => /\.effective_weight$/.test(d.path)) &&
+        spellingStub.left_sha256 === reportSHA && spellingStub.right_sha256 === oracleSHA,
+      summary.checks.compare_number_spelling,
+    );
+
+    // micropip rejects non-PEP-427 names with an opaque traceback; the UI must
+    // return a structured, actionable error instead.
+    const badWheelName = await page.evaluate(`(() => {
+      const bin = atob(${JSON.stringify(cnOk)});
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return window.PatentLint.dualRun({
+        goReport: ${reportJSON}, bytes: bytes.buffer, filename: "cn_ok.docx", jurisdiction: "CN",
+        pyodideIndexURL: "http://127.0.0.1:45999/pyodide/", wheelBytes: new Uint8Array(16), wheelName: "patentlint.whl",
+      });
+    })()`);
+    summary.checks.bad_wheel_name = badWheelName;
+    check(
+      "non-PEP-427 wheel name is a structured error",
+      badWheelName.ok === false && badWheelName.error.code === "python_wheel_name_invalid" &&
+        /patentlint-1\.0\.0-py3-none-any\.whl/.test(badWheelName.error.message),
+      badWheelName.error,
+    );
+
+    // No configuration: structured refusal, not a crash and not a network call.
     const notConfigured = await page.evaluate(`(() => {
       const bin = atob(${JSON.stringify(cnOk)});
       const bytes = new Uint8Array(bin.length);
@@ -86,7 +167,7 @@ async function main() {
       const wheel = new Uint8Array(1024);
       return window.PatentLint.dualRun({
         goReport: ${reportJSON}, bytes: bytes.buffer, filename: "cn_ok.docx", jurisdiction: "CN",
-        pyodideIndexURL: "http://127.0.0.1:45999/pyodide/", wheelBytes: wheel, wheelName: "patentlint.whl",
+        pyodideIndexURL: "http://127.0.0.1:45999/pyodide/", wheelBytes: wheel, wheelName: "patentlint-1.0.0-py3-none-any.whl",
       });
     })()`);
     summary.checks.load_failed = loadFailed;

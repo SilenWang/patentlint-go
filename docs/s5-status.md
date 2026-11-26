@@ -9,8 +9,8 @@ corpus is still byte-identical.
 
 | Deliverable | Where | Evidence |
 |---|---|---|
-| Dual-run comparator (Go + browser) | `internal/reportdiff`, `cmd/reportdiff`, `web/lib/reportdiff.js` | `pixi run dualrun:diff` — 11/11 |
-| Pyodide dual-run switch, difference report | `web/dualrun.js`, `index.html`, `window.PatentLint.dualRun` | `pixi run dualrun:web` — 8/8 |
+| Dual-run comparator (Go + browser) | `internal/reportdiff`, `cmd/reportdiff`, `web/lib/reportdiff.js` | `pixi run dualrun:diff` — 13/13 |
+| Pyodide dual-run switch, difference report | `web/dualrun.js`, `index.html`, `window.PatentLint.dualRun` | `pixi run dualrun:web` — 11/11 |
 | Full-corpus regression + attribution | `cmd/s5report` | `pixi run s5:regression` → `docs/evidence/s5/regression.json` |
 | Off-corpus locative matrix | `internal/locativematrix`, `cmd/locative` | `pixi run s5:locative` → `docs/evidence/s5/locative-matrix.json` |
 | Whitelist with signatures | `docs/whitelist.json`, `docs/whitelist.md` | empty and signed-rule enforced by both comparators |
@@ -53,11 +53,16 @@ corpus is still byte-identical.
 - `dualrun:diff`: 23/23 reports self-compare clean; injected difference
   attributed to the same path by JS and Go (`claims_checks[13].status`);
   unsigned whitelist refused by both; number spelling and key-order-only
-  changes reported. 11/11 checks.
-- `dualrun:web`: panel present, off by default, `pyodide_not_configured` and
-  `pyodide_load_failed` structured, analyzer usable afterwards, no unexpected
-  console errors. 8/8 checks.
-- Live Pyodide execution is not part of the harness (KD-004).
+  changes reported. 13/13 checks.
+- `dualrun:web`: panel present, off by default, `pyodide_not_configured`,
+  `pyodide_load_failed` and `python_wheel_name_invalid` structured, analyzer
+  usable afterwards, no unexpected console errors. The Pyodide-free compare
+  tail also runs in Chromium: a byte-identical stub yields `identical`, and the
+  frozen `cn_ok` oracle text yields the 5 expected `effective_weight` spelling
+  differences. 11/11 checks.
+- A live Pyodide run is not part of the harness (KD-004); it was exercised
+  manually in ego-browser: `cn_ok` / `us_clean` / `tw_ok` complete and report
+  the same 5 spelling differences, 0 errors.
 
 ### Incident drill (`s5:drill`)
 
