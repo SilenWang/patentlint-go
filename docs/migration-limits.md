@@ -70,7 +70,8 @@ frozen corpus is byte-identical.
 
 - Single maintainer surface: the release checklist in `docs/runbook.md` is the
   contract for publishing.
-- The M8 gate is provisional until the product owner confirms numbers, device
-  and network profile; a final release cannot be signed before that.
+- **M8 v1** was approved by Sylens Wong on 2026-11-26 (SIL-1025 comment
+  `01a2186a-0f26-7590-84d7-171757af03e2`): the S4 thresholds and profile,
+  unchanged. A later change is a new M8 version (`docs/m8-gate.md`).
 - The service worker keeps one previous release. Rolling back two versions
   requires re-uploading the older artifacts.

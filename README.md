@@ -12,7 +12,7 @@ signed whitelist, an optional in-browser Pyodide comparison, licences/NOTICE,
 known-difference and runbook docs, and the `1.0.0-rc.1` release candidate.
 Analysis behaviour is unchanged (`pixi run analyze:diff` → 27/27). See
 `docs/s5-status.md` for the S5 evidence, `docs/s4-status.md` for the browser
-contract, and `docs/m8-gate.md` for the still-provisional performance gate.
+contract, and `docs/m8-gate.md` for the approved M8 v1 performance gate.
 
 ## Status
 
@@ -36,7 +36,7 @@ contract, and `docs/m8-gate.md` for the still-provisional performance gate.
 | Browser worker protocol, 16 MiB cap, timeout/cancel, structured errors | done (S4) | `internal/wasmapi`, `pixi run web:test` |
 | Offline PWA: manifest, versioned SW caches, update + failed-install safety, independent rollback | done (S4) | `web/`, `pixi run web:update-check`, `pixi run web:rollback-check` |
 | Lazy print/PDF package (9,320 B, system CJK fonts) | done (S4) | `web/pdf/report.js`, `docs/evidence/s4/pdf-print-view.png` |
-| Low-end bounds and browser evidence | done (S4, gate provisional) | `docs/evidence/s4/evidence.json`, `docs/m8-gate.md` |
+| Low-end bounds and browser evidence | done (S4; M8 v1 approved 2026-11-26) | `docs/evidence/s4/evidence.json`, `docs/m8-gate.md` |
 | Dual-run comparator (Go + browser) and difference attribution | done (S5) | `internal/reportdiff`, `web/lib/reportdiff.js`, `pixi run dualrun:diff` — 11/11 |
 | Optional Pyodide comparison, off by default, fails closed | done (S5) | `web/dualrun.js`, `pixi run dualrun:web` — 8/8 |
 | Corpus-wide regression + attribution report | done (S5) | `pixi run s5:regression` → `docs/evidence/s5/regression.json` |
@@ -137,8 +137,8 @@ docs/                 contract, oracle, regex, compliance and stage status notes
   committed, and only to this private repository.
 - No patent rule is ported in S1. Rule behaviour changes must update the
   oracle and go through a version change, never a migrating refactor.
-- The M8 performance gate is still the S4 proposal (`docs/m8-gate.md`); a final
-  release needs the product owner's confirmed numbers, device and network
-  profile. `1.0.0-rc.1` is measured against the proposal and passes it.
+- **M8 v1** (`docs/m8-gate.md`) was approved by Sylens Wong on 2026-11-26:
+  the S4 table, unchanged. `1.0.0-rc.1` is measured against it and passes every
+  row; changing a threshold is a new M8 version.
 - The optional Pyodide dual run reads the wheel from the user's disk only; see
   `docs/dual-run.md` and KD-004 in `docs/known-differences.md`.

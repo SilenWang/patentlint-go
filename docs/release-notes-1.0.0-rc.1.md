@@ -55,11 +55,11 @@ All errors are structured and leave the app usable for the next file.
 
 ## Known limitations
 
-- **M8 gate is provisional.** The performance table in `docs/m8-gate.md` is the
-  S4 proposal with headroom over measured values; it has not been confirmed by
-  the product owner. This release candidate is measured against it and passes
-  every row, but the final release needs a confirmed threshold, device profile
-  and network profile.
+- **M8 v1 is approved.** Sylens Wong accepted the table in `docs/m8-gate.md`
+  unchanged on 2026-11-26 (SIL-1025 comment
+  `01a2186a-0f26-7590-84d7-171757af03e2`). This release candidate is measured
+  against M8 v1 and passes every row. A later threshold change is a new M8
+  version.
 - **Peak memory is not measured.** Only per-run leak growth is.
 - **Corpus is synthetic.** No real customer drafts are part of the regression;
   see `docs/known-differences.md` KD-006.

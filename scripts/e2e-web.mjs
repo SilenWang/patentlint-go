@@ -23,9 +23,10 @@ const OUT = resolve(ROOT, process.env.S4_EVIDENCE || "docs/evidence/s4");
 const MAX_INPUT = 16 * 1024 * 1024;
 const ANALYSIS_TIMEOUT = 30_000;
 
-// Provisional M8 gate. SIL-1029 does not record numeric thresholds anywhere in
-// the workspace, so these are the proposed values in docs/m8-gate.md and are
-// labelled provisional until the user confirms or replaces them.
+// M8 v1 gate, approved 2026-11-26 by Sylens Wong (SIL-1025 comment
+// 01a2186a-0f26-7590-84d7-171757af03e2). The values are identical to the S4
+// proposal; docs/m8-gate.md is the contract and changing one is a new M8
+// version.
 const M8 = {
   coreGzipBytes: 3 * 1024 * 1024,
   firstLoadBytes: 3.6 * 1024 * 1024,

@@ -128,7 +128,9 @@ previous pair, and the reverse rollback is available.
 
 ## M8 gate
 
-`docs/m8-gate.md` holds the provisional thresholds. The gate is enforced by
-`scripts/e2e-web.mjs` (fails the run on an exceeded value). The numeric table
-still awaits user confirmation; until then, a release may ship as
-`1.0.0-rc.N` with that limitation stated in its notes, not as a final release.
+`docs/m8-gate.md` holds the approved **M8 v1** thresholds (Sylens Wong,
+2026-11-26). The gate is enforced by `scripts/e2e-web.mjs`, which fails the run
+on an exceeded value. Changing a threshold, the device profile or the network
+profile is a **new M8 version**: get the owner's decision, update the constant
+block and the table in one commit, and re-run `pixi run web:test` (see Change
+control in `docs/m8-gate.md`).
