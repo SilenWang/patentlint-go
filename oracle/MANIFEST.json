@@ -1,0 +1,212 @@
+{
+ "schema": 1,
+ "wheel": {
+  "name": "patentlint-1.0.0-py3-none-any.whl",
+  "sha256": "a2d9d43e1303d07f5edecd18659a52c6241b3a11cd920fd2e0e5b656b4f1e8da",
+  "vendored": false,
+  "reason": "PolyForm-Strict-1.0.0 prohibits redistribution; see docs/compliance.md"
+ },
+ "toolchain": {
+  "python": "3.12.7",
+  "pydantic": "2.10.5",
+  "python-docx": "1.2.0",
+  "snowballstemmer": "2.2.0",
+  "go": "go version go1.26.7 linux/amd64",
+  "node": "v22.23.5"
+ },
+ "fixtures": [
+  {
+   "name": "cn_cycle.docx",
+   "sha256": "1f23af59159e10d5a2a484c6f73f213dd749a49d16eeee3718d7d19987a7e3c9",
+   "bytes": 37008
+  },
+  {
+   "name": "cn_ok.docx",
+   "sha256": "1630d903526657536da228a1a5b905099c5ab798eeddbaac5d24170fe6031944",
+   "bytes": 36985
+  },
+  {
+   "name": "cn_unclear.docx",
+   "sha256": "113e207e697af9ca60d27be461a4ee2bb276fee4cf2df2c828ba7bb6ab2112c5",
+   "bytes": 37003
+  },
+  {
+   "name": "empty.docx",
+   "sha256": "dc91ebd54b9c3ff88fd15543c1fb1a709bbe535fa462002db3b1ee6ea028d393",
+   "bytes": 36585
+  },
+  {
+   "name": "epc_cycle.docx",
+   "sha256": "985bb0d210d34beee1200f2adcf3c0ad7af46ee278818bb409e4bead83fa3dbd",
+   "bytes": 36878
+  },
+  {
+   "name": "epc_min.docx",
+   "sha256": "f7b5661887af9e5551ed8cf0b19be60e4e62e67651ac71720ff0b9e6d3b01cbb",
+   "bytes": 36898
+  },
+  {
+   "name": "epc_xref.docx",
+   "sha256": "efd658dc8d8e343998599a42d39db54accdb38039a35952b0d6fda6d19925978",
+   "bytes": 36908
+  },
+  {
+   "name": "tw_cycle.docx",
+   "sha256": "fbed25deecc22d682e43c0d0fb2ef2e2d51197108503ce257ad969648fc546d3",
+   "bytes": 37025
+  },
+  {
+   "name": "tw_cycle2.docx",
+   "sha256": "bcedab5fa4676792e75deb95ae72d9af9bb4fd7691352b99bb95c0dc9c4f8994",
+   "bytes": 37032
+  },
+  {
+   "name": "tw_ok.docx",
+   "sha256": "1bef963f187634b21bcd76ac68c3bd53584db710025aaee9e66a041aabd61e32",
+   "bytes": 37031
+  },
+  {
+   "name": "us_ab.docx",
+   "sha256": "30149dd440bcf8eadb36c910134a1c947355cac0b0a59c486012da3b95d3d176",
+   "bytes": 36879
+  },
+  {
+   "name": "us_big.docx",
+   "sha256": "42f5a0c9d4d0e0bef84c15132955394f98d45ccabdd64f400b9482c0df74dc19",
+   "bytes": 38746
+  },
+  {
+   "name": "us_clean.docx",
+   "sha256": "d5da1b446ebce5868e4bdc49621ad1a351e11c77e54d4c2bd358a78b91404132",
+   "bytes": 37078
+  },
+  {
+   "name": "us_cycle.docx",
+   "sha256": "98a433132933d16e68c06295dfc12a2a366987573be40ba51ed60f1cc1d098f4",
+   "bytes": 36867
+  },
+  {
+   "name": "us_notrans.docx",
+   "sha256": "20073248fd373972f3f8a41eae05f71020d292a8cc0d079ffac6a97c52116b43",
+   "bytes": 36827
+  },
+  {
+   "name": "us_noxref.docx",
+   "sha256": "1641a1a6445bf8c650d5b3a07f9daca3e120cbae028750e12f15d10f32be07e4",
+   "bytes": 36952
+  },
+  {
+   "name": "us_self.docx",
+   "sha256": "c9cd230649a40021ea5930bcf4999fcc1ab2c65fa46fe862e0a896c90f72ee76",
+   "bytes": 36794
+  },
+  {
+   "name": "us_table.docx",
+   "sha256": "4642cc734c7107df7349616b5419c92c2d0e381bb5d92aa0bc827b644d1412e7",
+   "bytes": 36915
+  }
+ ],
+ "expected": [
+  {
+   "path": "oracle/expected/case_index.json",
+   "sha256": "aaac40adfa561d0dcd10d75e85c9b368f63ec6e9221fae9257c6f25614ce59eb",
+   "bytes": 5673
+  },
+  {
+   "path": "oracle/expected/fixtures/cn_ok.json",
+   "sha256": "7780086cd690ddda0c02fddb0bde55ee6590f09f6e19987c5a641f90a64e3fe2",
+   "bytes": 11514
+  },
+  {
+   "path": "oracle/expected/fixtures/cn_unclear.json",
+   "sha256": "d9b1aff8ffb1afd533013231dab26310b19d1d08156cd2eb95ec42fa1d4cbd1a",
+   "bytes": 15637
+  },
+  {
+   "path": "oracle/expected/fixtures/empty.json",
+   "sha256": "659484457fe603f034c207afd97b7114c1cc038565a285edd8d40a62e800317a",
+   "bytes": 8760
+  },
+  {
+   "path": "oracle/expected/fixtures/epc_min.json",
+   "sha256": "4c3b3be8cd612cb5992770285d08fafa14aa61086bcde147cfaf8b4e469d87fd",
+   "bytes": 12092
+  },
+  {
+   "path": "oracle/expected/fixtures/epc_xref.json",
+   "sha256": "6de703f2bfeb09f2fa18c619dc488aad86b6391e37d3c4d6b1f4005b50e4b472",
+   "bytes": 12488
+  },
+  {
+   "path": "oracle/expected/fixtures/tw_cycle.json",
+   "sha256": "32b3fd0b04e5d86320c281bf5fb6881bd4742cffff8ac75c0bc26a61029fd946",
+   "bytes": 13483
+  },
+  {
+   "path": "oracle/expected/fixtures/tw_ok.json",
+   "sha256": "da9c92395d5d61e0b0cde7853a688aabc3da9e0f9d11b5a86a4096c7f1dde3f4",
+   "bytes": 13680
+  },
+  {
+   "path": "oracle/expected/fixtures/us_ab.json",
+   "sha256": "338a3d3d69d42d136144d3d288efae611af6dd07cc0067c38bf5f409508b2d59",
+   "bytes": 16090
+  },
+  {
+   "path": "oracle/expected/fixtures/us_big.json",
+   "sha256": "942adaed87c620f3672bfbc957a3dfaa6d0988081c4cee544738787b37a8bb0a",
+   "bytes": 11345
+  },
+  {
+   "path": "oracle/expected/fixtures/us_clean.json",
+   "sha256": "2a0010d77d6fee73345dc1b0c6a87809a06b82579d6e34a23f74938a424b9c1d",
+   "bytes": 12094
+  },
+  {
+   "path": "oracle/expected/fixtures/us_notrans.json",
+   "sha256": "02feebd4dcb5359ef567cd07b431f523006033c1ac411d31ef50779d6c941d4d",
+   "bytes": 11631
+  },
+  {
+   "path": "oracle/expected/fixtures/us_noxref.json",
+   "sha256": "c3ee36631ef3f1c45e20aa86c0b7f177688e16fb8a7ec678a2fca8b2f26729d4",
+   "bytes": 12056
+  },
+  {
+   "path": "oracle/expected/fixtures/us_self.json",
+   "sha256": "e164e6a262c7005a31d881922da8584da905a2c45eca3bc03e6999200d89a73c",
+   "bytes": 12871
+  },
+  {
+   "path": "oracle/expected/fixtures/us_table.json",
+   "sha256": "797f358661a781ac2f0d695dc42ac99f57dafa539612b4ba7dfa77ca3a2ec672",
+   "bytes": 8585
+  },
+  {
+   "path": "oracle/expected/float_probes.json",
+   "sha256": "e3f7e86cbd09d6afe59a8470b2c9c121546010d623ab5ebb428c50830731ee60",
+   "bytes": 1266
+  },
+  {
+   "path": "oracle/expected/reportdata_empty.json",
+   "sha256": "020a625c4c66c0912d48417d2e4dbdb841757dfb97002c3fae5fb18839b1d1ad",
+   "bytes": 538
+  },
+  {
+   "path": "oracle/expected/reportdata_full.json",
+   "sha256": "a60df96a7c929ed112df611513e69c2e6571116cd6f6a0df9be58a53f8f8f8d0",
+   "bytes": 2533
+  }
+ ],
+ "regex_matrix": {
+  "patterns_file": "testdata/regex/patterns.json",
+  "patterns_sha256": "e2c2e1f8c3fea3419fad70b38cfad4fa372ff02a4cee2989d3aad528bfa2eee3",
+  "entries": 721,
+  "distinct_patterns": 663,
+  "inputs": 47,
+  "modes": 3,
+  "cases": 101661,
+  "expected_file": "testdata/regex/expected.jsonl",
+  "expected_sha256": "2b8e20efb4fafd1197bd00e40d7e2d949d5488dbea4309ad324e9986843719a4"
+ }
+}

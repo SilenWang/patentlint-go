@@ -1,0 +1,170 @@
+{
+ "generated_with": {
+  "python": "3.12.7",
+  "pydantic": "2.10.5"
+ },
+ "fixtures": [
+  {
+   "fixture": "cn_cycle.docx",
+   "jurisdiction": "CN",
+   "input_sha256": "1f23af59159e10d5a2a484c6f73f213dd749a49d16eeee3718d7d19987a7e3c9",
+   "outcome": "recursion_error",
+   "error_type": "RecursionError",
+   "error_message": "maximum recursion depth exceeded",
+   "python_recursion_limit": 1000
+  },
+  {
+   "fixture": "cn_ok.docx",
+   "jurisdiction": "CN",
+   "input_sha256": "1630d903526657536da228a1a5b905099c5ab798eeddbaac5d24170fe6031944",
+   "outcome": "report",
+   "output_sha256": "7780086cd690ddda0c02fddb0bde55ee6590f09f6e19987c5a641f90a64e3fe2",
+   "check_items": 36,
+   "rubric_letter": "A"
+  },
+  {
+   "fixture": "cn_unclear.docx",
+   "jurisdiction": "CN",
+   "input_sha256": "113e207e697af9ca60d27be461a4ee2bb276fee4cf2df2c828ba7bb6ab2112c5",
+   "outcome": "report",
+   "output_sha256": "d9b1aff8ffb1afd533013231dab26310b19d1d08156cd2eb95ec42fa1d4cbd1a",
+   "check_items": 36,
+   "rubric_letter": "-"
+  },
+  {
+   "fixture": "empty.docx",
+   "jurisdiction": "US",
+   "input_sha256": "dc91ebd54b9c3ff88fd15543c1fb1a709bbe535fa462002db3b1ee6ea028d393",
+   "outcome": "report",
+   "output_sha256": "659484457fe603f034c207afd97b7114c1cc038565a285edd8d40a62e800317a",
+   "check_items": 31,
+   "rubric_letter": "-"
+  },
+  {
+   "fixture": "epc_cycle.docx",
+   "jurisdiction": "EPC",
+   "input_sha256": "985bb0d210d34beee1200f2adcf3c0ad7af46ee278818bb409e4bead83fa3dbd",
+   "outcome": "recursion_error",
+   "error_type": "RecursionError",
+   "error_message": "maximum recursion depth exceeded",
+   "python_recursion_limit": 1000
+  },
+  {
+   "fixture": "epc_min.docx",
+   "jurisdiction": "EPC",
+   "input_sha256": "f7b5661887af9e5551ed8cf0b19be60e4e62e67651ac71720ff0b9e6d3b01cbb",
+   "outcome": "report",
+   "output_sha256": "4c3b3be8cd612cb5992770285d08fafa14aa61086bcde147cfaf8b4e469d87fd",
+   "check_items": 39,
+   "rubric_letter": "A"
+  },
+  {
+   "fixture": "epc_xref.docx",
+   "jurisdiction": "EPC",
+   "input_sha256": "efd658dc8d8e343998599a42d39db54accdb38039a35952b0d6fda6d19925978",
+   "outcome": "report",
+   "output_sha256": "6de703f2bfeb09f2fa18c619dc488aad86b6391e37d3c4d6b1f4005b50e4b472",
+   "check_items": 39,
+   "rubric_letter": "A-"
+  },
+  {
+   "fixture": "tw_cycle.docx",
+   "jurisdiction": "TW",
+   "input_sha256": "fbed25deecc22d682e43c0d0fb2ef2e2d51197108503ce257ad969648fc546d3",
+   "outcome": "report",
+   "output_sha256": "32b3fd0b04e5d86320c281bf5fb6881bd4742cffff8ac75c0bc26a61029fd946",
+   "check_items": 44,
+   "rubric_letter": "A-"
+  },
+  {
+   "fixture": "tw_cycle2.docx",
+   "jurisdiction": "TW",
+   "input_sha256": "bcedab5fa4676792e75deb95ae72d9af9bb4fd7691352b99bb95c0dc9c4f8994",
+   "outcome": "recursion_error",
+   "error_type": "RecursionError",
+   "error_message": "maximum recursion depth exceeded",
+   "python_recursion_limit": 1000
+  },
+  {
+   "fixture": "tw_ok.docx",
+   "jurisdiction": "TW",
+   "input_sha256": "1bef963f187634b21bcd76ac68c3bd53584db710025aaee9e66a041aabd61e32",
+   "outcome": "report",
+   "output_sha256": "da9c92395d5d61e0b0cde7853a688aabc3da9e0f9d11b5a86a4096c7f1dde3f4",
+   "check_items": 44,
+   "rubric_letter": "A"
+  },
+  {
+   "fixture": "us_ab.docx",
+   "jurisdiction": "US",
+   "input_sha256": "30149dd440bcf8eadb36c910134a1c947355cac0b0a59c486012da3b95d3d176",
+   "outcome": "report",
+   "output_sha256": "338a3d3d69d42d136144d3d288efae611af6dd07cc0067c38bf5f409508b2d59",
+   "check_items": 36,
+   "rubric_letter": "A-"
+  },
+  {
+   "fixture": "us_big.docx",
+   "jurisdiction": "US",
+   "input_sha256": "42f5a0c9d4d0e0bef84c15132955394f98d45ccabdd64f400b9482c0df74dc19",
+   "outcome": "report",
+   "output_sha256": "942adaed87c620f3672bfbc957a3dfaa6d0988081c4cee544738787b37a8bb0a",
+   "check_items": 36,
+   "rubric_letter": "A-"
+  },
+  {
+   "fixture": "us_clean.docx",
+   "jurisdiction": "US",
+   "input_sha256": "d5da1b446ebce5868e4bdc49621ad1a351e11c77e54d4c2bd358a78b91404132",
+   "outcome": "report",
+   "output_sha256": "2a0010d77d6fee73345dc1b0c6a87809a06b82579d6e34a23f74938a424b9c1d",
+   "check_items": 37,
+   "rubric_letter": "B+"
+  },
+  {
+   "fixture": "us_cycle.docx",
+   "jurisdiction": "US",
+   "input_sha256": "98a433132933d16e68c06295dfc12a2a366987573be40ba51ed60f1cc1d098f4",
+   "outcome": "recursion_error",
+   "error_type": "RecursionError",
+   "error_message": "maximum recursion depth exceeded",
+   "python_recursion_limit": 1000
+  },
+  {
+   "fixture": "us_notrans.docx",
+   "jurisdiction": "US",
+   "input_sha256": "20073248fd373972f3f8a41eae05f71020d292a8cc0d079ffac6a97c52116b43",
+   "outcome": "report",
+   "output_sha256": "02feebd4dcb5359ef567cd07b431f523006033c1ac411d31ef50779d6c941d4d",
+   "check_items": 36,
+   "rubric_letter": "A-"
+  },
+  {
+   "fixture": "us_noxref.docx",
+   "jurisdiction": "US",
+   "input_sha256": "1641a1a6445bf8c650d5b3a07f9daca3e120cbae028750e12f15d10f32be07e4",
+   "outcome": "report",
+   "output_sha256": "c3ee36631ef3f1c45e20aa86c0b7f177688e16fb8a7ec678a2fca8b2f26729d4",
+   "check_items": 38,
+   "rubric_letter": "B+"
+  },
+  {
+   "fixture": "us_self.docx",
+   "jurisdiction": "US",
+   "input_sha256": "c9cd230649a40021ea5930bcf4999fcc1ab2c65fa46fe862e0a896c90f72ee76",
+   "outcome": "report",
+   "output_sha256": "e164e6a262c7005a31d881922da8584da905a2c45eca3bc03e6999200d89a73c",
+   "check_items": 36,
+   "rubric_letter": "B+"
+  },
+  {
+   "fixture": "us_table.docx",
+   "jurisdiction": "US",
+   "input_sha256": "4642cc734c7107df7349616b5419c92c2d0e381bb5d92aa0bc827b644d1412e7",
+   "outcome": "report",
+   "output_sha256": "797f358661a781ac2f0d695dc42ac99f57dafa539612b4ba7dfa77ca3a2ec672",
+   "check_items": 31,
+   "rubric_letter": "-"
+  }
+ ]
+}

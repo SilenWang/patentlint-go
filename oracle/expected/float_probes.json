@@ -1,0 +1,86 @@
+[
+ {
+  "input_repr": "0.0",
+  "encoded": "0.0"
+ },
+ {
+  "input_repr": "-0.0",
+  "encoded": "-0.0"
+ },
+ {
+  "input_repr": "1.0",
+  "encoded": "1.0"
+ },
+ {
+  "input_repr": "20.0",
+  "encoded": "20.0"
+ },
+ {
+  "input_repr": "0.1",
+  "encoded": "0.1"
+ },
+ {
+  "input_repr": "0.0001",
+  "encoded": "0.0001"
+ },
+ {
+  "input_repr": "1e-05",
+  "encoded": "0.00001"
+ },
+ {
+  "input_repr": "1e-06",
+  "encoded": "1e-6"
+ },
+ {
+  "input_repr": "1.5e-07",
+  "encoded": "1.5e-7"
+ },
+ {
+  "input_repr": "1000000000000000.0",
+  "encoded": "1000000000000000.0"
+ },
+ {
+  "input_repr": "1e+16",
+  "encoded": "1e16"
+ },
+ {
+  "input_repr": "1.2345678901234567",
+  "encoded": "1.2345678901234567"
+ },
+ {
+  "input_repr": "123456789012345.0",
+  "encoded": "123456789012345.0"
+ },
+ {
+  "input_repr": "1.7976931348623157e+308",
+  "encoded": "1.7976931348623157e308"
+ },
+ {
+  "input_repr": "5e-324",
+  "encoded": "5e-324"
+ },
+ {
+  "input_repr": "2.2250738585072014e-308",
+  "encoded": "2.2250738585072014e-308"
+ },
+ {
+  "input_repr": "0.5",
+  "encoded": "0.5"
+ },
+ {
+  "input_repr": "3.141592653589793",
+  "encoded": "3.141592653589793"
+ },
+ {
+  "input_repr": "nan",
+  "encoded": "null"
+ },
+ {
+  "input_repr": "inf",
+  "encoded": "null"
+ },
+ {
+  "input_repr": "-inf",
+  "encoded": "null"
+ }
+]

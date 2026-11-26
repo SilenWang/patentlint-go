@@ -1,0 +1,413 @@
+{
+ "registry_count": 346,
+ "fixtures": [
+  {
+   "fixture": "cn_ok",
+   "sections": {
+    "specification_checks": {
+     "count": 9,
+     "sha256": "507b88f6d844a0032d6e067df9c872d32f55763c746bbbe10431691d8712d013",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 21,
+     "sha256": "5132fca69633fc3be3998bef1b51f4c158d8771d62e0a23cbf4285029c3e47e0",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 3,
+     "sha256": "1c645acfcd15a1db56606fbf74fd1e9b2887a571f3c4f125c0f4d0155e76074d",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 3,
+     "sha256": "3358b8af1b7439929ed63d044e91248cac946ef1deba92c015435f0521caa5f6",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  },
+  {
+   "fixture": "cn_unclear",
+   "sections": {
+    "specification_checks": {
+     "count": 9,
+     "sha256": "d77eb2fda9d7f34da206487df7142dbbbbcff57caa956035088eddf9570f688e",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 21,
+     "sha256": "0376d93583299a3217b7530c850f4e552921d88fa4357003ec256fabe95993cb",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 3,
+     "sha256": "1c645acfcd15a1db56606fbf74fd1e9b2887a571f3c4f125c0f4d0155e76074d",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 3,
+     "sha256": "a334a12010368aa0e8c640d7d032991ccea744c41b7fee8b38db082e4dc15657",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  },
+  {
+   "fixture": "empty",
+   "sections": {
+    "specification_checks": {
+     "count": 12,
+     "sha256": "d988b64abaa876603940543cdf98b6631b7b8057efeb282ede394aaa3bdd7ffb",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 11,
+     "sha256": "a8384143e5a07c3684c6b705caa09adf6e22ea74759d5d51d346cbe538c55309",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 5,
+     "sha256": "2ce3ec9b8b9fc48b1da3d09df4f7d7fd5462c3bc9195f8f800feac11939ce8d3",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 3,
+     "sha256": "de2c7a87a7e87db2b23e2fb93c62beebececb7f88cbf49bab819b7477f4ec555",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  },
+  {
+   "fixture": "epc_min",
+   "sections": {
+    "specification_checks": {
+     "count": 9,
+     "sha256": "55c0a0278296b3668c151cd4cb7e5d0c581ce2adc5c18c35946bb55aef686da1",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 22,
+     "sha256": "35e12ded7f87c451fcfc8ab564c057a11f4c16d2720ec625f978e29ed4cae9f8",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 4,
+     "sha256": "6f94c64bc5ffc44ece5c25b8aea2f4372dbcc1f44f27b6160342643cc5c368a4",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 4,
+     "sha256": "e48e7798e00149151ad518b70c59be026e6480bd99d457655ab6d1b8a6b8bb7c",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  },
+  {
+   "fixture": "epc_xref",
+   "sections": {
+    "specification_checks": {
+     "count": 9,
+     "sha256": "0dbc0699a07ae14f1014a234e7a4aff110657494a12a012fd5fc5752bd957d0b",
+     "unregistered": [
+      "check.epc.spec.figureRefConsistency.orphanedBrief.amend"
+     ],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 22,
+     "sha256": "35e12ded7f87c451fcfc8ab564c057a11f4c16d2720ec625f978e29ed4cae9f8",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 4,
+     "sha256": "6f94c64bc5ffc44ece5c25b8aea2f4372dbcc1f44f27b6160342643cc5c368a4",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 4,
+     "sha256": "e48e7798e00149151ad518b70c59be026e6480bd99d457655ab6d1b8a6b8bb7c",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  },
+  {
+   "fixture": "tw_cycle",
+   "sections": {
+    "specification_checks": {
+     "count": 14,
+     "sha256": "2f90545303d1c47c13a66ad4c0f431acf6d4af57366697912269a441e1575f6c",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 24,
+     "sha256": "05c588a5aeaceafdf9a76252e0a1c9925ebd5dd167158ac6f438601249e26780",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 4,
+     "sha256": "be30d55ea4da692bc3f1a69139806f807ebcefc416a43814a08e572b2330f25f",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 2,
+     "sha256": "0ffd44f78ed9c273d10a5284a113b9b0459a1538348dd312d9f481bf70b07cb9",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  },
+  {
+   "fixture": "tw_ok",
+   "sections": {
+    "specification_checks": {
+     "count": 14,
+     "sha256": "2f90545303d1c47c13a66ad4c0f431acf6d4af57366697912269a441e1575f6c",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 24,
+     "sha256": "f8a9da5996200dac72bd9d8b29058731fec6bf8ed6cbc077c683e038b7102dd8",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 4,
+     "sha256": "be30d55ea4da692bc3f1a69139806f807ebcefc416a43814a08e572b2330f25f",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 2,
+     "sha256": "0ffd44f78ed9c273d10a5284a113b9b0459a1538348dd312d9f481bf70b07cb9",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  },
+  {
+   "fixture": "us_ab",
+   "sections": {
+    "specification_checks": {
+     "count": 12,
+     "sha256": "cf56d8c5db5154e04f5835e1d5d9affb203ff3454d454d068cc832f482fc8768",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 16,
+     "sha256": "e5d34e6978974653c09a2775d86fbe8ec6645924c015fa3f91fc983c7d515af1",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 5,
+     "sha256": "2ce3ec9b8b9fc48b1da3d09df4f7d7fd5462c3bc9195f8f800feac11939ce8d3",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 3,
+     "sha256": "de2c7a87a7e87db2b23e2fb93c62beebececb7f88cbf49bab819b7477f4ec555",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  },
+  {
+   "fixture": "us_big",
+   "sections": {
+    "specification_checks": {
+     "count": 12,
+     "sha256": "cf56d8c5db5154e04f5835e1d5d9affb203ff3454d454d068cc832f482fc8768",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 16,
+     "sha256": "3973aa836e37312b3f15e99f946ac2fdeffa601f8efeb7850fbc4c58ed99455c",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 5,
+     "sha256": "2ce3ec9b8b9fc48b1da3d09df4f7d7fd5462c3bc9195f8f800feac11939ce8d3",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 3,
+     "sha256": "de2c7a87a7e87db2b23e2fb93c62beebececb7f88cbf49bab819b7477f4ec555",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  },
+  {
+   "fixture": "us_clean",
+   "sections": {
+    "specification_checks": {
+     "count": 11,
+     "sha256": "6cec22f1b990f619638feb03ae2108cbf7176d178d9b06e97a65e55108d923cf",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 16,
+     "sha256": "3973aa836e37312b3f15e99f946ac2fdeffa601f8efeb7850fbc4c58ed99455c",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 5,
+     "sha256": "2ce3ec9b8b9fc48b1da3d09df4f7d7fd5462c3bc9195f8f800feac11939ce8d3",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 5,
+     "sha256": "72256d275ae5f4593b64c0196491de8a561d3d841fd715de06a0189dbed629ce",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  },
+  {
+   "fixture": "us_notrans",
+   "sections": {
+    "specification_checks": {
+     "count": 12,
+     "sha256": "cf56d8c5db5154e04f5835e1d5d9affb203ff3454d454d068cc832f482fc8768",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 16,
+     "sha256": "3973aa836e37312b3f15e99f946ac2fdeffa601f8efeb7850fbc4c58ed99455c",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 5,
+     "sha256": "2ce3ec9b8b9fc48b1da3d09df4f7d7fd5462c3bc9195f8f800feac11939ce8d3",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 3,
+     "sha256": "de2c7a87a7e87db2b23e2fb93c62beebececb7f88cbf49bab819b7477f4ec555",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  },
+  {
+   "fixture": "us_noxref",
+   "sections": {
+    "specification_checks": {
+     "count": 12,
+     "sha256": "cf56d8c5db5154e04f5835e1d5d9affb203ff3454d454d068cc832f482fc8768",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 16,
+     "sha256": "3973aa836e37312b3f15e99f946ac2fdeffa601f8efeb7850fbc4c58ed99455c",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 5,
+     "sha256": "2ce3ec9b8b9fc48b1da3d09df4f7d7fd5462c3bc9195f8f800feac11939ce8d3",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 5,
+     "sha256": "72256d275ae5f4593b64c0196491de8a561d3d841fd715de06a0189dbed629ce",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  },
+  {
+   "fixture": "us_self",
+   "sections": {
+    "specification_checks": {
+     "count": 12,
+     "sha256": "cf56d8c5db5154e04f5835e1d5d9affb203ff3454d454d068cc832f482fc8768",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 16,
+     "sha256": "e5d34e6978974653c09a2775d86fbe8ec6645924c015fa3f91fc983c7d515af1",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 5,
+     "sha256": "88b5e4ab51b559a6b1309cab7c8e41f8164076762fa3eec1fc9b0395dcdda18b",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 3,
+     "sha256": "de2c7a87a7e87db2b23e2fb93c62beebececb7f88cbf49bab819b7477f4ec555",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  },
+  {
+   "fixture": "us_table",
+   "sections": {
+    "specification_checks": {
+     "count": 12,
+     "sha256": "d316160879aece412ee11de0654189d6fb3efa7397709d34307e02f1c3ee592b",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 11,
+     "sha256": "a8384143e5a07c3684c6b705caa09adf6e22ea74759d5d51d346cbe538c55309",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 5,
+     "sha256": "2ce3ec9b8b9fc48b1da3d09df4f7d7fd5462c3bc9195f8f800feac11939ce8d3",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 3,
+     "sha256": "de2c7a87a7e87db2b23e2fb93c62beebececb7f88cbf49bab819b7477f4ec555",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  }
+ ]
+}
