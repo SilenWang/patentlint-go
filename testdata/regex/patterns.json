@@ -1,0 +1,2893 @@
+{
+"runtime_unique": 555,
+"ast_unique": 441,
+"union": 721,
+"distinct_patterns": 663,
+"import_failures": [],
+"entries": [
+{
+"p": "\n            \\$(?:\n              (?P<escaped>\\$)  |   # Escape sequence of two delimiters\n              (?P<named>(?a:[_a-z][_a-z0-9]*))       |   # delimiter and a Python identifier\n              {(?P<braced>(?a:[_a-z][_a-z0-9]*))} |   # delimiter and a braced identifier\n              (?P<invalid>)             # Other ill-formed delimiter exprs\n            )\n            ",
+"flags": 66
+},
+{
+"p": "\n        ( # any whitespace\n          [\\\t\\\n\\\u000b\\\f\\\r\\ ]+\n        | # em-dash between words\n          (?<=[\\w!\"\\'&.,?]) -{2,} (?=\\w)\n        | # word, possibly hyphenated\n          [^\\\t\\\n\\\u000b\\\f\\\r\\ ]+? (?:\n            # hyphenated word\n              -(?: (?<=[^\\d\\W]{2}-) | (?<=[^\\d\\W]-[^\\d\\W]-))\n              (?= [^\\d\\W] -? [^\\d\\W])\n            | # end of word\n              (?=[\\\t\\\n\\\u000b\\\f\\\r\\ ]|\\Z)\n            | # em-dash\n              (?<=[\\w!\"\\'&.,?]) (?=-{2,}\\w)\n            )\n        )",
+"flags": 64
+},
+{
+"p": "\n        (?P<WHITESPACES>[ \\t]+)                    | # spaces and horizontal tabs\n        (?P<NUMBER>[0-9]+\\b)                       | # decimal integer\n        (?P<NAME>n\\b)                              | # only n is allowed\n        (?P<PARENTHESIS>[()])                      |\n        (?P<OPERATOR>[-*/%+?:]|[><!]=?|==|&&|\\|\\|) | # !, *, /, %, +, -, <, >,\n                                                     # <=, >=, ==, !=, &&, ||,\n                                                     # ? :\n                                                     # unary and bitwise ops\n                                                     # not allowed\n        (?P<INVALID>\\w+|.)                           # invalid token\n    ",
+"flags": 80
+},
+{
+"p": "\n    (\n        0b(_?[0-1])+ # binary\n    |\n        0o(_?[0-7])+ # octal\n    |\n        0x(_?[\\da-f])+ # hex\n    |\n        [1-9](_?\\d)* # decimal\n    |\n        0(_?0)* # decimal zero\n    )\n    ",
+"flags": 66
+},
+{
+"p": "\n    (?:\n        (?P<fill>.)?\n        (?P<align>[<>=^])\n    )?\n    (?P<sign>[-+ ]?)\n    (?P<no_neg_zero>z)?\n    (?P<alt>\\#)?\n    # A '0' that's *not* followed by another digit is parsed as a minimum width\n    # rather than a zeropad flag.\n    (?P<zeropad>0(?=[0-9]))?\n    (?P<minimumwidth>0|[1-9][0-9]*)?\n    (?P<thousands_sep>[,_])?\n    (?:\\.(?P<precision>0|[1-9][0-9]*))?\n    (?P<presentation_type>[eEfFgG%])\n",
+"flags": 80
+},
+{
+"p": "\n    (?<!\\.)  # doesn't start with a .\n    (\\d+_)*\\d+  # digits, possibly _ separated\n    (\n        (\\.(\\d+_)*\\d+)?  # optional fractional part\n        e[+\\-]?(\\d+_)*\\d+  # exponent part\n    |\n        \\.(\\d+_)*\\d+  # required fractional part\n    )\n    ",
+"flags": 66
+},
+{
+"p": "\n    \\A\\s*                                  # optional whitespace at the start,\n    (?P<sign>[-+]?)                        # an optional sign, then\n    (?=\\d|\\.\\d)                            # lookahead for digit or .digit\n    (?P<num>\\d*|\\d+(_\\d+)*)                # numerator (possibly empty)\n    (?:                                    # followed by\n       (?:\\s*/\\s*(?P<denom>\\d+(_\\d+)*))?   # an optional denominator\n    |                                      # or\n       (?:\\.(?P<decimal>\\d*|\\d+(_\\d+)*))?  # an optional fractional part\n       (?:E(?P<exp>[-+]?\\d+(_\\d+)*))?      # and optional exponent\n    )\n    \\s*\\Z                                  # and optional whitespace to finish\n",
+"flags": 66
+},
+{
+"p": "\n    \\s*                            # Optional whitespace at start of cookie\n    (?P<key>                       # Start of group 'key'\n    [\\w\\d!#%&'~_`><@,:/\\$\\*\\+\\-\\.\\^\\|\\)\\(\\?\\}\\{\\=]+?   # Any word of at least one letter\n    )                              # End of group 'key'\n    (                              # Optional group: there may not be a value.\n    \\s*=\\s*                          # Equal Sign\n    (?P<val>                         # Start of group 'val'\n    \"(?:[^\\\\\"]|\\\\.)*\"                  # Any doublequoted string\n    |                                  # or\n    \\w{3},\\s[\\w\\d\\s-]{9,11}\\s[\\d:]{8}\\sGMT  # Special case for \"expires\" attr\n    |                                  # or\n    [\\w\\d!#%&'~_`><@,:/\\$\\*\\+\\-\\.\\^\\|\\)\\(\\?\\}\\{\\=\\[\\]]*      # Any word or empty string\n    )                                # End of group 'val'\n    )?                             # End of optional value group\n    \\s*                            # Any number of spaces.\n    (\\s+|;|$)                      # Ending either at space, semicolon, or EOS.\n    ",
+"flags": 320
+},
+{
+"p": "\n    ^\n    (\n        (https?://|www\\.)  # scheme or www\n        (([\\w%-]+\\.)+)?  # subdomain\n        (\n            [a-z]{2,63}  # basic tld\n        |\n            xn--[\\w%]{2,59}  # idna tld\n        )\n    |\n        ([\\w%-]{2,63}\\.)+  # basic domain\n        (com|net|int|edu|gov|org|info|mil)  # basic tld\n    |\n        (https?://)  # scheme\n        (\n            (([\\d]{1,3})(\\.[\\d]{1,3}){3})  # IPv4\n        |\n            (\\[([\\da-f]{0,4}:){2}([\\da-f]{0,4}:?){1,6}])  # IPv6\n        )\n    )\n    (?::[\\d]{1,5})?  # port\n    (?:[/?#]\\S*)?  # path, query, and fragment\n    $\n    ",
+"flags": 66
+},
+{
+"p": "\n    ^\n    [ \t\n\f\r]*\n    (?P<year>\\d\\d\\d\\d)\n    (?:\n        -(?P<month>0\\d|1[012])\n        (?:\n            -(?P<day>[012]\\d|3[01])\n            (?:\n                T(?P<hour>[01]\\d|2[0-3])\n                :(?P<minute>[0-5]\\d)\n                (?:\n                    :(?P<second>[0-5]\\d)\n                    (?:\\.\\d+)?  # Second fraction, ignored\n                )?\n                (?:\n                    Z |  # UTC\n                    (?P<tz_hour>[+-](?:[01]\\d|2[0-3]))\n                    :(?P<tz_minute>[0-5]\\d)\n                )\n            )?\n        )?\n    )?\n    [ \t\n\f\r]*\n    $\n",
+"flags": 64
+},
+{
+"p": "\n  =\\?                   # literal =?\n  (?P<charset>[^?]*?)   # non-greedy up to the next ? is the charset\n  \\?                    # literal ?\n  (?P<encoding>[qQbB])  # either a \"q\" or a \"b\", case insensitive\n  \\?                    # literal ?\n  (?P<encoded>.*?)      # non-greedy up to the next ?= is the encoded string\n  \\?=                   # literal ?=\n  ",
+"flags": 72
+},
+{
+"p": "\r\n?",
+"flags": 0
+},
+{
+"p": " {2,}",
+"flags": 0
+},
+{
+"p": "#\\d+$",
+"flags": 0
+},
+{
+"p": "%(?:\\((?P<key>.*?)\\))?(?P<modifiers>[-#0-9 +*.hlL]*?)[eEfFgGdiouxXcrs%]",
+"flags": 0
+},
+{
+"p": "%\\(\\w+\\)[#0+ -]*(\\*|\\d+)?(\\.(\\*|\\d+))?[diouxefgcrsa%]",
+"flags": 2
+},
+{
+"p": "&(#[0-9]+;?|#[xX][0-9a-fA-F]+;?|[^\\t\\n\\f <&#;]{1,32};?)",
+"flags": 0
+},
+{
+"p": "( *</?[\\w:]+)(.*?)(/?>)([^<]*</[\\w:]+>)?$",
+"flags": 0
+},
+{
+"p": "('([^'\\\\]*(?:\\\\.[^'\\\\]*)*)'|\"([^\"\\\\]*(?:\\\\.[^\"\\\\]*)*)\")",
+"flags": 16
+},
+{
+"p": "('[^']*'|\"[^\"]*\"|::|//?|\\.\\.|\\(\\)|[/.*:\\[\\]\\(\\)@=])|((?:\\{[^}]+\\})?[^/\\[\\]\\(\\)@=\\s]+)|\\s+",
+"flags": 0
+},
+{
+"p": "('[^']*'|\\\"[^\\\"]*\\\"|::|//?|\\.\\.|\\(\\)|!=|[/.*:\\[\\]\\(\\)@=])|((?:\\{[^}]+\\})?[^/\\[\\]\\(\\)@!=\\s]+)|\\s+",
+"flags": 0
+},
+{
+"p": "((?:[A-Za-z][A-Za-z\\-]{1,18}\\s+){0,4}[A-Za-z][A-Za-z\\-]{1,18})\\s*\\(([A-Za-z]{1,5}\\d{1,4}[a-zA-Z]?)\\)",
+"flags": 2
+},
+{
+"p": "((?:[A-Za-z][A-Za-z\\-]{1,18}\\s+){0,4}[A-Za-z][A-Za-z\\-]{1,18})\\s+([A-Za-z]{1,5}\\d{1,4}[a-zA-Z]?)(?![A-Za-z0-9])(?!\\([\\dN])",
+"flags": 2
+},
+{
+"p": "((?:[a-z]{2,15}\\s+){0,3}[a-z]{2,15})\\s*\\((\\d{2,4}[a-z]?['\u2019]{0,2})\\)",
+"flags": 2
+},
+{
+"p": "((?:\u4e00|\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e0-9]+)?\u8f38[\u51fa\u5165])(?:\u8a2d\u5b9a|\u8a2d\u7f6e)[\u70ba\u6210]",
+"flags": 0
+},
+{
+"p": "((?:\u4e00|\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e0-9]+)?\u8f93[\u51fa\u5165])(?:\u8bbe\u5b9a|\u8bbe\u7f6e)[\u4e3a\u6210]",
+"flags": 0
+},
+{
+"p": "(([A-Z][A-Z0-9]*)\\s*\\[(.*?)\\])|(-?[0-9]+)|(/\\*.*?\\*/)",
+"flags": 0
+},
+{
+"p": "((\\w+\\.)?Annotated\\[)?(\\w+\\.)?ClassVar\\[",
+"flags": 0
+},
+{
+"p": "(.+?)(?:\u4ee5\u53ca|\u548c|\u4e0e|\u53ca)(.+)",
+"flags": 0
+},
+{
+"p": "(.+?)(?:\u4ee5\u53ca|\u548c|\u8207|\u53ca)(.+)",
+"flags": 0
+},
+{
+"p": "(//|\\*\\*|==|!=|>=|<=|\\+|\\-|/|\\*|%|\\~|\\[|\\]|\\(|\\)|\\{|\\}|>|<|=|\\.|:|\\||,|;)",
+"flags": 0
+},
+{
+"p": "(?:(?:\u5982|\u6839\u636e)\u6743\u5229\u8981\u6c42[^\uff0c\u3002\\n]*?\u6240(?:\u8ff0|\u8bb0\u8f7d|\u63ed\u793a|\u63cf\u8ff0)\u7684?[^\uff0c\u3002\\n]*?|\u4e00\u79cd[^\uff0c\u3002\\n]*?)(?:\u65b9\u6cd5|\u88c5\u7f6e|\u7cfb\u7edf|\u8bbe\u5907|\u7ec4\u4ef6|\u6a21\u5757|\u5355\u5143|\u7535\u8def|\u90e8\u4ef6|\u82af\u7247)[\uff0c,\\s]",
+"flags": 0
+},
+{
+"p": "(?:(?<=[\u3002\uff1b\uff01\uff1f])[\\s\\u3000]+|(?<=[\\s\\u3000]{2}))(\\d+)[\\s\\u3000]*[.\uff0e\u3002\u3001][\\s\\u3000]*(?=[\u4e00\u5982\u6839\u5176\u6743\u4f9d\u5305\u5bf9\u5c06\u5728\u672c])",
+"flags": 0
+},
+{
+"p": "(?:FIG(?:S)?\\.?|Figure(?:s)?)\\s*\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?(?:(?:\\s*(?:\\bthrough\\b|\\band\\b|\\bto\\b|\\-|\u2013|\u2014|\\~|,))+\\s*(?:(?:FIG(?:S)?\\.?|Figure(?:s)?)\\s*\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?|\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?))*",
+"flags": 2
+},
+{
+"p": "(?:[\u81f3\u5230](?:\u591a|\u590d\u6570|\u591a\u6570|\u6570|\u4e24|\u4e8c|\u4e09|\u56db|\u4e94|\u516d|\u4e03|\u516b|\u4e5d|\u5341|\u82e5\u5e72)[\u4e2a\u9053\u6761\u6839\u7247\u5757\u7ec4\u652f]|(?<![\u5404\u6765\u6e90\u4eb2\u72ec\u4e2a\u79cd\u6761\u6839\u7247\u5757\u7ec4\u652f\u9879\u53f0\u4f4d\u53ca\u4e0e\u548c\u6216\u5e76\u3001])\u81ea)$",
+"flags": 0
+},
+{
+"p": "(?:[\u81f3\u5230](?:\u591a|\u8907\u6578|\u591a\u6578|\u6578|\u5169|\u4e8c|\u4e09|\u56db|\u4e94|\u516d|\u4e03|\u516b|\u4e5d|\u5341|\u82e5\u5e72)[\u500b\u9053\u689d\u6839\u7247\u584a\u7d44\u652f]|(?<![\u5404\u4f86\u6e90\u89aa\u7368\u500b\u7a2e\u689d\u6839\u7247\u584a\u7d44\u652f\u9805\u53f0\u4f4d\u53ca\u8207\u548c\u6216\u4e26\u3001])\u81ea)$",
+"flags": 0
+},
+{
+"p": "(?:[\uff0c,\uff1b\u3002]|\u5176\u7279\u5f81\u5728\u4e8e|\u5176\u6539\u826f\u5728\u4e8e|\u5176\u4e2d)",
+"flags": 0
+},
+{
+"p": "(?:[\uff0c,\uff1b\u3002]|\u5176\u7279\u5fb5\u5728\u65bc|\u5176\u6539\u826f\u5728\u65bc|\u5176\u4e2d)",
+"flags": 0
+},
+{
+"p": "(?:\\b(?:of|in|to|according\\s+to|as\\s+(?:in|claimed\\s+in|recited\\s+in|set\\s+forth\\s+in|defined\\s+in|described\\s+in)|claimed\\s+in|recited\\s+in|set\\s+forth\\s+in|defined\\s+in|described\\s+in|in\\s+accordance\\s+with|depending\\s+(?:on|from))\\s+(?:any\\s+(?:one\\s+)?of\\s+|either\\s+of\\s+|one\\s+of\\s+)?claims?\\s*\\d+)|(?:\\bas\\s+claims?\\s*\\d+\\s+(?:recites?|sets?\\s+forth|describes?|defines?|claims?|states?))|(?:\\b(?:claimed|recited|set\\s+forth|defined|described)\\s+in\\s+\\d+\\b)",
+"flags": 2
+},
+{
+"p": "(?:\\ba\\s+plurality\\s+of|\\bplural|\\bmultiple|\\bseveral|\\b(?:two|three|one)\\s+or\\s+more)\\s",
+"flags": 0
+},
+{
+"p": "(?:\\bthe|\\bsaid)\\s+$",
+"flags": 0
+},
+{
+"p": "(?:\\bthe|\\bsaid)\\s+$",
+"flags": 2
+},
+{
+"p": "(?:\\bthe|\\bsaid|\\ba|\\ban)\\s+$",
+"flags": 0
+},
+{
+"p": "(?:\\bthe|\\bsaid|\\ba|\\ban)\\s+$",
+"flags": 2
+},
+{
+"p": "(?:\\d+(?:\\.\\d+)?(?:\u91cd\u91cf\u4efd|\u91cd\u91cf\u767e\u5206\u6bd4|\u6469\u5c14|wt%|mol%)(?:\u81f3\\d+(?:\\.\\d+)?(?:\u91cd\u91cf\u4efd|\u91cd\u91cf\u767e\u5206\u6bd4|\u6469\u5c14|wt%|mol%))?\u7684|(?:\u5b9a\u4e49\u4e3a|\u79f0\u4e3a|\u8bb0\u4e3a|\u8868\u793a\u4e3a|\u6b64\u5904\u79f0\u4e3a|\u6b64\u5904\u5b9a\u4e49\u4e3a|\u7b80\u79f0\u4e3a|\u547d\u540d\u4e3a|\u6807\u8bb0\u4e3a|\u89c6\u4e3a|\u7b49\u540c\u4e8e|\u53c8\u79f0\u4e3a|\u53c8\u79f0|\u4ea6\u5373)\u4e00?|(?:(?<!\u7b2c)(?<![\u7d71\u7edf])\u4e00\u7ec4(?![\u5408\u7ec7\u4ef6\u6210\u6001\u88c5\u5206\u522b\u5458\u5143])|\u81f3\u5c11\u4e00\u7ec4(?![\u5408\u7ec7\u4ef6\u6210\u6001\u88c5\u5206\u522b\u5458\u5143])|\u81f3\u5c11(?=\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u53410-9])|\u81f3\u5c11\u4e00\u79cd|\u81f3\u5c11\u4e24\u79cd|\u81f3\u5c11\u4e8c\u79cd|\u81f3\u5c11\u4e09\u79cd|\u590d\u6570\u79cd|\u82e5\u5e72\u79cd|\u6570\u79cd|(?<!\u7b2c)[\u4e8c\u4e09\u56db]\u79cd|\u4e24\u4e2a\u6216\u8005\u66f4\u591a\u4e2a|\u4e24\u4e2a\u6216\u66f4\u591a\u4e2a|\u4e24\u79cd\u6216\u66f4\u591a\u79cd|\u4e24\u6761\u6216\u66f4\u591a\u6761|\u4e24\u7ec4\u6216\u66f4\u591a\u7ec4|\u4e09\u4e2a\u6216\u66f4\u591a\u4e2a|\u4e09\u79cd\u6216\u66f4\u591a\u79cd|\u4e24\u4e2a\u6216\u591a\u4e2a|\u4e24\u79cd\u6216\u591a\u79cd|\u4e24\u4e2a\u6216\u66f4\u591a|\u4e09\u6216\u66f4\u591a|\u4e00\u79cd\u6216\u66f4\u591a\u79cd|\u4e00\u79cd\u6216\u8005\u591a\u79cd|\u4e00\u79cd\u6216\u591a\u79cd|\u4e00\u7ec4\u6216\u66f4\u591a\u7ec4|\u4e00\u7ec4\u6216\u591a\u7ec4|\u4e00\u6761\u6216\u591a\u6761|\u4e00\u4e2a\u6216\u591a\u4e8e\u4e00\u4e2a|\u4e00\u4e2a\u6216\u66f4\u591a\u4e2a|\u4e00\u4e2a\u6216\u8005\u591a\u4e2a|\u4e00\u4e2a\u6216\u591a\u4e2a|\u4e00\u6216\u591a\u79cd|\u4e00\u4e2a\u6216\u66f4\u591a|\u4e00\u6216\u591a\u4e2a|\u81f3\u5c11[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e\u5343\\d]+\u4e2a?|\u4e24\u4e2a|(?<!\u7b2c)(?:[\u4e24\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341]|\u82e5\u5e72|\u590d\u6570)(?:\u6839(?![\u636e\u90e8\u8282\u76ee\u72b6])|\u6761(?![\u4ef6\u5f62\u7eb9\u7801\u5e26\u72b6])|\u5757(?![\u72b6\u4f53]))|(?<!\u7b2c)[\u591a\u6570]\u6839(?![\u636e\u90e8\u8282\u76ee\u72b6])|\u4e24(?![\u7aef\u4fa7])|[\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341]+\u4e2a|\u4e00\u4e2a|\u4e00\u79cd|\u4e00\u5bf9|\u590d\u6570\u6761|\u590d\u6570\u9053|\u591a\u6761|\u591a\u9053|\u6570\u6761|\u6570\u9053|\u590d\u6570\u4e2a|\u591a\u4e2a|\u6570\u4e2a|\u590d\u6570|(?<!\u7b2c)(?!(?<=\u8fdb)\u4e00\u6b65)\u4e00(?![\u540c\u4f53])))([^\\s\uff0c\u3002\uff1b\uff1a\u3001\u53ca\u4e0e\u548c\u4e4b\u7684\u8be5\u5c06\u80fd\u987b\u5e94\u7686\u88ab\u4e8e\u4ee5\u5e76\u4e14\u5176\u800c\u8fd8\u53e6\u65f6\u5728\u7531]{2,12})",
+"flags": 0
+},
+{
+"p": "(?:\\d+(?:\\.\\d+)?(?:\u91cd\u91cf\u4efd|\u91cd\u91cf\u767e\u5206\u6bd4|\u83ab\u8033|wt%|mol%)(?:\u81f3\\d+(?:\\.\\d+)?(?:\u91cd\u91cf\u4efd|\u91cd\u91cf\u767e\u5206\u6bd4|\u83ab\u8033|wt%|mol%))?\u7684|(?:\u5b9a\u7fa9\u70ba|\u7a31\u70ba|\u8a18\u70ba|\u8868\u793a\u70ba|\u6b64\u8655\u7a31\u70ba|\u6b64\u8655\u5b9a\u7fa9\u70ba|\u7c21\u7a31\u70ba|\u547d\u540d\u70ba|\u6a19\u8a18\u70ba|\u8996\u70ba|\u7b49\u540c\u65bc|\u53c8\u7a31\u70ba|\u53c8\u7a31|\u4ea6\u5373)\u4e00?|(?:(?<!\u7b2c)(?<![\u7d71\u7edf])\u4e00\u7d44(?![\u5408\u7e54\u4ef6\u6210\u614b\u88dd\u5206\u5225\u54e1\u5143])|\u81f3\u5c11\u4e00\u7d44(?![\u5408\u7e54\u4ef6\u6210\u614b\u88dd\u5206\u5225\u54e1\u5143])|\u81f3\u5c11(?=\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u53410-9])|\u81f3\u5c11\u4e00\u7a2e|\u81f3\u5c11\u5169\u7a2e|\u81f3\u5c11\u4e8c\u7a2e|\u81f3\u5c11\u4e09\u7a2e|\u8907\u6578\u7a2e|\u82e5\u5e72\u7a2e|\u6578\u7a2e|(?<!\u7b2c)[\u4e8c\u4e09\u56db]\u7a2e|\u5169\u500b\u6216\u66f4\u591a\u500b|\u5169\u7a2e\u6216\u66f4\u591a\u7a2e|\u5169\u689d\u6216\u66f4\u591a\u689d|\u4e8c\u500b\u6216\u66f4\u591a\u500b|\u4e09\u500b\u6216\u66f4\u591a\u500b|\u4e8c\u6216\u66f4\u591a\u500b|\u4e8c\u6216\u66f4\u591a\u7a2e|\u4e09\u6216\u66f4\u591a\u500b|\u5169\u500b\u6216\u591a\u500b|\u4e8c\u6216\u591a\u500b|\u4e8c\u6216\u591a\u7a2e|\u5169\u500b\u6216\u66f4\u591a|\u4e8c\u500b\u6216\u66f4\u591a|\u4e8c\u6216\u66f4\u591a|\u4e09\u6216\u66f4\u591a|\u4e00\u7a2e\u6216\u66f4\u591a\u7a2e|\u4e00\u7a2e\u6216\u8005\u591a\u7a2e|\u4e00\u7a2e\u6216\u591a\u7a2e|\u4e00\u7d44\u6216\u66f4\u591a\u7d44|\u4e00\u7d44\u6216\u591a\u7d44|\u4e00\u689d\u6216\u591a\u689d|\u4e00\u500b\u6216\u66f4\u591a\u500b|\u4e00\u500b\u6216\u8005\u591a\u500b|\u4e00\u500b\u6216\u591a\u500b|\u4e00\u6216\u66f4\u591a\u500b|\u4e00\u6216\u66f4\u591a\u7a2e|\u4e00\u6216\u591a\u7a2e|\u4e00\u6216\u66f4\u591a|\u4e00\u6216\u591a\u500b|\u81f3\u5c11[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e\u5343\\d]+\u500b?|\u5169\u500b|(?<!\u7b2c)(?:[\u5169\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341]|\u82e5\u5e72|\u8907\u6578)(?:\u6839(?![\u64da\u90e8\u7bc0\u76ee\u72c0])|\u689d(?![\u4ef6\u5f62\u7d0b\u78bc\u5e36\u72c0])|\u584a(?![\u72c0\u9ad4]))|(?<!\u7b2c)[\u591a\u6578]\u6839(?![\u64da\u90e8\u7bc0\u76ee\u72c0])|\u5169(?![\u7aef\u5074])|[\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341]+\u500b|\u4e00\u500b|\u4e00\u7a2e|\u4e00\u5c0d|\u8907\u6578\u689d|\u8907\u6578\u9053|\u591a\u689d|\u591a\u9053|\u6578\u689d|\u6578\u9053|\u8907\u6578\u500b|\u591a\u500b|\u6578\u500b|\u8907\u6578|(?<!\u7b2c)(?!(?<=\u9032)\u4e00\u6b65)\u4e00(?![\u540c\u9ad4])))([^\\s\uff0c\u3002\uff1b\uff1a\u3001\u53ca\u8207\u548c\u4e4b\u7684\u8a72\u5c07\u80fd\u9808\u61c9\u7686\u88ab\u65bc\u4ee5\u4e26\u4e14\u5176\u800c\u9084\u53e6\u6642\u5728\u66f4\u7531\u53c8\u4ea6\u9010\u5f9e]{2,12})",
+"flags": 0
+},
+{
+"p": "(?:\\s+[a-z]+(?:ing|ed))?\\s+(?:each\\s+other|one\\s+another)[.,;:]*$",
+"flags": 0
+},
+{
+"p": "(?:\\s+[a-z]+(?:ing|ed))?\\s+(?:each\\s+other|one\\s+another)[.,;:]*$",
+"flags": 2
+},
+{
+"p": "(?:^|,)[ \t]*([^ \t,]+)[ \t]+realm=([\"']?)([^\"']*)\\2",
+"flags": 2
+},
+{
+"p": "(?:^|[:;,]|\\band|\\bthen)\\s+(?:\\(?[a-z0-9]{1,2}\\)\\s*)?([a-z]{3,}ing)\\b",
+"flags": 0
+},
+{
+"p": "(?:^|[;:]\\s*|\bcomprising\\s*:?\\s*|[\\(\\[]\\s*[a-z0-9]+\\s*[\\)\\]]\\s*)([a-z][\\w\\-]*ing)\\s+(?:a|an|the|at\\s+least)\\b",
+"flags": 0
+},
+{
+"p": "(?:^|[;:]\\s*|\bcomprising\\s*:?\\s*|[\\(\\[]\\s*[a-z0-9]+\\s*[\\)\\]]\\s*)([a-z][\\w\\-]*ing)\\s+(?:a|an|the|at\\s+least)\\b",
+"flags": 2
+},
+{
+"p": "(?:^|[\uff0c\u3001\u3002\uff1b\\n\u3000])\u4e8e([^\\s\uff0c\u3002\uff1b\uff1a\u3001\u53ca\u4e0e\u548c\u4e4b\u7684\u8be5\u5c06\u80fd\u987b\u5e94\u7686\u88ab\u4e8e\u4ee5\u5e76\u4e14\u5176\u800c\u8fd8\u53e6\u65f6\u5728\u524d\u6240]{3,12})\u7684",
+"flags": 0
+},
+{
+"p": "(?:^|[\uff0c\u3001\u3002\uff1b\\n\u3000])\u65bc([^\\s\uff0c\u3002\uff1b\uff1a\u3001\u53ca\u8207\u548c\u4e4b\u7684\u8a72\u5c07\u80fd\u9808\u61c9\u7686\u88ab\u65bc\u4ee5\u4e26\u4e14\u5176\u800c\u9084\u53e6\u6642\u5728\u66f4\u524d\u6240]{3,12})\u7684",
+"flags": 0
+},
+{
+"p": "(?:from|to|by|with|for|in|on|at|of|via|the|said|wherein|which|that|when|where)\\b",
+"flags": 0
+},
+{
+"p": "(?:from|to|by|with|for|in|on|at|of|via|the|said|wherein|which|that|when|where)\\b",
+"flags": 2
+},
+{
+"p": "(?:out|in|up|down|for|back|rear|side)wards?",
+"flags": 0
+},
+{
+"p": "(?:\u4e00|\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e0-9]+)?\u8f38[\u51fa\u5165](?:\u9023\u63a5|\u65cb\u8f49)?",
+"flags": 0
+},
+{
+"p": "(?:\u4e00|\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e0-9]+)?\u8f93[\u51fa\u5165](?:\u8fde\u63a5|\u65cb\u8f6c)?",
+"flags": 0
+},
+{
+"p": "(?:\u4e0b\u4e00|\u4e0a\u4e00|\u524d\u4e00|\u5f8c\u4e00|\u6b21\u4e00|\u4e0a\u8ff0|\u524d\u8ff0|\u5f8c\u7e8c|\u6b64)?\u6b65\u9a5f?",
+"flags": 0
+},
+{
+"p": "(?:\u4e0e|\u548c|\u540c|\u901a\u8fc7|\u7ecf\u7531|\u5229\u7528)[^\uff0c,\uff1b;\u3002]*$",
+"flags": 0
+},
+{
+"p": "(?:\u4e3a|\u662f)([\\u4e00-\\u7683\\u7685-\\u9fff]{4,12}(?:\\([A-Za-z0-9]+\\))?)",
+"flags": 0
+},
+{
+"p": "(?:\u4e3a|\u662f)(\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\\d]+[\\u4e00-\\u7683\\u7685-\\u9fff]{1,10}(?:\\([A-Za-z0-9]+\\))?|[\\u4e00-\\u7683\\u7685-\\u9fff]{2,10}\\([A-Za-z0-9]+\\))",
+"flags": 0
+},
+{
+"p": "(?:\u4e8e|\u5728)(?P<noun>[A-Za-z0-9\uff0f\u4e00-\u4e4a\u4e4c-\u7683\u7685-\u9fff]{2,8}(?:\\([A-Za-z0-9]+\\))?)[\u4e4b\u7684]",
+"flags": 0
+},
+{
+"p": "(?:\u4ee5(?!\u53ca)|\u501f\u7531|\u900f\u8fc7|\u7ecf\u7531|\u5c06)(?P<noun>[A-Za-z0-9\uff0f\u4e00-\u4e4a\u4e4c-\u7683\u7685-\u9fff]{2,8}(?:\\([A-Za-z0-9]+\\))?)(?:\u5939\u6301|\u8986\u76d6|\u5305\u542b|\u5305\u62ec|\u5177\u6709|\u542b\u6709|\u5177\u5907|\u8bbe\u6709|\u8bbe\u7f6e|\u914d\u7f6e|\u5f62\u6210|\u6784\u6210|\u8fde\u63a5|\u8fde\u7ed3|\u63d0\u4f9b|\u5206\u9694|\u5212\u5206|\u5b9e\u65bd|\u5206\u4e3a|\u6784\u5efa|\u6d4b\u91cf|\u8680\u523b|\u9664\u53bb|\u88c5\u8bbe|\u5b89\u88c5|\u8f93\u51fa|\u8f93\u5165|\u53d1\u9001|\u63a5\u6536|\u4f20\u8f93|\u4f20\u9001|\u751f\u6210|\u83b7\u53d6|\u83b7\u5f97|\u786e\u5b9a|\u5b58\u50a8|\u8bfb\u53d6|\u5199\u5165|\u6267\u884c|\u5904\u7406|\u8ba1\u7b97)",
+"flags": 0
+},
+{
+"p": "(?:\u4ee5(?!\u53ca)|\u85c9\u7531|\u900f\u904e|\u7d93\u7531|\u5c07)(?P<noun>[A-Za-z0-9\uff0f\u4e00-\u4e4a\u4e4c-\u7683\u7685-\u9fff]{2,8}(?:\\([A-Za-z0-9]+\\))?)(?:\u593e\u6301|\u8986\u84cb|\u5305\u542b|\u5305\u62ec|\u5177\u6709|\u542b\u6709|\u5177\u5099|\u8a2d\u6709|\u8a2d\u7f6e|\u914d\u7f6e|\u5f62\u6210|\u69cb\u6210|\u9023\u63a5|\u9023\u7d50|\u63d0\u4f9b|\u5206\u9694|\u5283\u5206|\u5be6\u65bd|\u5206\u70ba|\u69cb\u5efa|\u6e2c\u91cf|\u8755\u523b|\u9664\u53bb|\u88dd\u8a2d|\u5b89\u88dd|\u8f38\u51fa|\u8f38\u5165|\u767c\u9001|\u63a5\u6536|\u50b3\u8f38|\u50b3\u9001|\u751f\u6210|\u7372\u53d6|\u7372\u5f97|\u78ba\u5b9a|\u5b58\u5132|\u8b80\u53d6|\u5beb\u5165|\u57f7\u884c|\u8655\u7406|\u8a08\u7b97)",
+"flags": 0
+},
+{
+"p": "(?:\u4f5c\u70ba|\u8f49\u8b8a\u70ba|\u8b8a\u70ba|\u8f49\u70ba|\u5283\u5206\u70ba|\u5206\u70ba)([A-Za-z0-9\\u4e00-\\u4e4a\\u4e4c-\\u7683\\u7685-\\u9fff]{2,10})",
+"flags": 0
+},
+{
+"p": "(?:\u4fa7|\u7aef|\u90e8|\u9762|\u6bb5|\u5c42|\u533a|\u9645|\u9645\u9762|\u5e95|\u9876|\u524d|\u540e|\u5de6|\u53f3|\u5185|\u5916|\u4e0a|\u4e0b|\u4fa7\u9762|\u7aef\u9762|\u7aef\u90e8|\u5e95\u90e8|\u9876\u90e8|\u524d\u9762|\u540e\u9762|\u5de6\u9762|\u53f3\u9762|\u5185\u90e8|\u5916\u90e8|\u4e0a\u90e8|\u4e0b\u90e8|\u5185\u4fa7|\u5916\u4fa7|\u5185\u7aef|\u5916\u7aef|\u5185\u5c42|\u5916\u5c42|\u5185\u9762|\u5916\u9762)",
+"flags": 0
+},
+{
+"p": "(?:\u5074|\u7aef|\u90e8|\u9762|\u6bb5|\u5c64|\u5340|\u969b|\u5e95|\u9802|\u524d|\u5f8c|\u5de6|\u53f3|\u5167|\u5916|\u4e0a|\u4e0b|\u5074\u9762|\u7aef\u9762|\u7aef\u90e8|\u5e95\u90e8|\u9802\u90e8|\u524d\u9762|\u5f8c\u9762|\u5de6\u9762|\u53f3\u9762|\u5167\u90e8|\u5916\u90e8|\u4e0a\u90e8|\u4e0b\u90e8|\u5167\u5074|\u5916\u5074|\u5167\u7aef|\u5916\u7aef|\u5167\u5c64|\u5916\u5c64|\u5167\u9762|\u5916\u9762)",
+"flags": 0
+},
+{
+"p": "(?:\u5176\u7279\u5fb5\u5728\u65bc|\u5176\u6539\u826f\u5728\u65bc|\uff0c|,)",
+"flags": 0
+},
+{
+"p": "(?:\u5177\u6709|\u5305\u542b|\u5305\u62ec|\u542b\u6709|\u8a2d\u6709|\u5177\u5099|\u8a2d\u7f6e|\u914d\u7f6e|\u5b89\u88dd|\u88dd\u8a2d|\u5f62\u6210|\u69cb\u6210|\u63d0\u4f9b|\u9023\u63a5|\u9023\u7d50|\u7372\u53d6|\u7372\u5f97|\u5f97\u5230|\u751f\u6210|\u7522\u751f|\u767c\u51fa|\u767c\u9001|\u63a5\u6536|\u8f38\u51fa|\u8f38\u5165|\u50b3\u9001|\u5b58\u5132|\u78ba\u5b9a|\u6d89\u53ca|\u9032\u884c|\u8abf\u7528|\u904b\u884c|\u8abf\u6574|\u5efa\u7acb|\u69cb\u5efa|\u88fd\u5f97|\u6839\u64da|\u5b58\u5728|\u57f7\u884c|\u593e\u6301)(\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\\d]+[\\u4e00-\\u4e4a\\u4e4c-\\u7683\\u7685-\\u9fff]+(?:\\([A-Za-z0-9]+\\))?|[\\u4e00-\\u4e4a\\u4e4c-\\u7683\\u7685-\\u9fff]+\\([A-Za-z0-9]+\\)|(?!\u7b2c|\u6240\u8ff0|\u8a72|\u524d\u8ff0|\u8a72\u7b49|\u8a72\u4e9b)(?:(?!(?:\u5177\u6709|\u5305\u542b|\u5305\u62ec|\u542b\u6709|\u8a2d\u6709|\u5177\u5099|\u8a2d\u7f6e|\u914d\u7f6e|\u5b89\u88dd|\u88dd\u8a2d|\u5f62\u6210|\u69cb\u6210|\u63d0\u4f9b|\u9023\u63a5|\u9023\u7d50|\u7372\u53d6|\u7372\u5f97|\u5f97\u5230|\u751f\u6210|\u7522\u751f|\u767c\u51fa|\u767c\u9001|\u63a5\u6536|\u8f38\u51fa|\u8f38\u5165|\u50b3\u9001|\u5b58\u5132|\u78ba\u5b9a|\u6d89\u53ca|\u9032\u884c|\u8abf\u7528|\u904b\u884c|\u8abf\u6574|\u5efa\u7acb|\u69cb\u5efa|\u88fd\u5f97|\u6839\u64da|\u5b58\u5728|\u57f7\u884c|\u593e\u6301))[\\u4e00-\\u4e4a\\u4e4c-\\u7683\\u7685-\\u9fff]){3,20})(?![\u7684\u4e4b])",
+"flags": 0
+},
+{
+"p": "(?:\u5177\u6709|\u5305\u542b|\u5305\u62ec|\u542b\u6709|\u8bbe\u6709|\u8bbe\u7f6e|\u914d\u7f6e|\u5b89\u88c5|\u88c5\u8bbe|\u5f62\u6210|\u6784\u6210|\u63d0\u4f9b|\u8fde\u63a5|\u8fde\u7ed3|\u83b7\u53d6|\u83b7\u5f97|\u5f97\u5230|\u751f\u6210|\u4ea7\u751f|\u53d1\u51fa|\u53d1\u9001|\u63a5\u6536|\u8f93\u51fa|\u8f93\u5165|\u4f20\u9001|\u5b58\u50a8|\u786e\u5b9a|\u6d89\u53ca|\u8fdb\u884c|\u8c03\u7528|\u8fd0\u884c|\u8c03\u6574|\u5efa\u7acb|\u6784\u5efa|\u5236\u5f97|\u6839\u636e|\u5b58\u5728|\u4f7f\u7528)(\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\\d]+[\\u4e00-\\u4e4a\\u4e4c-\\u7683\\u7685-\\u9fff]+(?:\\([A-Za-z0-9]+\\))?|[\\u4e00-\\u4e4a\\u4e4c-\\u7683\\u7685-\\u9fff]+\\([A-Za-z0-9]+\\)|(?!\u7b2c|\u6240\u8ff0|\u8be5|\u524d\u8ff0)(?:(?!(?:\u5177\u6709|\u5305\u542b|\u5305\u62ec|\u542b\u6709|\u8bbe\u6709|\u8bbe\u7f6e|\u914d\u7f6e|\u5b89\u88c5|\u88c5\u8bbe|\u5f62\u6210|\u6784\u6210|\u63d0\u4f9b|\u8fde\u63a5|\u8fde\u7ed3|\u83b7\u53d6|\u83b7\u5f97|\u5f97\u5230|\u751f\u6210|\u4ea7\u751f|\u53d1\u51fa|\u53d1\u9001|\u63a5\u6536|\u8f93\u51fa|\u8f93\u5165|\u4f20\u9001|\u5b58\u50a8|\u786e\u5b9a|\u6d89\u53ca|\u8fdb\u884c|\u8c03\u7528|\u8fd0\u884c|\u8c03\u6574|\u5efa\u7acb|\u6784\u5efa|\u5236\u5f97|\u6839\u636e|\u5b58\u5728|\u4f7f\u7528))[\\u4e00-\\u4e4a\\u4e4c-\\u7683\\u7685-\\u9fff]){3,20})",
+"flags": 0
+},
+{
+"p": "(?:\u5177\u6709|\u5305\u62ec|\u5305\u542b|\u542b\u6709|\u5177\u5099|\u8a2d\u6709)[\uff1a:]\\s*([^\u3002]+)",
+"flags": 0
+},
+{
+"p": "(?:\u5305\u62ec|\u5305\u542b)((?:[\u4e00-\u9fff]{2,12}[\u3001\uff0c])+(?:[\u4e00-\u9fff]{2,12}(?:\u4ee5\u53ca|\u53ca|\u548c|\u6216))?[\u4e00-\u9fff]{2,12})|(?:\u5177\u6709|\u5177\u5099|\u8a2d\u6709|\u542b\u6709)((?:[\u4e00-\u9fff]{2,12}[\u3001\uff0c]){2,}(?:[\u4e00-\u9fff]{2,12}(?:\u4ee5\u53ca|\u53ca|\u548c|\u6216))?[\u4e00-\u9fff]{2,12})",
+"flags": 0
+},
+{
+"p": "(?:\u5305\u62ec|\u5305\u542b)((?:[\u4e00-\u9fff]{2,12}[\u3001\uff0c])+(?:[\u4e00-\u9fff]{2,12}(?:\u4ee5\u53ca|\u53ca|\u548c|\u6216))?[\u4e00-\u9fff]{2,12})|(?:\u5177\u6709|\u5177\u5907|\u8bbe\u6709|\u542b\u6709)((?:[\u4e00-\u9fff]{2,12}[\u3001\uff0c]){2,}(?:[\u4e00-\u9fff]{2,12}(?:\u4ee5\u53ca|\u53ca|\u548c|\u6216))?[\u4e00-\u9fff]{2,12})",
+"flags": 0
+},
+{
+"p": "(?:\u5305\u62ec|\u5305\u542b|\u4e3a|\u662f)\\s*([\u4e00-\u9fff]{2,12})([A-Z][A-Za-z0-9]{1,4})(?=[\uff0c\u3002\uff1b,;:\u3001(\uff08]|\u7684|\u6240\u8ff0|\u5b9e\u65bd|\u662f|\u4e3a|\u5177\u6709|$|\\s)",
+"flags": 0
+},
+{
+"p": "(?:\u5305\u62ec\u4ee5\u4e0b|\u8fd8\u5305\u62ec|\u8fd8\u5305\u542b|\u8fdb\u4e00\u6b65\u5305\u62ec|\u8fdb\u4e00\u6b65\u5305\u542b|\u5305\u62ec|\u5305\u542b|\u542b\u6709|\u5177\u6709|\u5177\u5907|\u8bbe\u6709)([\\u4e00-\\u7683\\u7685-\\u9fff]{2,}(?:\u3001[\\u4e00-\\u7683\\u7685-\\u9fff]{2,})+)",
+"flags": 0
+},
+{
+"p": "(?:\u5305\u62ec\u4ee5\u4e0b|\u8fd8\u5305\u62ec|\u8fd8\u5305\u542b|\u8fdb\u4e00\u6b65\u5305\u62ec|\u8fdb\u4e00\u6b65\u5305\u542b|\u5305\u62ec|\u5305\u542b|\u542b\u6709|\u5177\u6709|\u5177\u5907|\u8bbe\u6709)[\uff1a:]\\s*([^\u3002]+)",
+"flags": 0
+},
+{
+"p": "(?:\u53e6\u4e00\u5074|(?<!\u7b2c)(?:\u4e00\u5074|\u5169\u5074|\u4e8c\u5074)|\u5916\u5074|\u5167\u5074|\u5185\u5074|\u5468\u7de3|\u5468\u908a|\u5468\u570d|\u5916\u5468|\u5167\u5468)$",
+"flags": 0
+},
+{
+"p": "(?:\u56fe|\u9644\u56fe)\\s*(\\d+)",
+"flags": 0
+},
+{
+"p": "(?:\u57fa\u4e8e|\u6765\u81ea)([\\u4e00-\\u7683\\u7685-\\u9fff]{2,12}(?:\\([A-Za-z0-9]+\\))?)",
+"flags": 0
+},
+{
+"p": "(?:\u57fa\u65bc|\u4f86\u81ea)([\\u4e00-\\u9fff]{2,10})",
+"flags": 0
+},
+{
+"p": "(?:\u5939\u6301|\u5305\u542b|\u5305\u62ec|\u5177\u6709|\u542b\u6709|\u5177\u5907|\u8bbe\u6709|\u8bbe\u7f6e|\u914d\u7f6e|\u5b89\u88c5|\u88c5\u8bbe|\u5f62\u6210|\u6784\u6210|\u8fde\u63a5|\u8fde\u7ed3|\u63d0\u4f9b|\u6784\u5efa)(?P<noun>[A-Za-z0-9\uff0f\u4e00-\u4e4a\u4e4c-\u7683\u7685-\u9fff]{2,8}(?:\\([A-Za-z0-9]+\\))?)[\u4e4b\u7684]",
+"flags": 0
+},
+{
+"p": "(?:\u593e\u6301|\u5305\u542b|\u5305\u62ec|\u5177\u6709|\u542b\u6709|\u5177\u5099|\u8a2d\u6709|\u8a2d\u7f6e|\u914d\u7f6e|\u5b89\u88dd|\u88dd\u8a2d|\u5f62\u6210|\u69cb\u6210|\u9023\u63a5|\u9023\u7d50|\u63d0\u4f9b|\u69cb\u5efa)(?P<noun>[A-Za-z0-9\uff0f\u4e00-\u4e4a\u4e4c-\u7683\u7685-\u9fff]{2,8}(?:\\([A-Za-z0-9]+\\))?)[\u4e4b\u7684]",
+"flags": 0
+},
+{
+"p": "(?:\u5982|\u4f9d\u64da|\u6839\u64da|\u4f9d)?\\s*(?:(?:\u524d\u8ff0|\u4ee5\u4e0a|\u524d\u9762|\u524d\u5217|\u524d)\\s*\u8acb\u6c42\u9805\\s*(?:\u4e2d\\s*)?\u4efb\\s*[\u4e00]?\\s*\u9805?|\u4efb\\s*[\u4e00]?\\s*(?:\u524d\u8ff0|\u4ee5\u4e0a|\u524d\u9762|\u524d\u5217)\\s*\u8acb\u6c42\u9805)\\s*(?:\u6240(?:\u8ff0|\u8a18\u8f09|\u63ed\u793a|\u63cf\u8ff0))?[\u4e4b\u7684]?",
+"flags": 0
+},
+{
+"p": "(?:\u5982|\u4f9d\u64da|\u6839\u64da|\u4f9d)?\\s*(?:\u8acb\u6c42\u9805|\u7533\u8acb\u5c08\u5229\u7bc4\u570d)\\s*\u7b2c?\\s*(\\d+)\\s*\u9805?(?:\\s*(?:~|\u81f3|\u5230)\\s*(?:(?:\u8acb\u6c42\u9805|\u7533\u8acb\u5c08\u5229\u7bc4\u570d)\\s*)?\u7b2c?\\s*(\\d+)\\s*\u9805?)?((?:\\s*(?:\u6216|\u3001)\\s*(?:(?:\u8acb\u6c42\u9805|\u7533\u8acb\u5c08\u5229\u7bc4\u570d)\\s*)?\u7b2c?\\s*\\d+\\s*\u9805?)*)(?:\\s*\u4e2d\\s*\u4efb\u4e00?\u9805)?\\s*(?:\u6240(?:\u8ff0|\u8a18\u8f09|\u63ed\u793a|\u63cf\u8ff0))?[\u4e4b\u7684]?",
+"flags": 0
+},
+{
+"p": "(?:\u5982|\u6839\u636e|\u4f9d\u636e|\u6309\u7167|\u4f9d\u7167|\u57fa\u4e8e|\u4f9d)?\\s*(?:(?:\u524d\u8ff0|\u4ee5\u4e0a|\u524d\u9762|\u524d)\\s*\u6743\u5229\u8981\u6c42\\s*(?:\u4e2d\\s*)?\u4efb\\s*[\u4e00]?\\s*\u9879?|\u4efb\\s*[\u4e00]?\\s*(?:\u524d\u8ff0|\u4ee5\u4e0a|\u524d\u9762)\\s*\u6743\u5229\u8981\u6c42)\\s*(?:\u6240(?:\u8ff0|\u8bb0\u8f7d|\u63ed\u793a|\u63cf\u8ff0)\u7684?)?",
+"flags": 0
+},
+{
+"p": "(?:\u5982|\u6839\u636e|\u4f9d\u636e|\u6309\u7167|\u4f9d\u7167|\u57fa\u4e8e|\u4f9d)?\\s*\u6743\u5229\u8981\u6c42\\s*(?P<spec>(?:\\d+\\s*[\u81f3\u5230\\-]\\s*\\d+(?:\\s*\u4e2d?\\s*\u4efb[\u4e00\u610f]\\s*\u9879)?|\\d+(?:\\s*[\u3001,]\\s*\\d+)+(?:\\s*\u6216\\s*\\d+)?|\\d+\\s*\u6216\\s*\\d+|\\d+))\\s*(?:\u6240(?:\u8ff0|\u8bb0\u8f7d|\u63ed\u793a|\u63cf\u8ff0)\u7684?)?",
+"flags": 0
+},
+{
+"p": "(?:\u5e94\u7528\u4e8e|\u4f5c\u7528\u4e8e|\u4f4d\u4e8e|\u7f6e\u4e8e|\u8bbe\u4e8e|\u5e03\u7f6e\u4e8e|\u8bbe\u7f6e\u4e8e|\u56fa\u5b9a\u4e8e)([\\u4e00-\\u7683\\u7685-\\u9fff]{2,12}(?:\\([A-Za-z0-9]+\\))?)",
+"flags": 0
+},
+{
+"p": "(?:\u5f0f|\u5316\u5408\u7269|\u5316\u5b78\u5f0f|\u7d50\u69cb\u5f0f)[(\uff08]\\s*([IVXivx]{1,4}|[a-z]?[0-9]{1,3}[a-z]?)\\s*[)\uff09]",
+"flags": 0
+},
+{
+"p": "(?:\u5f62\u6210|\u5b89\u88c5|\u5b58\u50a8)\u6709([\\u4e00-\\u7683\\u7685-\\u9fff]{2,12}(?:\\([A-Za-z0-9]+\\))?)",
+"flags": 0
+},
+{
+"p": "(?:\u6240|\u7531)?\u7ec4\u6210[\u4e4b\u7684]\u7fa4\u7ec4",
+"flags": 0
+},
+{
+"p": "(?:\u6240\u5bf9\u5e94|\u6309\u7167\u9884\u8bbe|\u76f8\u5bf9\u5e94|\u63a5\u6536\u5230|\u9884\u8bbe|\u6240\u9700|\u76f8\u5173|\u5bf9\u5e94|\u5339\u914d|\u5f97\u5230|\u5236\u5f97|\u6267\u884c|\u5236\u9020|\u76f8\u8fde|\u751f\u6210|\u8fde\u63a5|\u5f62\u6210|\u7ec4\u6210|\u8986\u76d6|\u6784\u6210|\u8bbe\u7f6e|\u914d\u7f6e|\u5b89\u88c5|\u63d0\u4f9b|\u83b7\u53d6|\u83b7\u5f97|\u4ea7\u751f|\u6240\u8ff0\u5305\u62ec|\u6240\u8ff0\u5305\u542b|\u6240\u8ff0\u5177\u6709|\u9644\u52a0|\u589e\u52a0|\u51cf\u5c11|\u6539\u53d8|\u4fee\u6539|\u5305\u62ec|\u5305\u542b|\u5177\u6709)\u7684([\\u4e00-\\u7683\\u7685-\\u9fff]{2,12}(?:\\([A-Za-z0-9]+\\))?)",
+"flags": 0
+},
+{
+"p": "(?:\u6240\u7d44\u6210|\u7d44\u6210)[\u4e4b\u7684]\u7fa4\u7d44",
+"flags": 0
+},
+{
+"p": "(?:\u6240\u8ff0[\u4e4b\u7684]|(?<=\\d)[\u4e4b\u7684])(.+?)(?:\uff0c|,|\u5176\u7279\u5fb5|\u5176\u6539\u826f|$)",
+"flags": 0
+},
+{
+"p": "(?:\u6240\u8ff0|\u524d\u8ff0|\u8a72)(?P<owner>[\\u4e00-\\u9fff]{2,16}?)(?:\u4e4b\u4e2d|\u5167|\u4e2d|\u4e0a)?[\u7684\u4e4b](?:\u81f3\u5c11\u4e00\u90e8\u5206|\u81f3\u5c11\u90e8\u5206|\u4e00\u90e8\u5206)?$",
+"flags": 0
+},
+{
+"p": "(?:\u6240\u8ff0|\u524d\u8ff0|\u8a72)[^\uff0c\u3002\uff1b\uff1a\u3001,;:\\s]{0,10}$",
+"flags": 0
+},
+{
+"p": "(?:\u6240\u8ff0|\u524d\u8ff0|\u8a72\u7b49|\u8a72\u4e9b|\u8a72)((?:(?!\u6240\u8ff0|\u524d\u8ff0|\u8a72)[\\u4e00-\\u9fffA-Za-z0-9]){2,16}?)(?=[\uff0c\u3002\uff1b\uff1a\u3001,.;:\uff08(\u7684\u4e4b\u8207\u53ca\u548c\u6216\\s]|$)",
+"flags": 0
+},
+{
+"p": "(?:\u6240\u8ff0|\u524d\u8ff0|\u8be5)((?:(?!\u6240\u8ff0|\u524d\u8ff0|\u8be5)[\\u4e00-\\u9fffA-Za-z0-9]){2,16}?)(?=[\uff0c\u3002\uff1b\uff1a\u3001,.;:\uff08(\u7684\u4e4b\u4e0e\u53ca\u548c\u6216\\s]|$)",
+"flags": 0
+},
+{
+"p": "(?:\u6240\u8ff0|\u524d\u8ff0|\u8be5)(?P<owner>[\\u4e00-\\u9fff]{2,16}?)(?:\u4e4b\u4e2d|\u5185|\u4e2d|\u4e0a)?[\u7684\u4e4b](?:\u81f3\u5c11\u4e00\u90e8\u5206|\u81f3\u5c11\u90e8\u5206|\u4e00\u90e8\u5206)?$",
+"flags": 0
+},
+{
+"p": "(?:\u6240\u8ff0|\u524d\u8ff0|\u8be5)[\\u4e00-\\u9fff]{2,12}(?:\\u4e3a|\\u7cfb|\\u662f|\\u7531)(?P<y>[\\u4e00-\\u9fff]{2,12})(?:\\u5f62\\u6210|\\u6784\\u6210|\\u5236\\u6210|\\u7ec4\\u6210)?[\\uff0c,\\u3002\\uff1b;]\\s*(?:\u6240\u8ff0|\u524d\u8ff0|\u8be5)(?P=y)",
+"flags": 0
+},
+{
+"p": "(?:\u6240\u8ff0|\u524d\u8ff0|\u8be5)[^\uff0c\u3002\uff1b\uff1a\u3001,;:\\s]{0,10}$",
+"flags": 0
+},
+{
+"p": "(?:\u6240\u8ff0|\u8a72|\u524d\u8ff0)[\\u4e00-\\u7683\\u7685-\\u9fff]{2,4}\u7684([\\u4e00-\\u7683\\u7685-\\u9fff]{2,}(?:\\([A-Za-z0-9]+\\))?)",
+"flags": 0
+},
+{
+"p": "(?:\u6240\u8ff0|\u8a72|\u524d\u8ff0)[\\u4e00-\\u7683\\u7685-\\u9fff]{2,}\\([A-Za-z0-9]+\\)\u7684([\\u4e00-\\u7683\\u7685-\\u9fff]{2,}(?:\\([A-Za-z0-9]+\\))?)",
+"flags": 0
+},
+{
+"p": "(?:\u6240\u8ff0|\u8a72|\u524d\u8ff0)[^\uff0c,\uff1b;\u3002\uff1a:\u70ba]{1,24}\u70ba$",
+"flags": 0
+},
+{
+"p": "(?:\u6240\u8ff0|\u8be5|\u524d\u8ff0)[\\u4e00-\\u7683\\u7685-\\u9fff]{2,4}\u7684([\\u4e00-\\u7683\\u7685-\\u9fff]{2,}(?:\\([A-Za-z0-9]+\\))?)",
+"flags": 0
+},
+{
+"p": "(?:\u6240\u8ff0|\u8be5|\u524d\u8ff0)[\\u4e00-\\u7683\\u7685-\\u9fff]{2,}\\([A-Za-z0-9]+\\)\u7684([\\u4e00-\\u7683\\u7685-\\u9fff]{2,}(?:\\([A-Za-z0-9]+\\))?)",
+"flags": 0
+},
+{
+"p": "(?:\u65bc|\u5728)(?P<noun>[A-Za-z0-9\uff0f\u4e00-\u4e4a\u4e4c-\u7683\u7685-\u9fff]{2,8}(?:\\([A-Za-z0-9]+\\))?)\u4e4b",
+"flags": 0
+},
+{
+"p": "(?:\u65bc|\u5728|\u5230|\u81f3|\u5f9e|\u671d)(?P<noun>[\\u4e00-\\u4e4a\\u4e4c-\\u7683\\u7685-\\u9fff]{2,6})(?:\u4e0a\u90e8|\u4e0b\u90e8|\u5167\u90e8|\u5916\u90e8|\u4e0a\u65b9|\u4e0b\u65b9|\u5167\u5074|\u5916\u5074|\u9802\u90e8|\u5e95\u90e8|\u524d\u90e8|\u5f8c\u90e8|\u5074\u9762|\u8868\u9762|\u5167\u9762|\u5916\u9762|\u5167\u58c1|\u5916\u58c1|\u4e0a\u7aef|\u4e0b\u7aef)\u7684",
+"flags": 0
+},
+{
+"p": "(?:\u671d[\u5916\u5167\u5185\u4e0a\u4e0b\u524d\u5f8c\u540e\u5de6\u53f3]?|(?<=[\u4e00-\u9fff]{2}\u65b9\u5411)\u9593\u9694)$",
+"flags": 0
+},
+{
+"p": "(?:\u671d[\u5916\u5185\u4e0a\u4e0b\u524d\u540e\u5de6\u53f3]?|(?<=[\u4e00-\u9fff]{2}\u65b9\u5411)\u95f4\u9694)$",
+"flags": 0
+},
+{
+"p": "(?:\u7535|\u6db2\u538b|\u78c1|\u673a\u68b0|\u6d41\u4f53)?(?:\u8fde\u63a5|\u8054\u63a5|\u8026\u5408|\u8026\u63a5|\u56fa\u5b9a|\u9644\u7740|\u7c98\u9644|\u710a\u63a5|\u5b89\u88c5)(?:(?:\u4e8e|\u81f3|\u5230)(?:\u6240\u8ff0|\u8be5|\u524d\u8ff0|\u4e00|\u7b2c)|[\uff0c,\uff1b;\u3002])",
+"flags": 0
+},
+{
+"p": "(?:\u7535\u6027|\u7535\u5bb9\u6027|\u7535\u5bb9|\u7535|\u5149\u5b66|\u901a\u4fe1\u5730|\u901a\u8baf\u5730|\u53ef\u901a\u4fe1\u5730|\u901a\u4fe1|\u901a\u8baf|\u53ef\u64cd\u4f5c\u6027\u5730|\u53ef\u64cd\u4f5c\u5730|\u64cd\u4f5c\u6027\u5730|\u64cd\u4f5c\u4e0a|\u76f4\u63a5|\u95f4\u63a5|\u673a\u68b0\u5730|\u673a\u68b0|\u78c1\u6027|\u6d41\u4f53|\u53ef\u79fb\u9664\u5730|\u53ef\u62c6\u5378\u5730)?(?:\u8026\u5408|\u8026\u63a5|\u5171\u63a5|\u8fde\u63a5|\u8fde\u7ed3)(?=[\u81f3\u5230](?:\u8be5|\u6240\u8ff0|\u524d\u8ff0|\u4e00|\u7b2c|\u5176|$|\u5927\u4e8e|\u5c0f\u4e8e|\u9ad8\u4e8e|\u4f4e\u4e8e|\u7b49\u4e8e|[\u5927\u5c0f\u9ad8\u4f4e\u7b49]$))",
+"flags": 0
+},
+{
+"p": "(?:\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\\d]+|\u7684|\u4e4b|\u63a5\u6536|\u96fb\u58d3)$",
+"flags": 0
+},
+{
+"p": "(?:\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e0-9]+|(?:\u81f3\u5c11|\u81f3\u591a|\u4e0d\u8d85\u904e|\u4e0d\u8d85\u8fc7)?(?:\u7ea6|\u7d04|\u5927\u7ea6|\u5927\u7d04)?[0-9\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e]+(?:\u4e2a|\u500b|\u689d|\u6761|\u7a2e|\u79cd|\u8005|\u6b21|\u9805|\u9879)?)",
+"flags": 0
+},
+{
+"p": "(?:\u7b2c\\s*\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?\\s*(?:\u56fe|\u9644\u56fe)(?:(?:\\s*(?:\u4ee5\u53ca|\u81f3|\u5230|\\~|\uff5e|\u2013|\u2014|\\-|\u3001|\u53ca|\u548c|\u4e0e|\uff0c|,))+\\s*(?:\u7b2c\\s*\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?\\s*(?:\u56fe|\u9644\u56fe)|(?:\u56fe|\u9644\u56fe)\\s*\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?|\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?))*|(?<![\u5730\u7f29\u610f\u7a0b\u6784\u7565\u8349\u84dd\u7248\u62fc\u5236])(?:\u56fe|\u9644\u56fe)\\s*\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?(?:(?:\\s*(?:\u4ee5\u53ca|\u81f3|\u5230|\\~|\uff5e|\u2013|\u2014|\\-|\u3001|\u53ca|\u548c|\u4e0e|\uff0c|,))+\\s*(?:\u7b2c\\s*\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?\\s*(?:\u56fe|\u9644\u56fe)|(?:\u56fe|\u9644\u56fe)\\s*\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?|\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?))*)",
+"flags": 0
+},
+{
+"p": "(?:\u7b2c\\s*\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?\\s*\u5716(?:(?:\\s*(?:\u4ee5\u53ca|\u81f3|\u5230|\\~|\uff5e|\u2013|\u2014|\\-|\u3001|\u53ca|\u548c|\u8207|\uff0c|,))+\\s*(?:\u7b2c\\s*\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?\\s*\u5716|\u5716\\s*\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?|\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?))*|(?<![\u5730\u7e2e\u610f\u7a0b\u69cb\u7565\u8349\u85cd\u7248\u62fc\u88fd])\u5716\\s*\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?(?:(?:\\s*(?:\u4ee5\u53ca|\u81f3|\u5230|\\~|\uff5e|\u2013|\u2014|\\-|\u3001|\u53ca|\u548c|\u8207|\uff0c|,))+\\s*(?:\u7b2c\\s*\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?\\s*\u5716|\u5716\\s*\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?|\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?))*)",
+"flags": 0
+},
+{
+"p": "(?:\u81f3\u5c11)?(?:[\u4e00\u4e8c\u5169\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341]|\u591a|\u8907\u6578|\u6578|\u5404|\u6bcf)\u500b?(?:\u6240\u8ff0|\u8a72\u7b49|\u8a72\u4e9b|\u8a72|\u524d\u8ff0)",
+"flags": 0
+},
+{
+"p": "(?:\u8207|\u548c|\u540c|\u901a\u904e|\u7d93\u7531|\u5229\u7528)[^\uff0c,\uff1b;\u3002]*$",
+"flags": 0
+},
+{
+"p": "(?:\u8a72|\u6240\u8ff0|\u524d\u8ff0)\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341]+(?:\u4ee5\u53ca|\u53ca|\u8207|\u548c|\u3001)$",
+"flags": 0
+},
+{
+"p": "(?:\u8a72\u7b49|\u8a72\u4e9b)",
+"flags": 0
+},
+{
+"p": "(?:\u8a72\u7b49|\u8a72\u4e9b|\u6240\u8ff0|\u524d\u8ff0|\u8a72)[\\u4e00-\\u9fff]{2,12}(?:\\u70ba|\\u4fc2|\\u662f|\\u7531)(?P<y>[\\u4e00-\\u9fff]{2,12})(?:\\u5f62\\u6210|\\u69cb\\u6210|\\u88fd\\u6210|\\u7d44\\u6210)?[\\uff0c,\\u3002\\uff1b;]\\s*(?:\u8a72\u7b49|\u8a72\u4e9b|\u6240\u8ff0|\u524d\u8ff0|\u8a72)(?P=y)",
+"flags": 0
+},
+{
+"p": "(?:\u8acb\u6c42\u9805|\u4efb\u4e00\u9805|\u7533\u8acb\u5c08\u5229\u7bc4\u570d)",
+"flags": 0
+},
+{
+"p": "(?:\u8acb\u6c42\u9805|\u7533\u8acb\u5c08\u5229\u7bc4\u570d)\\s*\u7b2c?\\s*\\d+\\s*\u9805?(?:\\s*(?:~|\u81f3|\u5230)\\s*(?:(?:\u8acb\u6c42\u9805|\u7533\u8acb\u5c08\u5229\u7bc4\u570d)\\s*)?\u7b2c?\\s*\\d+\\s*\u9805?)?(?:\\s*(?:\u6216|\u3001)\\s*(?:(?:\u8acb\u6c42\u9805|\u7533\u8acb\u5c08\u5229\u7bc4\u570d)\\s*)?\u7b2c?\\s*\\d+\\s*\u9805?)*(?:\\s*\u4e2d\\s*\u4efb\u4e00?\u9805)?\\s*(?:\u6240(?:\u8ff0|\u8a18\u8f09|\u63ed\u793a|\u63cf\u8ff0))?[\u4e4b\u7684]?",
+"flags": 0
+},
+{
+"p": "(?:\u8ba1\u7b97\u673a|\u673a\u5668)\\s*\u53ef\u8bfb(?:\u5b58\u50a8)?(?:\u4ecb\u8d28|\u5a92\u4f53)|\u5b58\u50a8\u4ecb\u8d28|\u8bb0\u5f55\u4ecb\u8d28",
+"flags": 0
+},
+{
+"p": "(?:\u8be5|\u6240\u8ff0|\u524d\u8ff0)\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341]+(?:\u4ee5\u53ca|\u53ca|\u4e0e|\u548c|\u3001)$",
+"flags": 0
+},
+{
+"p": "(?:\u8f6c\u53d8\u4e3a|\u53d8\u4e3a|\u8f6c\u4e3a|\u5212\u5206\u4e3a|\u5206\u4e3a)([\\u4e00-\\u7683\\u7685-\\u9fff]{2,12}(?:\\([A-Za-z0-9]+\\))?)",
+"flags": 0
+},
+{
+"p": "(?:\u8fdb\u5165|\u53d8\u5316|\u4e0b\u964d|\u4e0a\u5347|\u8fd4\u56de|\u8f6c\u53d8|\u5347\u9ad8|\u964d\u4f4e|\u79fb\u52a8|\u8f6c\u52a8|\u65cb\u8f6c|\u6ed1\u52a8|\u8f6c\u79fb|\u653e\u7535|\u7a81\u51fa|\u504f\u7f6e|\u504f\u8f6c|\u5165\u5c04|\u63d2\u5165|\u6446\u52a8|\u56de\u5230|\u9000\u56de|\u6d41\u52a8|\u6d41\u5165|\u6d41\u5411|\u5347\u6e29|\u964d\u6e29|\u6269\u6563|\u6536\u7f29|\u81a8\u80c0)(?=[\u81f3\u5230](?:\u8be5|\u6240\u8ff0|\u524d\u8ff0|\u4e00|\u7b2c|\u5176|$))",
+"flags": 0
+},
+{
+"p": "(?:\u901a\u4fe1\u5730|\u901a\u8a0a\u5730|\u53ef\u901a\u4fe1\u5730|\u53ef\u64cd\u4f5c\u6027\u5730|\u53ef\u64cd\u4f5c\u5730|\u53ef\u64cd\u4f5c|\u64cd\u4f5c\u6027\u5730|\u6a5f\u68b0\u5730|\u53ef\u79fb\u9664\u5730|\u53ef\u62c6\u5378\u5730)$",
+"flags": 0
+},
+{
+"p": "(?:\u901a\u4fe1\u5730|\u901a\u8a0a\u5730|\u53ef\u901a\u4fe1\u5730|\u53ef\u64cd\u4f5c\u6027\u5730|\u53ef\u64cd\u4f5c\u5730|\u64cd\u4f5c\u6027\u5730|\u6a5f\u68b0\u5730|\u53ef\u79fb\u9664\u5730|\u53ef\u62c6\u5378\u5730|\u76f4\u63a5|\u9593\u63a5)$",
+"flags": 0
+},
+{
+"p": "(?:\u901a\u4fe1\u5730|\u901a\u8baf\u5730|\u53ef\u901a\u4fe1\u5730|\u53ef\u64cd\u4f5c\u6027\u5730|\u53ef\u64cd\u4f5c\u5730|\u53ef\u64cd\u4f5c|\u64cd\u4f5c\u6027\u5730|\u673a\u68b0\u5730|\u53ef\u79fb\u9664\u5730|\u53ef\u62c6\u5378\u5730)$",
+"flags": 0
+},
+{
+"p": "(?:\u901a\u4fe1\u5730|\u901a\u8baf\u5730|\u53ef\u901a\u4fe1\u5730|\u53ef\u64cd\u4f5c\u6027\u5730|\u53ef\u64cd\u4f5c\u5730|\u64cd\u4f5c\u6027\u5730|\u673a\u68b0\u5730|\u53ef\u79fb\u9664\u5730|\u53ef\u62c6\u5378\u5730|\u76f4\u63a5|\u95f4\u63a5)$",
+"flags": 0
+},
+{
+"p": "(?:\u9032\u5165|\u8b8a\u5316|\u4e0b\u964d|\u4e0a\u5347|\u8fd4\u56de|\u8f49\u8b8a|\u5347\u9ad8|\u964d\u4f4e|\u79fb\u52d5|\u8f49\u52d5|\u65cb\u8f49|\u6ed1\u52d5|\u8f49\u79fb|\u653e\u96fb|\u7a81\u51fa|\u504f\u7f6e|\u504f\u8f49|\u5165\u5c04|\u63d2\u5165|\u64fa\u52d5|\u56de\u5230|\u9000\u56de|\u6d41\u52d5|\u6d41\u5165|\u6d41\u5411|\u5347\u6eab|\u964d\u6eab|\u64f4\u6563|\u6536\u7e2e|\u81a8\u8139)(?=[\u81f3\u5230](?:\u8a72|\u6240\u8ff0|\u524d\u8ff0|\u4e00|\u7b2c|\u5176|$))",
+"flags": 0
+},
+{
+"p": "(?:\u934d\u6709|\u934d)(\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\\d]+[\\u4e00-\\u4e4a\\u4e4c-\\u7683\\u7685-\\u9fff]+(?:\\([A-Za-z0-9]+\\))?)(?![\u7684\u4e4b])",
+"flags": 0
+},
+{
+"p": "(?:\u9540\u6709|\u9540)(\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\\d]+[\\u4e00-\\u7683\\u7685-\\u9fff]+(?:\\([A-Za-z0-9]+\\))?)(?![\u7684\u4e4b])",
+"flags": 0
+},
+{
+"p": "(?:\u96fb|\u6db2\u58d3|\u78c1|\u6a5f\u68b0|\u6d41\u9ad4)?(?:\u9023\u63a5|\u806f\u63a5|\u8026\u5408|\u8026\u63a5|\u56fa\u5b9a|\u9644\u8457|\u9ecf\u9644|\u7c98\u9644|\u710a\u63a5|\u5b89\u88dd)(?:(?:\u65bc|\u81f3|\u5230)(?:\u6240\u8ff0|\u8a72|\u524d\u8ff0|\u4e00|\u7b2c)|[\uff0c,\uff1b;\u3002])",
+"flags": 0
+},
+{
+"p": "(?:\u96fb\u6027|\u96fb\u5bb9\u6027|\u96fb\u5bb9|\u96fb|\u5149\u5b78|\u901a\u4fe1\u5730|\u901a\u8a0a\u5730|\u53ef\u901a\u4fe1\u5730|\u901a\u4fe1|\u901a\u8a0a|\u53ef\u64cd\u4f5c\u6027\u5730|\u53ef\u64cd\u4f5c\u5730|\u64cd\u4f5c\u6027\u5730|\u64cd\u4f5c\u4e0a|\u76f4\u63a5|\u9593\u63a5|\u6a5f\u68b0\u5730|\u6a5f\u68b0|\u78c1\u6027|\u6d41\u9ad4|\u53ef\u79fb\u9664\u5730|\u53ef\u62c6\u5378\u5730)?(?:\u8026\u5408|\u8026\u63a5|\u5171\u63a5|\u9023\u63a5|\u9023\u7d50)(?=[\u81f3\u5230](?:\u8a72|\u6240\u8ff0|\u524d\u8ff0|\u4e00|\u7b2c|\u5176|$|\u5927\u65bc|\u5c0f\u65bc|\u9ad8\u65bc|\u4f4e\u65bc|\u7b49\u65bc|[\u5927\u5c0f\u9ad8\u4f4e\u7b49]$))",
+"flags": 0
+},
+{
+"p": "(?:\u96fb\u8166|\u6a5f\u5668)\\s*\u53ef\u8b80(?:\u5132\u5b58)?\u5a92\u9ad4|\u5132\u5b58\u5a92\u9ad4|\u8a18\u9304\u5a92\u9ad4",
+"flags": 0
+},
+{
+"p": "(?<![.\\d])(?:(?:the|a|an|said|each|first|second|third|fourth|fifth)\\s+)?((?:[a-z]{2,15}\\s+){0,3}[a-z]{2,15})\\s+(\\d{2,4}[a-z]?['\u2019]{0,2})(?![\\dA-Za-z])(?!\\.\\d)(?![%\uff05\u00b0])(?!\\([\\dN])(?!\\s*:)",
+"flags": 2
+},
+{
+"p": "(?<![A-Za-z0-9])[A-Z]{2,}[- ]?\\d{2,}[A-Z0-9\\-]*(?![A-Za-z0-9])",
+"flags": 0
+},
+{
+"p": "(?<![\\(\\d\\.\\-])\\b(\\d{1,4}[a-zA-Z]?)\\b(?![\\)\\d])",
+"flags": 0
+},
+{
+"p": "(?<![\\w-])(?:(?:a|an)\\s+)?(?P<ords>(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)(?:\\s*,\\s*(?:(?:a|an)\\s+)?(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth))*)\\s*,?\\s+and\\s+(?:(?:a|an)\\s+)?(?P<last>(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\\s+(?:(?!(?:is|are|was|were|has|have|had|do|does|did|being|been|can|could|may|might|will|would|shall|should|must|of|to|from|with|and|or|that|which|for|by|on|in|at|as|along|between|through|within|upon|above|below|across|toward|towards|against|around|during|into|onto|beside|beneath|beyond|behind|before|after|among|about|inside|outside|throughout|until|without|but|if|so|yet|nor|who|whom|whose|where|when|while|wherein|comprising|consisting|including|having|configured|comprises|comprise|consists|consist|meets|reaches|presents|constitutes|flows|uses|exceeds|extend|constitute|stays|occur|approach|move|complies|passes|correspond|depends|stores|refers|conforms|follows|differs|acts|equals|obtains|enters|accesses|schedules|displays|forwards|opens|varies|resides|denotes|derives|mismatches|deletes|arrives|manages|displaces|succeeds|refuses|desires|finds|penetrate|penetrates|counts(?=\\s+(?:a|an|the)\\b)|sent|prior(?=\\s+to\\b)|removes|intends|occurs|matches(?=\\s+(?:a|an|the)\\b)|fails(?=\\s+(?:to|a|an|the)\\b)|sends|continues|sets(?=\\s+(?:a|an|the)\\b)|execute|reflect|charges(?=\\s+or\\b)|discharges(?=\\s+(?:or|to|from)\\b)|face(?=\\s+(?:toward|towards|inward|outward|away|each\\s+other))|drive(?=\\s+(?:a|an|the)\\b)|swing(?=\\s+(?:on|toward|towards|inward|outward|away)\\b)|surround(?=\\s+(?:a|an|the|each)\\b)|takes(?=\\s+(?:up|a|an|the)\\b)|via(?=\\s+(?:one|two|three|four|five|six|seven|eight|nine|ten)\\b)|(?:out|in|up|down|for|back|rear|side)wards?(?=\\s*[.,;:])|enters?(?!\\s+(?:key|button|keys|buttons))|rotates?|parses|emits|lose|reviews(?=\\s+(?:a|an|the)\\b)|adds(?=\\s+(?:or|and)\\b)|fail(?=\\s+(?:to|a|an|the)\\b)|implements(?=\\s+(?:a|an|the|at\\s+least)\\b)|runs(?=\\s+(?:on|a|an|the)\\b)|uploads(?=\\s+(?:a|an|the)\\b)|acquires(?=\\s+(?:a|an|the)\\b)|remains(?=\\s+in\\b)|presses(?=\\s+(?:against|on|onto|into|down|a|an|the)\\b)|brings(?=\\s+(?:a|an|the|about|into|together|back)\\b)|returns(?=\\s+(?:to|a|an|the)\\b)|shifts(?=\\s+(?:down|up|a|an|the)\\b)|senses(?!\\s*[.,;:)]|\\s+(?:of|and|or|is|are|was|were)\\b)|protrudes?|diffuse(?=\\s+(?:in|into|through|from|to|toward|towards|out|across|along|within)\\b)|complementary(?=\\s+(?:to|with)\\b)|accounts(?=\\s+for)|include|adapted|arranged|coupled|connected|mounted|disposed|storing|determining|corresponding|extends|provides|receives|generates|produces|performs|executes|transmits|operates|determines|defines|forms|supports|enables|allows|causes|includes|contains|encompasses|creates|maintains|controls|establishes|represents|surrounds|overlaps|satisfies|crosses|corresponds|relates|close|directed|a|an|the|said)\\b)\\w+(?:[-\\u2010\\u2011]\\w+)*\\s+){0,5}(?:(?!(?:is|are|was|were|has|have|had|do|does|did|being|been|can|could|may|might|will|would|shall|should|must|of|to|from|with|and|or|that|which|for|by|on|in|at|as|along|between|through|within|upon|above|below|across|toward|towards|against|around|during|into|onto|beside|beneath|beyond|behind|before|after|among|about|inside|outside|throughout|until|without|but|if|so|yet|nor|who|whom|whose|where|when|while|wherein|comprising|consisting|including|having|configured|comprises|comprise|consists|consist|meets|reaches|presents|constitutes|flows|uses|exceeds|extend|constitute|stays|occur|approach|move|complies|passes|correspond|depends|stores|refers|conforms|follows|differs|acts|equals|obtains|enters|accesses|schedules|displays|forwards|opens|varies|resides|denotes|derives|mismatches|deletes|arrives|manages|displaces|succeeds|refuses|desires|finds|penetrate|penetrates|counts(?=\\s+(?:a|an|the)\\b)|sent|prior(?=\\s+to\\b)|removes|intends|occurs|matches(?=\\s+(?:a|an|the)\\b)|fails(?=\\s+(?:to|a|an|the)\\b)|sends|continues|sets(?=\\s+(?:a|an|the)\\b)|execute|reflect|charges(?=\\s+or\\b)|discharges(?=\\s+(?:or|to|from)\\b)|face(?=\\s+(?:toward|towards|inward|outward|away|each\\s+other))|drive(?=\\s+(?:a|an|the)\\b)|swing(?=\\s+(?:on|toward|towards|inward|outward|away)\\b)|surround(?=\\s+(?:a|an|the|each)\\b)|takes(?=\\s+(?:up|a|an|the)\\b)|via(?=\\s+(?:one|two|three|four|five|six|seven|eight|nine|ten)\\b)|(?:out|in|up|down|for|back|rear|side)wards?(?=\\s*[.,;:])|enters?(?!\\s+(?:key|button|keys|buttons))|rotates?|parses|emits|lose|reviews(?=\\s+(?:a|an|the)\\b)|adds(?=\\s+(?:or|and)\\b)|fail(?=\\s+(?:to|a|an|the)\\b)|implements(?=\\s+(?:a|an|the|at\\s+least)\\b)|runs(?=\\s+(?:on|a|an|the)\\b)|uploads(?=\\s+(?:a|an|the)\\b)|acquires(?=\\s+(?:a|an|the)\\b)|remains(?=\\s+in\\b)|presses(?=\\s+(?:against|on|onto|into|down|a|an|the)\\b)|brings(?=\\s+(?:a|an|the|about|into|together|back)\\b)|returns(?=\\s+(?:to|a|an|the)\\b)|shifts(?=\\s+(?:down|up|a|an|the)\\b)|senses(?!\\s*[.,;:)]|\\s+(?:of|and|or|is|are|was|were)\\b)|protrudes?|diffuse(?=\\s+(?:in|into|through|from|to|toward|towards|out|across|along|within)\\b)|complementary(?=\\s+(?:to|with)\\b)|accounts(?=\\s+for)|include|adapted|arranged|coupled|connected|mounted|disposed|storing|determining|corresponding|extends|provides|receives|generates|produces|performs|executes|transmits|operates|determines|defines|forms|supports|enables|allows|causes|includes|contains|encompasses|creates|maintains|controls|establishes|represents|surrounds|overlaps|satisfies|crosses|corresponds|relates|close|directed|a|an|the|said)\\b)\\w+(?:[-\\u2010\\u2011]\\w+)*))",
+"flags": 2
+},
+{
+"p": "(?<![\\w-])(?:a|an)\\s+(?P<exp>(?:(?!(?:a|an|the|and|or)\\s)[a-z][\\w-]*\\s+){1,6})$",
+"flags": 0
+},
+{
+"p": "(?<![\\w-])(?:a|an)\\s+(?P<exp>(?:(?!(?:a|an|the|and|or)\\s)[a-z][\\w-]*\\s+){1,6})$",
+"flags": 2
+},
+{
+"p": "(?<![\\w-])(?:a|an)\\s+(?P<ord>first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\\s+(?P<exp>(?:[a-z][\\w-]*\\s+){1,5})$",
+"flags": 0
+},
+{
+"p": "(?<![\\w-])(?:a|an)\\s+(?P<ord>first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\\s+(?P<exp>(?:[a-z][\\w-]*\\s+){1,5})$",
+"flags": 2
+},
+{
+"p": "(?<![\u7b2c\u7d71\u7edf\u540c\u552f\u55ae\u5355])(?P<lead>\u4e24\u4e2a\u6216\u8005\u66f4\u591a\u4e2a|\u4e00\u4e2a\u6216\u591a\u4e8e\u4e00\u4e2a|\u4e24\u4e2a\u6216\u66f4\u591a\u4e2a|\u4e24\u79cd\u6216\u66f4\u591a\u79cd|\u4e24\u6761\u6216\u66f4\u591a\u6761|\u4e24\u7ec4\u6216\u66f4\u591a\u7ec4|\u4e09\u4e2a\u6216\u66f4\u591a\u4e2a|\u4e09\u79cd\u6216\u66f4\u591a\u79cd|\u4e00\u79cd\u6216\u66f4\u591a\u79cd|\u4e00\u79cd\u6216\u8005\u591a\u79cd|\u4e00\u7ec4\u6216\u66f4\u591a\u7ec4|\u4e00\u4e2a\u6216\u66f4\u591a\u4e2a|\u4e00\u4e2a\u6216\u8005\u591a\u4e2a|\u4e24\u4e2a\u6216\u591a\u4e2a|\u4e24\u79cd\u6216\u591a\u79cd|\u4e24\u4e2a\u6216\u66f4\u591a|\u4e00\u79cd\u6216\u591a\u79cd|\u4e00\u7ec4\u6216\u591a\u7ec4|\u4e00\u6761\u6216\u591a\u6761|\u4e00\u4e2a\u6216\u591a\u4e2a|\u4e00\u4e2a\u6216\u66f4\u591a|\u81f3\u5c11\u4e00\u79cd|\u81f3\u5c11\u4e24\u79cd|\u81f3\u5c11\u4e8c\u79cd|\u81f3\u5c11\u4e09\u79cd|\u4e09\u6216\u66f4\u591a|\u4e00\u6216\u591a\u79cd|\u4e00\u6216\u591a\u4e2a|\u81f3\u5c11\u4e00\u4e2a|\u81f3\u5c11\u4e24\u4e2a|\u590d\u6570\u79cd|\u82e5\u5e72\u79cd|\u81f3\u5c11\u4e00|\u82e5\u5e72\u6839|\u82e5\u5e72\u6761|\u82e5\u5e72\u5757|\u590d\u6570\u6839|\u590d\u6570\u6761|\u590d\u6570\u5757|\u590d\u6570\u4e2a|\u82e5\u5e72\u4e2a|\u81f3\u5c11\u4e24|\u6570\u79cd|\u4e8c\u79cd|\u4e09\u79cd|\u56db\u79cd|\u4e00\u4e2a|\u4e00\u79cd|\u4e24\u6839|\u4e24\u6761|\u4e24\u5757|\u4e8c\u6839|\u4e8c\u6761|\u4e8c\u5757|\u4e09\u6839|\u4e09\u6761|\u4e09\u5757|\u56db\u6839|\u56db\u6761|\u56db\u5757|\u4e94\u6839|\u4e94\u6761|\u4e94\u5757|\u516d\u6839|\u516d\u6761|\u516d\u5757|\u4e03\u6839|\u4e03\u6761|\u4e03\u5757|\u516b\u6839|\u516b\u6761|\u516b\u5757|\u4e5d\u6839|\u4e5d\u6761|\u4e5d\u5757|\u5341\u6839|\u5341\u6761|\u5341\u5757|\u591a\u6839|\u6570\u6839|\u591a\u4e2a|\u6570\u4e2a|\u590d\u6570|\u82e5\u5e72|\u591a\u79cd|\u591a\u7c7b|\u591a\u7ec4|\u591a\u5bf9|\u4e24\u4e2a|\u4e24\u79cd|\u4e00)(?P<exp>[\\u4e00-\\u9fff/]{2,12}?)[(\uff08](?P<abbr>(?=[0-9]*[A-Za-z])[A-Za-z0-9][A-Za-z0-9/\\-]{0,9})[)\uff09](?P<tail>[\\u4e00-\\u9fff]{1,8})",
+"flags": 0
+},
+{
+"p": "(?<![\u7b2c\u7d71\u7edf\u540c\u552f\u55ae\u5355])(?P<lead>\u5169\u500b\u6216\u66f4\u591a\u500b|\u5169\u7a2e\u6216\u66f4\u591a\u7a2e|\u5169\u689d\u6216\u66f4\u591a\u689d|\u4e8c\u500b\u6216\u66f4\u591a\u500b|\u4e09\u500b\u6216\u66f4\u591a\u500b|\u4e00\u7a2e\u6216\u66f4\u591a\u7a2e|\u4e00\u7a2e\u6216\u8005\u591a\u7a2e|\u4e00\u7d44\u6216\u66f4\u591a\u7d44|\u4e00\u500b\u6216\u66f4\u591a\u500b|\u4e00\u500b\u6216\u8005\u591a\u500b|\u4e8c\u6216\u66f4\u591a\u500b|\u4e8c\u6216\u66f4\u591a\u7a2e|\u4e09\u6216\u66f4\u591a\u500b|\u5169\u500b\u6216\u591a\u500b|\u5169\u500b\u6216\u66f4\u591a|\u4e8c\u500b\u6216\u66f4\u591a|\u4e00\u7a2e\u6216\u591a\u7a2e|\u4e00\u7d44\u6216\u591a\u7d44|\u4e00\u689d\u6216\u591a\u689d|\u4e00\u500b\u6216\u591a\u500b|\u4e00\u6216\u66f4\u591a\u500b|\u4e00\u6216\u66f4\u591a\u7a2e|\u81f3\u5c11\u4e00\u7a2e|\u81f3\u5c11\u5169\u7a2e|\u81f3\u5c11\u4e8c\u7a2e|\u81f3\u5c11\u4e09\u7a2e|\u4e8c\u6216\u591a\u500b|\u4e8c\u6216\u591a\u7a2e|\u4e8c\u6216\u66f4\u591a|\u4e09\u6216\u66f4\u591a|\u4e00\u6216\u591a\u7a2e|\u4e00\u6216\u66f4\u591a|\u4e00\u6216\u591a\u500b|\u81f3\u5c11\u4e00\u500b|\u81f3\u5c11\u5169\u500b|\u8907\u6578\u7a2e|\u82e5\u5e72\u7a2e|\u81f3\u5c11\u4e00|\u82e5\u5e72\u6839|\u82e5\u5e72\u689d|\u82e5\u5e72\u584a|\u8907\u6578\u6839|\u8907\u6578\u689d|\u8907\u6578\u584a|\u8907\u6578\u500b|\u82e5\u5e72\u500b|\u8907\u6578\u689d|\u8907\u6578\u9053|\u81f3\u5c11\u5169|\u6578\u7a2e|\u4e8c\u7a2e|\u4e09\u7a2e|\u56db\u7a2e|\u4e00\u500b|\u4e00\u7a2e|\u5169\u6839|\u5169\u689d|\u5169\u584a|\u4e8c\u6839|\u4e8c\u689d|\u4e8c\u584a|\u4e09\u6839|\u4e09\u689d|\u4e09\u584a|\u56db\u6839|\u56db\u689d|\u56db\u584a|\u4e94\u6839|\u4e94\u689d|\u4e94\u584a|\u516d\u6839|\u516d\u689d|\u516d\u584a|\u4e03\u6839|\u4e03\u689d|\u4e03\u584a|\u516b\u6839|\u516b\u689d|\u516b\u584a|\u4e5d\u6839|\u4e5d\u689d|\u4e5d\u584a|\u5341\u6839|\u5341\u689d|\u5341\u584a|\u591a\u6839|\u6578\u6839|\u591a\u500b|\u6578\u500b|\u8907\u6578|\u82e5\u5e72|\u591a\u7a2e|\u591a\u985e|\u591a\u7d44|\u591a\u5c0d|\u591a\u689d|\u6578\u689d|\u6578\u9053|\u591a\u9053|\u5169\u500b|\u5169\u7a2e|\u4e00)(?P<exp>[\\u4e00-\\u9fff/]{2,12}?)[(\uff08](?P<abbr>(?=[0-9]*[A-Za-z])[A-Za-z0-9][A-Za-z0-9/\\-]{0,9})[)\uff09](?P<tail>[\\u4e00-\\u9fff]{1,8})",
+"flags": 0
+},
+{
+"p": "(?<!\\()(?<=[\\u4e00-\\u9fff])(?<!\u7b2c)(?<!\u8acb\u6c42\u9805)(?<!\u81f3)\\s?\\d{2,4}(?!\\))(?!\\d)(?!\\s*[\u00b0\u2103%\u03bc\u00b5\u03a9\u03a9a-zA-Z])(?!\\s*(?:\u91cd\u91cf\u767e\u5206\u6bd4|\u91cd\u91cf\u4efd|\u91cd\u91cf\u6bd4|\u8cea\u91cf\u767e\u5206\u6bd4|\u9ad4\u7a4d\u767e\u5206\u6bd4|\u9ad4\u7a4d\u6bd4|\u539f\u5b50\u767e\u5206\u6bd4|\u83ab\u8033\u767e\u5206\u6bd4|\u83ab\u8033\u6bd4|\u83ab\u8033|\u6beb\u7c73|\u516c\u91d0|\u516c\u5206|\u516c\u5c3a|\u516c\u91cc|\u516c\u544e|\u5fae\u7c73|\u5948\u7c73|\u7eb3\u7c73|\u76ae\u7c73|\u82f1\u5bf8|\u82f1\u540b|\u82f1\u5c3a|\u82f1\u91cc|\u6beb\u514b|\u516c\u514b|\u5fae\u514b|\u5948\u514b|\u76ae\u514b|\u516c\u65a4|\u5343\u514b|\u516c\u5678|\u516c\u5428|\u76ce\u53f8|\u78c5|\u6beb\u5347|\u516c\u5347|\u5fae\u5347|\u5948\u5347|\u76ae\u5347|\u7acb\u65b9\u5398\u7c73|\u7acb\u65b9\u516c\u5206|\u7acb\u65b9\u7c73|\u7acb\u65b9\u516c\u5c3a|\u6beb\u79d2|\u5fae\u79d2|\u5948\u79d2|\u76ae\u79d2|\u5206\u9418|\u5c0f\u6642|\u79d2\u9418|\u5343\u5e15|\u767e\u5e15|\u5146\u5e15|\u6beb\u5e15|\u5fae\u5e15|\u5927\u6c23\u58d3|\u5927\u6c14\u538b|\u6beb\u5df4|\u651d\u6c0f|\u83ef\u6c0f|\u514b\u723e\u6587|\u5343\u7126|\u5146\u7126|\u6beb\u7126|\u7126\u8033|\u5343\u5361|\u5361\u8def\u91cc|\u5343\u74e6|\u5146\u74e6|\u6beb\u74e6|\u5fae\u74e6|\u96fb\u5b50\u4f0f\u7279|\u6beb\u4f0f|\u5fae\u4f0f|\u5343\u4f0f|\u4f0f\u7279|\u6beb\u5b89|\u5fae\u5b89|\u5343\u5b89|\u5b89\u57f9|\u6beb\u6469\u723e|\u5fae\u6469\u723e|\u6469\u723e|\u767e\u842c\u5206\u4e4b|\u767e\u5206\u4e4b|\u5343\u8d6b|\u5146\u8d6b|\u5409\u8d6b|\u8d6b|\u5343\u6bd4\u7279|\u5146\u6bd4\u7279|\u6bd4\u7279|\u5b57\u7bc0|\u514b|\u5347|\u4efd|\u500b|\u9846|\u7247|\u79d2|\u5929|\u65e5|\u6708|\u5e74|\u5ea6|\u5e15|\u5df4|\u74e6|\u500d\u7387|\u500d|\u7d50\u6676\u9762|\u6676\u9762|\u5e73\u9762|\u65b9\u5411|\u9762))",
+"flags": 0
+},
+{
+"p": "(?<!\\()(?<=[\\u4e00-\\u9fff])\\s?[A-Z]{1,5}\\d{1,4}[a-zA-Z]?(?!\\))(?![A-Za-z0-9])",
+"flags": 0
+},
+{
+"p": "(?<!\\()(?<=[\\u4e00-\\u9fff])\\s?\\d{2,4}(?!\\))(?!\\d)(?!\\s*(?:\u91cd\u91cf\u767e\u5206\u6bd4|\u91cd\u91cf\u4efd|\u91cd\u91cf\u6bd4|\u8d28\u91cf\u767e\u5206\u6bd4|\u4f53\u79ef\u767e\u5206\u6bd4|\u4f53\u79ef\u6bd4|\u539f\u5b50\u767e\u5206\u6bd4|\u6469\u5c14\u767e\u5206\u6bd4|\u6469\u5c14\u6bd4|\u6469\u5c14|\u6beb\u7c73|\u516c\u91d0|\u516c\u5206|\u516c\u5c3a|\u516c\u91cc|\u5fae\u7c73|\u7eb3\u7c73|\u5948\u7c73|\u76ae\u7c73|\u82f1\u5bf8|\u82f1\u540b|\u82f1\u5c3a|\u82f1\u91cc|\u6beb\u514b|\u516c\u514b|\u5fae\u514b|\u5948\u514b|\u76ae\u514b|\u7eb3\u514b|\u516c\u65a4|\u5343\u514b|\u516c\u5428|\u76ce\u53f8|\u78c5|\u6beb\u5347|\u516c\u5347|\u5fae\u5347|\u5948\u5347|\u76ae\u5347|\u7eb3\u5347|\u7acb\u65b9\u5398\u7c73|\u7acb\u65b9\u516c\u5206|\u7acb\u65b9\u7c73|\u6beb\u79d2|\u5fae\u79d2|\u7eb3\u79d2|\u76ae\u79d2|\u5206\u949f|\u5c0f\u65f6|\u79d2\u949f|\u5343\u5e15|\u767e\u5e15|\u5146\u5e15|\u6beb\u5e15|\u5fae\u5e15|\u5927\u6c14\u538b|\u6beb\u5df4|\u6444\u6c0f|\u534e\u6c0f|\u5f00\u5c14\u6587|\u5343\u7126|\u5146\u7126|\u6beb\u7126|\u7126\u8033|\u5343\u5361|\u5361\u8def\u91cc|\u5343\u74e6|\u5146\u74e6|\u6beb\u74e6|\u5fae\u74e6|\u7535\u5b50\u4f0f\u7279|\u6beb\u4f0f|\u5fae\u4f0f|\u5343\u4f0f|\u4f0f\u7279|\u6beb\u5b89|\u5fae\u5b89|\u5343\u5b89|\u5b89\u57f9|\u6beb\u6469\u5c14|\u5fae\u6469\u5c14|\u6469\u5c14|\u767e\u4e07\u5206\u4e4b|\u767e\u5206\u4e4b|\u5343\u8d6b|\u5146\u8d6b|\u5409\u8d6b|\u8d6b|\u5343\u6bd4\u7279|\u5146\u6bd4\u7279|\u6bd4\u7279|\u5b57\u8282|\u514b|\u5347|\u4efd|\u4e2a|\u9897|\u7247|\u79d2|\u5929|\u65e5|\u6708|\u5e74|\u5ea6|\u5e15|\u5df4|\u74e6|\u500d\u7387|\u500d|\u7ed3\u6676\u9762|\u6676\u9762|\u5e73\u9762|\u65b9\u5411|\u9762))",
+"flags": 0
+},
+{
+"p": "(?<!\\()(?<=[\u4e00-\u9fff])\\s?[A-Z]{1,5}\\d{1,4}[a-zA-Z]?(?!\\))(?![A-Za-z0-9])",
+"flags": 0
+},
+{
+"p": "(?<!\\bby\\s)\\b(means|step|mechanism|module)\\s+for\\s+\\w+ing\\b",
+"flags": 0
+},
+{
+"p": "(?<!\\bby\\s)\\b(means|step|mechanism|module)\\s+for\\s+\\w+ing\\b",
+"flags": 2
+},
+{
+"p": "(?<=[.!?])\\s+",
+"flags": 0
+},
+{
+"p": "(?<=[\\u4e00-\\u9fff])\\d+[A-Za-z]?(?=[\\u7684\\u4e4b\\u4e0e\\u53ca\\u548c\\u3001\\uff0c\\u3002\\uff1b\\uff1a\\uff09)\\s]|$)",
+"flags": 0
+},
+{
+"p": "(?<=[\\u4e00-\\u9fff])\\d+[A-Za-z]?(?=[\\u7684\\u4e4b\\u8207\\u53ca\\u548c\\u3001\\uff0c\\u3002\\uff1b\\uff1a\\uff09)\\s]|$)",
+"flags": 0
+},
+{
+"p": "(?<=[\u4e00-\u9fff])[\uff5e~\\-\u2014\u2013]?(?<!\u7b2c)\\d+[a-zA-Z'\u2032]?",
+"flags": 0
+},
+{
+"p": "(?P<UNSUPPORTED_C_STYLE_COMMENT>\\/\\*)|(?P<UNSUPPORTED_CXX_STYLE_COMMENT>\\/\\/)|(?P<BAD_STRING_LITERAL>\"([^\"\\\\\\n]|(\\\\[0-9a-zA-Z._~!=&\\^\\-\\\\?'\"]))*([\\\\][^a-zA-Z._~^!=&\\^\\-\\\\?'\"x0-9])([^\"\\\\\\n]|(\\\\[0-9a-zA-Z._~!=&\\^\\-\\\\?'\"]))*\")|(?P<WSTRING_LITERAL>L\"([^\"\\\\\\n]|(\\\\[0-9a-zA-Z._~!=&\\^\\-\\\\?'\"]))*\")|(?P<U8STRING_LITERAL>u8\"([^\"\\\\\\n]|(\\\\[0-9a-zA-Z._~!=&\\^\\-\\\\?'\"]))*\")|(?P<U16STRING_LITERAL>u\"([^\"\\\\\\n]|(\\\\[0-9a-zA-Z._~!=&\\^\\-\\\\?'\"]))*\")|(?P<U32STRING_LITERAL>U\"([^\"\\\\\\n]|(\\\\[0-9a-zA-Z._~!=&\\^\\-\\\\?'\"]))*\")|(?P<STRING_LITERAL>\"([^\"\\\\\\n]|(\\\\[0-9a-zA-Z._~!=&\\^\\-\\\\?'\"]))*\")|(?P<HEX_FLOAT_CONST>(0[xX]([0-9a-fA-F](?:'?[0-9a-fA-F])*|((([0-9a-fA-F](?:'?[0-9a-fA-F])*)?\\.[0-9a-fA-F](?:'?[0-9a-fA-F])*)|([0-9a-fA-F](?:'?[0-9a-fA-F])*\\.)))([pP][+-]?[0-9](?:'?[0-9])*)[FfLl]?))|(?P<FLOAT_CONST>((((([0-9](?:'?[0-9])*)?\\.[0-9](?:'?[0-9])*)|([0-9](?:'?[0-9])*\\.))([eE][-+]?[0-9](?:'?[0-9])*)?)|([0-9](?:'?[0-9])*([eE][-+]?[0-9](?:'?[0-9])*)))(df|dd|dl|DF|DD|DL|[FfLl])?)|(?P<INT_CONST_HEX>0[xX][0-9a-fA-F](?:'?[0-9a-fA-F])*(([uU](wb|WB))|((wb|WB)[uU]?)|([uU]ll)|([uU]LL)|(ll[uU]?)|(LL[uU]?)|([uU][lL])|([lL][uU]?)|[uU])?)|(?P<INT_CONST_BIN>0[bB][01](?:'?[01])*(([uU](wb|WB))|((wb|WB)[uU]?)|([uU]ll)|([uU]LL)|(ll[uU]?)|(LL[uU]?)|([uU][lL])|([lL][uU]?)|[uU])?)|(?P<BAD_CONST_OCT>0(?:'?[0-7])*'?[89])|(?P<INT_CONST_OCT>0(?:'?[0-7])*(([uU](wb|WB))|((wb|WB)[uU]?)|([uU]ll)|([uU]LL)|(ll[uU]?)|(LL[uU]?)|([uU][lL])|([lL][uU]?)|[uU])?)|(?P<INT_CONST_DEC>(0(([uU](wb|WB))|((wb|WB)[uU]?)|([uU]ll)|([uU]LL)|(ll[uU]?)|(LL[uU]?)|([uU][lL])|([lL][uU]?)|[uU])?)|([1-9](?:'?[0-9])*(([uU](wb|WB))|((wb|WB)[uU]?)|([uU]ll)|([uU]LL)|(ll[uU]?)|(LL[uU]?)|([uU][lL])|([lL][uU]?)|[uU])?))|(?P<INT_CONST_CHAR>'([^'\\\\\\n]|(\\\\((?!(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))([a-wyzA-Z._~!=&\\^\\-\\\\?'\"]|x(?![0-9a-fA-F]))|(\\d+)(?!\\d)|(x[0-9a-fA-F]+)(?![0-9a-fA-F])|(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8})))){2,4}')|(?P<CHAR_CONST>'([^'\\\\\\n]|(\\\\((?!(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))([a-wyzA-Z._~!=&\\^\\-\\\\?'\"]|x(?![0-9a-fA-F]))|(\\d+)(?!\\d)|(x[0-9a-fA-F]+)(?![0-9a-fA-F])|(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))))')|(?P<WCHAR_CONST>L'([^'\\\\\\n]|(\\\\((?!(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))([a-wyzA-Z._~!=&\\^\\-\\\\?'\"]|x(?![0-9a-fA-F]))|(\\d+)(?!\\d)|(x[0-9a-fA-F]+)(?![0-9a-fA-F])|(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))))')|(?P<U8CHAR_CONST>u8'([^'\\\\\\n]|(\\\\((?!(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))([a-wyzA-Z._~!=&\\^\\-\\\\?'\"]|x(?![0-9a-fA-F]))|(\\d+)(?!\\d)|(x[0-9a-fA-F]+)(?![0-9a-fA-F])|(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))))')|(?P<U16CHAR_CONST>u'([^'\\\\\\n]|(\\\\((?!(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))([a-wyzA-Z._~!=&\\^\\-\\\\?'\"]|x(?![0-9a-fA-F]))|(\\d+)(?!\\d)|(x[0-9a-fA-F]+)(?![0-9a-fA-F])|(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))))')|(?P<U32CHAR_CONST>U'([^'\\\\\\n]|(\\\\((?!(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))([a-wyzA-Z._~!=&\\^\\-\\\\?'\"]|x(?![0-9a-fA-F]))|(\\d+)(?!\\d)|(x[0-9a-fA-F]+)(?![0-9a-fA-F])|(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))))')|(?P<UNMATCHED_QUOTE>('([^'\\\\\\n]|(\\\\((?!(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))([a-wyzA-Z._~!=&\\^\\-\\\\?'\"]|x(?![0-9a-fA-F]))|(\\d+)(?!\\d)|(x[0-9a-fA-F]+)(?![0-9a-fA-F])|(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))))*\\n)|('([^'\\\\\\n]|(\\\\((?!(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))([a-wyzA-Z._~!=&\\^\\-\\\\?'\"]|x(?![0-9a-fA-F]))|(\\d+)(?!\\d)|(x[0-9a-fA-F]+)(?![0-9a-fA-F])|(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))))*$))|(?P<BAD_CHAR_CONST>('([^'\\\\\\n]|(\\\\((?!(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))([a-wyzA-Z._~!=&\\^\\-\\\\?'\"]|x(?![0-9a-fA-F]))|(\\d+)(?!\\d)|(x[0-9a-fA-F]+)(?![0-9a-fA-F])|(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))))[^'\n]+')|('')|('([\\\\][^a-zA-Z._~^!=&\\^\\-\\\\?'\"x0-9])[^'\\n]*'))|(?P<ID>[a-zA-Z_$][0-9a-zA-Z_$]*)",
+"flags": 0
+},
+{
+"p": "(?P<hour>\\d{1,2}):(?P<minute>\\d{1,2})(?::(?P<second>\\d{1,2})(?:\\.(?P<microsecond>\\d{1,6})\\d{0,6})?)?(?P<tzinfo>Z|[+-]\\d{2}(?::?\\d{2})?)?$",
+"flags": 0
+},
+{
+"p": "(?P<module>[\\w.]+)\\s*(:\\s*(?P<attr>[\\w.]+)\\s*)?((?P<extras>\\[.*\\])\\s*)?$",
+"flags": 0
+},
+{
+"p": "(?P<noun>[A-Za-z]{0,5}[\u4e00-\u9fff]{2,12})\\s*(?P<num>[A-Z]{1,5}\\d{1,4}[a-zA-Z]?['\u2019]{0,2})(?![A-Za-z0-9])(?!\\([\\dNn])",
+"flags": 0
+},
+{
+"p": "(?P<noun>[A-Za-z]{0,5}[\u4e00-\u9fff]{2,12})\\s*(?P<num>\\d{2,4}[a-z]?['\u2019]{0,2})(?!\\s*[\\d.%\uff05\u00b0\u2103\u03bc\u00b5A-Za-z~\uff5e\u81f3\u5230\\-])(?!\\([\\dNn])(?!\\s*[\uff1a:])",
+"flags": 0
+},
+{
+"p": "(?P<noun>[A-Za-z]{0,5}[\u4e00-\u9fff]{2,12})\\s*(?P<start>\\d{2,4})\\s*[~\uff5e\u81f3\u5230\\-]\\s*(?P<end>\\d{2,4})(?!\\s*[\\d.%\uff05\u00b0\u2103\u03bc\u00b5A-Za-z])",
+"flags": 0
+},
+{
+"p": "(?P<noun>[A-Za-z]{0,5}[\u4e00-\u9fff]{2,12})\\s*[(\uff08](?P<num>[A-Z]{1,5}\\d{1,4}[a-zA-Z]?['\u2019]{0,2})[)\uff09]",
+"flags": 0
+},
+{
+"p": "(?P<noun>[A-Za-z]{0,5}[\u4e00-\u9fff]{2,12})\\s*[(\uff08](?P<num>\\d{2,4}[a-z]?['\u2019]{0,2})[)\uff09]",
+"flags": 0
+},
+{
+"p": "(?P<prefix>\u6240\u8ff0|\u524d\u8ff0|\u8be5(?![\u7b49\u4e9b]))(?P<noun>[^\\s\uff0c\u3002\uff1b\uff1a\u3001\u53ca\u4e0e\u548c\u4e4b\u7684\u8be5\u5c06\u80fd\u987b\u5e94\u7686\u88ab\u4e8e\u4ee5\u5e76\u4e14\u5176\u800c\u8fd8\u53e6\u65f6\u5728\u7531]{2,12})",
+"flags": 0
+},
+{
+"p": "(?P<prefix>\u8a72\u7b49|\u8a72\u4e9b|\u6240\u8ff0|\u524d\u8ff0|\u8a72)(?P<noun>[^\\s\uff0c\u3002\uff1b\uff1a\u3001\u53ca\u8207\u548c\u4e4b\u7684\u8a72\u5c07\u80fd\u9808\u61c9\u7686\u88ab\u65bc\u4ee5\u4e26\u4e14\u5176\u800c\u9084\u53e6\u6642\u5728\u66f4\u7531\u53c8\u4ea6\u9010\u5f9e]{2,12})",
+"flags": 0
+},
+{
+"p": "(?P<year>\\d\\d\\d\\d)(?:-(?P<month>\\d\\d)(?:-(?P<day>\\d\\d)(?:T(?P<hour>\\d\\d)(?::(?P<minute>\\d\\d)(?::(?P<second>\\d\\d))?)?)?)?)?Z",
+"flags": 256
+},
+{
+"p": "(?P<year>\\d{4})-(?P<month>\\d{1,2})-(?P<day>\\d{1,2})$",
+"flags": 0
+},
+{
+"p": "(?P<year>\\d{4})-(?P<month>\\d{1,2})-(?P<day>\\d{1,2})[T ](?P<hour>\\d{1,2}):(?P<minute>\\d{1,2})(?::(?P<second>\\d{1,2})(?:\\.(?P<microsecond>\\d{1,6})\\d{0,6})?)?(?P<tzinfo>Z|[+-]\\d{2}(?::?\\d{2})?)?$",
+"flags": 0
+},
+{
+"p": "(?i)(FIG\\.?|Fig\\.?|Figure)\\s*(\\d+)",
+"flags": 0
+},
+{
+"p": "(?i)(FIG\\.?|Fig\\.?|Figure)\\s*1",
+"flags": 0
+},
+{
+"p": "(?i)SEQ\\.?\\s*(ID|NO)\\.?\\s*(NO\\.)?",
+"flags": 0
+},
+{
+"p": "(?i)STATEMENT REGARDING SEQUENCE LISTING",
+"flags": 0
+},
+{
+"p": "(?i)\\b(always|never|must|solely|every|required|essential|critical|vital|necessary|imperative|indispensable)\\b",
+"flags": 0
+},
+{
+"p": "(?i)\\b(means|said|compris(?:e|es|ed|ing)|wherein|thereof|the same)\\b",
+"flags": 0
+},
+{
+"p": "(?i)\\b(novel|innovative|unique|important|significant|merit|advantag(?:e|es)|present invention)\\b",
+"flags": 0
+},
+{
+"p": "(?i)\\bdifference between\\b",
+"flags": 0
+},
+{
+"p": "(?i)^(FIG(?:S)?\\.?|Figure(?:s)?)\\b",
+"flags": 0
+},
+{
+"p": "(?i)^wherein ",
+"flags": 0
+},
+{
+"p": "(?i)least|most|several|many|few|each|every|any|some|all",
+"flags": 0
+},
+{
+"p": "(?is)^\\s*(What\\s+is\\s+claimed\\s+is|I\\s+claim|We\\s+(hereby\\s+)?claim|Claimed\\s+are)\\s*:\\s*",
+"flags": 0
+},
+{
+"p": "(?is)^\\s*CLAIMS\\s*",
+"flags": 0
+},
+{
+"p": "(?m)^\\s*(\\d{1,3})\\.\\s*(.*?)(?=[\\r\\n]+\\s*\\d{1,3}\\.\\s|\\Z)",
+"flags": 0
+},
+{
+"p": "(?m)^\\s*(\\d{1,3})\\.\\s*(.*?)(?=[\\r\\n]+\\s*\\d{1,3}\\.\\s|\\Z)",
+"flags": 16
+},
+{
+"p": "(?s)\\.\\s*$",
+"flags": 0
+},
+{
+"p": "(FIG(?:S)?\\.?|Figure(?:s)?)\\s*(\\d+)(?:\\(([a-zA-Z])\\)|([a-zA-Z]))?(?:\\s*(?:-|~|to|and|through)\\s*(?:(FIG(?:S)?\\.?|Figure(?:s)?)\\s*)?(\\d+)(?:\\(([a-zA-Z])\\)|([a-zA-Z]))?)?",
+"flags": 0
+},
+{
+"p": "(FIG(?:S)?\\.?|Figure(?:s)?)\\s*(\\d+)(?:\\(([a-zA-Z])\\)|([a-zA-Z]))?(?:\\s*(?:-|~|to|and|through)\\s*(?:(FIG(?:S)?\\.?|Figure(?:s)?)\\s*)?(\\d+)(?:\\(([a-zA-Z])\\)|([a-zA-Z]))?)?",
+"flags": 2
+},
+{
+"p": "([ \\t]*line\\W)|([ \\t]*\\d+)",
+"flags": 0
+},
+{
+"p": "([+-])(\\d\\d):(\\d\\d)",
+"flags": 0
+},
+{
+"p": "([-\\s({\\[<]+)",
+"flags": 0
+},
+{
+"p": "([0-9A-Fa-f]{1,6})[ \\n\\t]?",
+"flags": 0
+},
+{
+"p": "([A-Za-z0-9]+)Format(\\d+)$",
+"flags": 0
+},
+{
+"p": "([\\\t\\\n\\\u000b\\\f\\\r\\ ]+)",
+"flags": 0
+},
+{
+"p": "([\\u4e00-\\u9fff]{2,12})[(\\uff08]\\s*(?:[a-z][A-Za-z0-9\\- ]{0,40}[,;\\uff0c\\uff1b]\\s*)?([A-Z][A-Za-z0-9\\-]{0,15})\\s*[)\\uff09]",
+"flags": 0
+},
+{
+"p": "([\\w ]*?) *<(.*)> *",
+"flags": 0
+},
+{
+"p": "([a-zA-Z]+)([1-9][0-9]*)?",
+"flags": 0
+},
+{
+"p": "([a-z][_0-9a-z\\-\\*\\/]{0,255}|[a-z0-9][_0-9a-z\\-\\*\\/]{0,240}@[a-z][_0-9a-z\\-\\*\\/]{0,13})=([\\x20-\\x2b\\x2d-\\x3c\\x3e-\\x7e]{0,255}[\\x21-\\x2b\\x2d-\\x3c\\x3e-\\x7e])",
+"flags": 0
+},
+{
+"p": "([a-z]{3,}ed|set|held|sent|kept|built|put|formed)(?:\\s+(?:apart|away|together|out|off|back|up|down))?",
+"flags": 0
+},
+{
+"p": "([\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341])\u4e2a(.{2,})$",
+"flags": 0
+},
+{
+"p": "([\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341])\u500b(.{2,})$",
+"flags": 0
+},
+{
+"p": "(\\b(int|long|short|signed|unsigned|char)\\s*)+\\.\\.\\.",
+"flags": 0
+},
+{
+"p": "(\\bclaims?\\s+\\d+)([a-zA-Z])",
+"flags": 0
+},
+{
+"p": "(\\bclaims?\\s+\\d+)([a-zA-Z])",
+"flags": 2
+},
+{
+"p": "(\\d)-([A-Za-z])",
+"flags": 0
+},
+{
+"p": "(\\d+)",
+"flags": 0
+},
+{
+"p": "(\\d+)(?:\\(([a-zA-Z])\\)|([a-zA-Z]))?",
+"flags": 0
+},
+{
+"p": "(\\d+)([A-Z])?$",
+"flags": 0
+},
+{
+"p": "(\\d?)(\\D?)",
+"flags": 0
+},
+{
+"p": "(\\d{1,9}(?:[/,.\\-\\s]?\\d{1,9}){5,})",
+"flags": 0
+},
+{
+"p": "(\\r\\n|\\r|\\n)",
+"flags": 0
+},
+{
+"p": "(\\r\\n|\\r|\\n)\\Z",
+"flags": 0
+},
+{
+"p": "(^[ \t]*)(?:[^ \t\n])",
+"flags": 8
+},
+{
+"p": ",?\\s*(?:(?:comprising\\s*(?:the\\s+steps?\\s+of\\s*)?|consisting\\s+essentially\\s+of|consisting\\s+of|including|having)\\s*:|wherein\\b)",
+"flags": 0
+},
+{
+"p": ",?\\s*(?:(?:comprising\\s*(?:the\\s+steps?\\s+of\\s*)?|consisting\\s+essentially\\s+of|consisting\\s+of|including|having)\\s*:|wherein\\b)",
+"flags": 2
+},
+{
+"p": "-?0?x?[0-9a-f]+[lu]*$",
+"flags": 2
+},
+{
+"p": "/\\*.*?\\*/|//([^\\n\\\\]|\\\\.)*?$",
+"flags": 24
+},
+{
+"p": "1\\.\\s+",
+"flags": 0
+},
+{
+"p": ":\\d+$",
+"flags": 256
+},
+{
+"p": ";",
+"flags": 0
+},
+{
+"p": "=\\s*\\.\\.\\.\\s*[,}]|\\.\\.\\.\\s*\\}",
+"flags": 0
+},
+{
+"p": "VarIndexBase\\s*\\+\\s*(\\d+)",
+"flags": 0
+},
+{
+"p": "[\u0000-\u001f]",
+"flags": 0
+},
+{
+"p": "[\u0000- \u007f]",
+"flags": 0
+},
+{
+"p": "[\u0001-\b\u000b\u000e-\u001f\u007f-\u009f\ufdd0-\ufdef\ufffe\uffff\ud83f\udffe\ud83f\udfff\ud87f\udffe\ud87f\udfff\ud8bf\udffe\ud8bf\udfff\ud8ff\udffe\ud8ff\udfff\ud93f\udffe\ud93f\udfff\ud97f\udffe\ud97f\udfff\ud9bf\udffe\ud9bf\udfff\ud9ff\udffe\ud9ff\udfff\uda3f\udffe\uda3f\udfff\uda7f\udffe\uda7f\udfff\udabf\udffe\udabf\udfff\udaff\udffe\udaff\udfff\udb3f\udffe\udb3f\udfff\udb7f\udffe\udb7f\udfff\udbbf\udffe\udbbf\udfff\udbff\udffe\udbff\udfff\ud800-\udfff]",
+"flags": 0
+},
+{
+"p": "[\t ]*\n[\t ]*",
+"flags": 0
+},
+{
+"p": "[\t ]+",
+"flags": 0
+},
+{
+"p": "[\t-\r -/:-@\\[-`{-~]",
+"flags": 0
+},
+{
+"p": "[ \\(\\)<>@,;:\\\\\"/\\[\\]\\?=]",
+"flags": 0
+},
+{
+"p": "[ \\t]*,[ \\t]*",
+"flags": 0
+},
+{
+"p": "[ \\t]*[\\x21\\x23-\\x27\\x2a\\x2b\\x2d\\x2e\\x30-\\x39\\x41-\\x5a\\x5e-\\x7a\\x7c\\x7e]+[ \\t]*=[ \\t]*[\\x20\\x21\\x23-\\x2b\\x2d-\\x3a\\x3c-\\x5b\\x5d-\\x7e]*[ \\t]*",
+"flags": 0
+},
+{
+"p": "[ \\t]*[\\x21\\x23-\\x27\\x2a\\x2b\\x2d\\x2e\\x30-\\x39\\x41-\\x5a\\x5e-\\x7a\\x7c\\x7e]+[ \\t]*=[ \\t]*[\\x21\\x23-\\x2b\\x2d-\\x3a\\x3c-\\x5b\\x5d-\\x7e]*[ \\t]*",
+"flags": 0
+},
+{
+"p": "[ \\t]*[\\x21\\x23-\\x27\\x2a\\x2b\\x2d\\x2e\\x30-\\x39\\x41-\\x5a\\x5e-\\x7a\\x7c\\x7e]+[ \\t]*=[ \\t]*[\\x21\\x23-\\x2b\\x2d-\\x3a\\x3c-\\x5b\\x5d-\\x7e]*[ \\t]*|[ \\t]*[\\x21\\x23-\\x27\\x2a\\x2b\\x2d\\x2e\\x30-\\x39\\x41-\\x5a\\x5e-\\x7a\\x7c\\x7e]+[ \\t]*",
+"flags": 0
+},
+{
+"p": "[ \\t]*pragma\\W",
+"flags": 0
+},
+{
+"p": "[\"\\\\\\\n\\\r\\\f]",
+"flags": 8
+},
+{
+"p": "[%/\\\\]",
+"flags": 0
+},
+{
+"p": "[(\\uff08][^()\\uff08\\uff09]*(?:[)\\uff09]|$)$",
+"flags": 0
+},
+{
+"p": "[(]\\s*(__stdcall|WINAPI)\\b",
+"flags": 0
+},
+{
+"p": "[(\uff08](\\d{1,4}[a-zA-Z]?)[)\uff09]",
+"flags": 0
+},
+{
+"p": "[(\uff08][0-9A-Za-z]{1,5}$",
+"flags": 0
+},
+{
+"p": "[(\uff08][A-Za-z]{3,}(?:[)\uff09]|$)",
+"flags": 0
+},
+{
+"p": "[(\uff08][^()\uff08\uff09]*[)\uff09]$",
+"flags": 0
+},
+{
+"p": "[*]\\s*((const|volatile|restrict)\\b\\s*)+",
+"flags": 0
+},
+{
+"p": "[,;]|\\s+and\\s+|\\s+or\\s+",
+"flags": 0
+},
+{
+"p": "[,;]|\\s+and\\s+|\\s+or\\s+",
+"flags": 2
+},
+{
+"p": "[-+]?([0-9]*\\.)?[0-9]+([eE][+-]?[0-9]+)?",
+"flags": 0
+},
+{
+"p": "[-\\u2010\\u2011]",
+"flags": 0
+},
+{
+"p": "[-_ ]+",
+"flags": 0
+},
+{
+"p": "[A-Z0-9]{2,}-\\d{2,}|(?:Model|\u578b\u53f7)",
+"flags": 0
+},
+{
+"p": "[A-Z0-9]{2,}-\\d{2,}|(?:Model|\u578b\u53f7)",
+"flags": 2
+},
+{
+"p": "[A-Z][A-Z0-9]*$",
+"flags": 0
+},
+{
+"p": "[A-Z][A-Z0-9]*\\s*\\[.*?\\]\\s*/\\* ([0-9]+).*?\\*/",
+"flags": 0
+},
+{
+"p": "[A-Za-z][A-Za-z0-9 .\\-/+]*",
+"flags": 0
+},
+{
+"p": "[A-Za-z]{4,}",
+"flags": 0
+},
+{
+"p": "[\\(\\[]\\s*[a-z0-9]+\\s*[\\)\\]]\\s*(?:[a-z]+(?:ing|ed))\\s+((?:[a-z][\\w\\-]*\\s+){0,4}[a-z][\\w\\-]*)(?=\\s+(?:from|via|in|on|by|at|to|for|with|of|using|wherein|so|when|while|;)\\b)",
+"flags": 0
+},
+{
+"p": "[\\(\\[]\\s*[a-z0-9]+\\s*[\\)\\]]\\s*(?:[a-z]+(?:ing|ed))\\s+((?:[a-z][\\w\\-]*\\s+){0,4}[a-z][\\w\\-]*)(?=\\s+(?:from|via|in|on|by|at|to|for|with|of|using|wherein|so|when|while|;)\\b)",
+"flags": 2
+},
+{
+"p": "[\\041-\\176]+:$",
+"flags": 0
+},
+{
+"p": "[\\\\\"]",
+"flags": 0
+},
+{
+"p": "[\\n\\r]+|\uff1b|;",
+"flags": 0
+},
+{
+"p": "[\\s/>=]",
+"flags": 256
+},
+{
+"p": "[\\s\\u3000\\u00a0\\u2000-\\u200b\\ufeff]+",
+"flags": 0
+},
+{
+"p": "[\\u4e00-\\u9fff]",
+"flags": 0
+},
+{
+"p": "[\\u4e00-\\u9fff]+",
+"flags": 0
+},
+{
+"p": "[\\u4e00-\\u9fff]{2,}[(\uff08][0-9A-Za-z.\\-]{1,8}[)\uff09]",
+"flags": 0
+},
+{
+"p": "[\\w\u00b7\u0300-\u036f\u0387\u0483-\u0487\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06dc\u06df-\u06e4\u06e7\u06e8\u06ea-\u06ed\u0711\u0730-\u074a\u07a6-\u07b0\u07eb-\u07f3\u07fd\u0816-\u0819\u081b-\u0823\u0825-\u0827\u0829-\u082d\u0859-\u085b\u08d3-\u08e1\u08e3-\u0903\u093a-\u093c\u093e-\u094f\u0951-\u0957\u0962\u0963\u0981-\u0983\u09bc\u09be-\u09c4\u09c7\u09c8\u09cb-\u09cd\u09d7\u09e2\u09e3\u09fe\u0a01-\u0a03\u0a3c\u0a3e-\u0a42\u0a47\u0a48\u0a4b-\u0a4d\u0a51\u0a70\u0a71\u0a75\u0a81-\u0a83\u0abc\u0abe-\u0ac5\u0ac7-\u0ac9\u0acb-\u0acd\u0ae2\u0ae3\u0afa-\u0aff\u0b01-\u0b03\u0b3c\u0b3e-\u0b44\u0b47\u0b48\u0b4b-\u0b4d\u0b56\u0b57\u0b62\u0b63\u0b82\u0bbe-\u0bc2\u0bc6-\u0bc8\u0bca-\u0bcd\u0bd7\u0c00-\u0c04\u0c3e-\u0c44\u0c46-\u0c48\u0c4a-\u0c4d\u0c55\u0c56\u0c62\u0c63\u0c81-\u0c83\u0cbc\u0cbe-\u0cc4\u0cc6-\u0cc8\u0cca-\u0ccd\u0cd5\u0cd6\u0ce2\u0ce3\u0d00-\u0d03\u0d3b\u0d3c\u0d3e-\u0d44\u0d46-\u0d48\u0d4a-\u0d4d\u0d57\u0d62\u0d63\u0d82\u0d83\u0dca\u0dcf-\u0dd4\u0dd6\u0dd8-\u0ddf\u0df2\u0df3\u0e31\u0e34-\u0e3a\u0e47-\u0e4e\u0eb1\u0eb4-\u0eb9\u0ebb\u0ebc\u0ec8-\u0ecd\u0f18\u0f19\u0f35\u0f37\u0f39\u0f3e\u0f3f\u0f71-\u0f84\u0f86\u0f87\u0f8d-\u0f97\u0f99-\u0fbc\u0fc6\u102b-\u103e\u1056-\u1059\u105e-\u1060\u1062-\u1064\u1067-\u106d\u1071-\u1074\u1082-\u108d\u108f\u109a-\u109d\u135d-\u135f\u1712-\u1714\u1732-\u1734\u1752\u1753\u1772\u1773\u17b4-\u17d3\u17dd\u180b-\u180d\u1885\u1886\u18a9\u1920-\u192b\u1930-\u193b\u1a17-\u1a1b\u1a55-\u1a5e\u1a60-\u1a7c\u1a7f\u1ab0-\u1abd\u1b00-\u1b04\u1b34-\u1b44\u1b6b-\u1b73\u1b80-\u1b82\u1ba1-\u1bad\u1be6-\u1bf3\u1c24-\u1c37\u1cd0-\u1cd2\u1cd4-\u1ce8\u1ced\u1cf2-\u1cf4\u1cf7-\u1cf9\u1dc0-\u1df9\u1dfb-\u1dff\u203f\u2040\u2054\u20d0-\u20dc\u20e1\u20e5-\u20f0\u2118\u212e\u2cef-\u2cf1\u2d7f\u2de0-\u2dff\u302a-\u302f\u3099\u309a\ua66f\ua674-\ua67d\ua69e\ua69f\ua6f0\ua6f1\ua802\ua806\ua80b\ua823-\ua827\ua880\ua881\ua8b4-\ua8c5\ua8e0-\ua8f1\ua8ff\ua926-\ua92d\ua947-\ua953\ua980-\ua983\ua9b3-\ua9c0\ua9e5\uaa29-\uaa36\uaa43\uaa4c\uaa4d\uaa7b-\uaa7d\uaab0\uaab2-\uaab4\uaab7\uaab8\uaabe\uaabf\uaac1\uaaeb-\uaaef\uaaf5\uaaf6\uabe3-\uabea\uabec\uabed\ufb1e\ufe00-\ufe0f\ufe20-\ufe2f\ufe33\ufe34\ufe4d-\ufe4f\uff3f\ud800\uddfd\ud800\udee0\ud800\udf76-\ud800\udf7a\ud802\ude01-\ud802\ude03\ud802\ude05\ud802\ude06\ud802\ude0c-\ud802\ude0f\ud802\ude38-\ud802\ude3a\ud802\ude3f\ud802\udee5\ud802\udee6\ud803\udd24-\ud803\udd27\ud803\udf46-\ud803\udf50\ud804\udc00-\ud804\udc02\ud804\udc38-\ud804\udc46\ud804\udc7f-\ud804\udc82\ud804\udcb0-\ud804\udcba\ud804\udd00-\ud804\udd02\ud804\udd27-\ud804\udd34\ud804\udd45\ud804\udd46\ud804\udd73\ud804\udd80-\ud804\udd82\ud804\uddb3-\ud804\uddc0\ud804\uddc9-\ud804\uddcc\ud804\ude2c-\ud804\ude37\ud804\ude3e\ud804\udedf-\ud804\udeea\ud804\udf00-\ud804\udf03\ud804\udf3b\ud804\udf3c\ud804\udf3e-\ud804\udf44\ud804\udf47\ud804\udf48\ud804\udf4b-\ud804\udf4d\ud804\udf57\ud804\udf62\ud804\udf63\ud804\udf66-\ud804\udf6c\ud804\udf70-\ud804\udf74\ud805\udc35-\ud805\udc46\ud805\udc5e\ud805\udcb0-\ud805\udcc3\ud805\uddaf-\ud805\uddb5\ud805\uddb8-\ud805\uddc0\ud805\udddc\ud805\udddd\ud805\ude30-\ud805\ude40\ud805\udeab-\ud805\udeb7\ud805\udf1d-\ud805\udf2b\ud806\udc2c-\ud806\udc3a\ud806\ude01-\ud806\ude0a\ud806\ude33-\ud806\ude39\ud806\ude3b-\ud806\ude3e\ud806\ude47\ud806\ude51-\ud806\ude5b\ud806\ude8a-\ud806\ude99\ud807\udc2f-\ud807\udc36\ud807\udc38-\ud807\udc3f\ud807\udc92-\ud807\udca7\ud807\udca9-\ud807\udcb6\ud807\udd31-\ud807\udd36\ud807\udd3a\ud807\udd3c\ud807\udd3d\ud807\udd3f-\ud807\udd45\ud807\udd47\ud807\udd8a-\ud807\udd8e\ud807\udd90\ud807\udd91\ud807\udd93-\ud807\udd97\ud807\udef3-\ud807\udef6\ud81a\udef0-\ud81a\udef4\ud81a\udf30-\ud81a\udf36\ud81b\udf51-\ud81b\udf7e\ud81b\udf8f-\ud81b\udf92\ud82f\udc9d\ud82f\udc9e\ud834\udd65-\ud834\udd69\ud834\udd6d-\ud834\udd72\ud834\udd7b-\ud834\udd82\ud834\udd85-\ud834\udd8b\ud834\uddaa-\ud834\uddad\ud834\ude42-\ud834\ude44\ud836\ude00-\ud836\ude36\ud836\ude3b-\ud836\ude6c\ud836\ude75\ud836\ude84\ud836\ude9b-\ud836\ude9f\ud836\udea1-\ud836\udeaf\ud838\udc00-\ud838\udc06\ud838\udc08-\ud838\udc18\ud838\udc1b-\ud838\udc21\ud838\udc23\ud838\udc24\ud838\udc26-\ud838\udc2a\ud83a\udcd0-\ud83a\udcd6\ud83a\udd44-\ud83a\udd4a\udb40\udd00-\udb40\uddef]+",
+"flags": 0
+},
+{
+"p": "[\\x00-\\x7F]{0,63}",
+"flags": 0
+},
+{
+"p": "[\\x20-\\x2b\\x2d-\\x3c\\x3e-\\x7e]{0,255}[\\x21-\\x2b\\x2d-\\x3c\\x3e-\\x7e]",
+"flags": 0
+},
+{
+"p": "[\\x21\\x23-\\x27\\x2a\\x2b\\x2d\\x2e\\x30-\\x39\\x41-\\x5a\\x5e-\\x7a\\x7c\\x7e]+",
+"flags": 0
+},
+{
+"p": "[\\x21\\x23-\\x2b\\x2d-\\x3a\\x3c-\\x5b\\x5d-\\x7e]*",
+"flags": 0
+},
+{
+"p": "[][\\\\()<>@,:;\".]",
+"flags": 0
+},
+{
+"p": "[^ \t\n\f\r]+",
+"flags": 0
+},
+{
+"p": "[^ \t\r\n\f]+",
+"flags": 0
+},
+{
+"p": "[^\\s\uff0c\u3002\uff1b\uff1a\u3001\u53ca\u4e0e\u548c\u4e4b\u7684\u8be5\u5c06\u80fd\u987b\u5e94\u7686\u88ab\u4e8e\u4ee5\u5e76\u4e14\u5176\u800c\u8fd8\u53e6\u65f6\u5728\u7531]+",
+"flags": 0
+},
+{
+"p": "[^\\s\uff0c\u3002\uff1b\uff1a\u3001\u53ca\u8207\u548c\u4e4b\u7684\u8a72\u5c07\u80fd\u9808\u61c9\u7686\u88ab\u65bc\u4ee5\u4e26\u4e14\u5176\u800c\u9084\u53e6\u6642\u5728\u66f4\u7531]+",
+"flags": 0
+},
+{
+"p": "[^\\s\uff0c\u3002\uff1b\uff1a\u3001\u53ca\u8207\u548c\u4e4b\u7684\u8a72\u5c07\u80fd\u9808\u61c9\u7686\u88ab\u65bc\u4ee5\u4e26\u4e14\u5176\u800c\u9084\u53e6\u6642\u5728\u66f4\u7531\u53c8\u4ea6\u9010\u5f9e]{2,12}",
+"flags": 0
+},
+{
+"p": "[^\\w@%+=:,./-]",
+"flags": 256
+},
+{
+"p": "[^\\x20\\x0D\\x0Aa-zA-Z0-9'()+,./:=?;!*#@$_%-]+",
+"flags": 0
+},
+{
+"p": "[a-z-]+",
+"flags": 0
+},
+{
+"p": "[a-z-]+(?:s|es)",
+"flags": 0
+},
+{
+"p": "[a-z-]+s",
+"flags": 0
+},
+{
+"p": "[a-zA-Z][-_./a-zA-Z0-9]{0,254}",
+"flags": 0
+},
+{
+"p": "[a-zA-Z_$][0-9a-zA-Z_$]*|(?:[0-9]|\\.[0-9])(?:[eEpP][+-]|[\\w.'])*",
+"flags": 0
+},
+{
+"p": "[a-z][\\.\\!\\?][\\\"\\']?\\Z",
+"flags": 0
+},
+{
+"p": "[a-z][_0-9a-z\\-\\*\\/]{0,255}|[a-z0-9][_0-9a-z\\-\\*\\/]{0,240}@[a-z][_0-9a-z\\-\\*\\/]{0,13}",
+"flags": 0
+},
+{
+"p": "[a-z]s$",
+"flags": 0
+},
+{
+"p": "[a-z]{3,}(?:s|ed)",
+"flags": 0
+},
+{
+"p": "[abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!\\#\\$%\\&'\\*\\+\\-\\.\\^_`\\|\\~:]+",
+"flags": 0
+},
+{
+"p": "[~\\-]",
+"flags": 0
+},
+{
+"p": "[~\\-\u3001,\uff0c]",
+"flags": 0
+},
+{
+"p": "[\u00ae\u2122\u00a9]",
+"flags": 0
+},
+{
+"p": "[\u3001,\u6216]",
+"flags": 0
+},
+{
+"p": "[\u3001,\uff0c]",
+"flags": 0
+},
+{
+"p": "[\u3001\uff0c,\u548c\u4e0e\u53ca]",
+"flags": 0
+},
+{
+"p": "[\u3001\uff0c,\uff1b\u548c\u8207\u53ca]|\u4ee5\u53ca",
+"flags": 0
+},
+{
+"p": "[\u3001\uff0c]|\u4ee5\u53ca|\u53ca|\u548c|\u6216",
+"flags": 0
+},
+{
+"p": "[\u4e00-\u9fff]",
+"flags": 0
+},
+{
+"p": "[\u4e00-\u9fff\u3400-\u4dbf]",
+"flags": 0
+},
+{
+"p": "[\u4e00\u4e8c\u5169\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341]+\u500b$",
+"flags": 0
+},
+{
+"p": "[\u7684\u4e4b]",
+"flags": 0
+},
+{
+"p": "[\u7684\u4e4b].",
+"flags": 0
+},
+{
+"p": "[\u81f3\u5230]\u4e00",
+"flags": 0
+},
+{
+"p": "[\u81f3\u5230]\u4e00(?!\u500b|\u4e2a|\u7a2e|\u79cd|\u8d77|\u9ad4|\u4f53|\u6a23|\u6837|\u822c|\u81f4|\u5b9a)",
+"flags": 0
+},
+{
+"p": "[\uff08(][\\w\\d\\-\u2014\u2013]+[\uff09)]\\s*$",
+"flags": 0
+},
+{
+"p": "[\uff08(]\\s*(\\d{1,4}[A-Za-z]{0,2})\\s*[\uff09)]",
+"flags": 0
+},
+{
+"p": "[\uff08(]\\s*[A-Za-z0-9\\-\u2014\u2013]+\\s*[\uff09)]?",
+"flags": 0
+},
+{
+"p": "[\uff08(]\\s*\\d{1,4}[A-Za-z]{0,2}\\s*[\uff09)]",
+"flags": 0
+},
+{
+"p": "[\uff0c,]\\s*(?:\u5176\u4e2d|\u4e14|\u5e76(?:\u4e14)?|\u6216(?:\u8005)?)\\s*$",
+"flags": 0
+},
+{
+"p": "[\uff0c\u3002\uff1b\uff1a,;]",
+"flags": 0
+},
+{
+"p": "[\uff1a:]\\s*$",
+"flags": 0
+},
+{
+"p": "[\uff1b;]\\s*(?:\u4ee5\u53ca|\u53ca)?\\s*([\\u4e00-\\u9fff]{2,12})\\s*[\uff1a:]",
+"flags": 0
+},
+{
+"p": "[\uff1b\uff0c\u3001\u3002]",
+"flags": 0
+},
+{
+"p": "\\((\\d+)\\)",
+"flags": 0
+},
+{
+"p": "\\([A-Za-z0-9]+\\)",
+"flags": 0
+},
+{
+"p": "\\([^()]*\\)",
+"flags": 0
+},
+{
+"p": "\\.\\s+[A-Z]",
+"flags": 0
+},
+{
+"p": "\\033\\[[0-?]*[ -/]*[@-~]",
+"flags": 0
+},
+{
+"p": "\\S",
+"flags": 0
+},
+{
+"p": "\\[(\\d+)\\]\\s+\u2192\\s+\"([^\"]+)\"",
+"flags": 0
+},
+{
+"p": "\\[(\\d{4})\\]",
+"flags": 0
+},
+{
+"p": "\\[\\d+\\]|FIG\\.\\s*\\d+\\w?|Fig\\.\\s*\\d+\\w?",
+"flags": 0
+},
+{
+"p": "\\[\\s*\\.\\.\\.\\s*\\]",
+"flags": 0
+},
+{
+"p": "\\[\\s*\\[",
+"flags": 0
+},
+{
+"p": "\\\\(?:([0-3][0-7][0-7])|(.))",
+"flags": 0
+},
+{
+"p": "\\]\\s*\\]",
+"flags": 0
+},
+{
+"p": "\\^{2}([0-9a-f]{2})",
+"flags": 0
+},
+{
+"p": "\\b((according\\s+to\\s+)?|(as\\s+(recited|set\\s+forth|defined)\\s+in\\s+))?claims?\\s+\\d+(?:\\s*(?:to|and|or|-)\\s*\\d+)?\\b",
+"flags": 0
+},
+{
+"p": "\\b((according\\s+to\\s+)?|(as\\s+(recited|set\\s+forth|defined)\\s+in\\s+))?claims?\\s+\\d+(?:\\s*(?:to|and|or|-)\\s*\\d+)?\\b",
+"flags": 2
+},
+{
+"p": "\\b(?:(?:comprising|comprises)\\s*(?:the\\s+steps?\\s+of\\s*)?|(?:consisting|consists)\\s+essentially\\s+of|(?:consisting|consists)\\s+of|including|includes|containing|contains|having|characterized\\s+by)\\s*:|\\bcharacterized\\s+in\\s+that\\b",
+"flags": 0
+},
+{
+"p": "\\b(?:(?:comprising|comprises)\\s*(?:the\\s+steps?\\s+of\\s*)?|(?:consisting|consists)\\s+essentially\\s+of|(?:consisting|consists)\\s+of|including|includes|containing|contains|having|characterized\\s+by)\\s*:|\\bcharacterized\\s+in\\s+that\\b",
+"flags": 2
+},
+{
+"p": "\\b(?:[a-z][\\w-]*\\s+){1,5}\\(([A-Z]{2,}s?)\\)\\s*(\\w+)?",
+"flags": 0
+},
+{
+"p": "\\b(?:according\\s+to\\s+any\\s+preceding\\s+claim|according\\s+to\\s+any(?:\\s+one)?\\s+of\\s+claims?\\s+\\d+(?:\\s*(?:to|and|or|-)\\s*\\d+)?|any\\s+preceding\\s+claim|any(?:\\s+one)?\\s+of\\s+claims?\\s+\\d+(?:\\s*(?:to|and|or|-)\\s*\\d+)?)\\b",
+"flags": 0
+},
+{
+"p": "\\b(?:according\\s+to|as\\s+(?:recited|set\\s+forth|defined|claimed)\\s+in|in\\s+accordance\\s+with)\\s+(\\d{1,3})\\s*(?=(?:[,;.](?!\\s*\\d)|\\bwherein\\b|$))",
+"flags": 0
+},
+{
+"p": "\\b(?:according\\s+to|as\\s+(?:recited|set\\s+forth|defined|claimed)\\s+in|in\\s+accordance\\s+with)\\s+(\\d{1,3})\\s*(?=(?:[,;.](?!\\s*\\d)|\\bwherein\\b|$))",
+"flags": 2
+},
+{
+"p": "\\b(?:as\\s+claimed\\s+in\\s+claims?\\s+\\d+|according\\s+to\\s+claims?\\s+\\d+|in\\s+claims?\\s+\\d+(?:\\s+to\\s+\\d+)?\\s+(?:above|herein|specifies|recites|requires|provides|states)|claims?\\s+\\d+(?:\\s+to\\s+\\d+)?\\s+(?:above|specifies|recites|requires|provides|states)|recited\\s+in\\s+claims?\\s+\\d+|set\\s+forth\\s+in\\s+claims?\\s+\\d+)\\b",
+"flags": 0
+},
+{
+"p": "\\b(?:as\\s+claimed\\s+in\\s+claims?\\s+\\d+|according\\s+to\\s+claims?\\s+\\d+|in\\s+claims?\\s+\\d+(?:\\s+to\\s+\\d+)?\\s+(?:above|herein|specifies|recites|requires|provides|states)|claims?\\s+\\d+(?:\\s+to\\s+\\d+)?\\s+(?:above|specifies|recites|requires|provides|states)|recited\\s+in\\s+claims?\\s+\\d+|set\\s+forth\\s+in\\s+claims?\\s+\\d+)\\b",
+"flags": 2
+},
+{
+"p": "\\b(?:at\\s+least\\s+(?:one|a|an)\\s+|one\\s+or\\s+more\\s+|a\\s+plurality\\s+of\\s+|(?:one|two|three|four|five|six|seven|eight|nine|ten|\\d+)\\s+|(?:a|an)\\s+)((?:(?!(?:is|are|was|were|has|have|had|do|does|did|being|been|can|could|may|might|will|would|shall|should|must|of|to|from|with|and|or|that|which|for|by|on|in|at|as|along|between|through|within|upon|above|below|across|toward|towards|against|around|during|into|onto|beside|beneath|beyond|behind|before|after|among|about|inside|outside|throughout|until|without|but|if|so|yet|nor|who|whom|whose|where|when|while|wherein|comprising|consisting|including|having|configured|comprises|comprise|consists|consist|meets|reaches|presents|constitutes|flows|uses|exceeds|extend|constitute|stays|occur|approach|move|complies|passes|correspond|depends|stores|refers|conforms|follows|differs|acts|equals|obtains|enters|accesses|schedules|displays|forwards|opens|varies|resides|denotes|derives|mismatches|deletes|arrives|manages|displaces|succeeds|refuses|desires|finds|penetrate|penetrates|counts(?=\\s+(?:a|an|the)\\b)|sent|prior(?=\\s+to\\b)|removes|intends|occurs|matches(?=\\s+(?:a|an|the)\\b)|fails(?=\\s+(?:to|a|an|the)\\b)|sends|continues|sets(?=\\s+(?:a|an|the)\\b)|execute|reflect|charges(?=\\s+or\\b)|discharges(?=\\s+(?:or|to|from)\\b)|face(?=\\s+(?:toward|towards|inward|outward|away|each\\s+other))|drive(?=\\s+(?:a|an|the)\\b)|swing(?=\\s+(?:on|toward|towards|inward|outward|away)\\b)|surround(?=\\s+(?:a|an|the|each)\\b)|takes(?=\\s+(?:up|a|an|the)\\b)|via(?=\\s+(?:one|two|three|four|five|six|seven|eight|nine|ten)\\b)|(?:out|in|up|down|for|back|rear|side)wards?(?=\\s*[.,;:])|enters?(?!\\s+(?:key|button|keys|buttons))|rotates?|parses|emits|lose|reviews(?=\\s+(?:a|an|the)\\b)|adds(?=\\s+(?:or|and)\\b)|fail(?=\\s+(?:to|a|an|the)\\b)|implements(?=\\s+(?:a|an|the|at\\s+least)\\b)|runs(?=\\s+(?:on|a|an|the)\\b)|uploads(?=\\s+(?:a|an|the)\\b)|acquires(?=\\s+(?:a|an|the)\\b)|remains(?=\\s+in\\b)|presses(?=\\s+(?:against|on|onto|into|down|a|an|the)\\b)|brings(?=\\s+(?:a|an|the|about|into|together|back)\\b)|returns(?=\\s+(?:to|a|an|the)\\b)|shifts(?=\\s+(?:down|up|a|an|the)\\b)|senses(?!\\s*[.,;:)]|\\s+(?:of|and|or|is|are|was|were)\\b)|protrudes?|diffuse(?=\\s+(?:in|into|through|from|to|toward|towards|out|across|along|within)\\b)|complementary(?=\\s+(?:to|with)\\b)|accounts(?=\\s+for)|include|adapted|arranged|coupled|connected|mounted|disposed|storing|determining|corresponding|extends|provides|receives|generates|produces|performs|executes|transmits|operates|determines|defines|forms|supports|enables|allows|causes|includes|contains|encompasses|creates|maintains|controls|establishes|represents|surrounds|overlaps|satisfies|crosses|corresponds|relates|close|directed|a|an|the|said)\\b)\\w+(?:[-\\u2010\\u2011]\\w+)*\\s+){0,5}(?:(?!(?:is|are|was|were|has|have|had|do|does|did|being|been|can|could|may|might|will|would|shall|should|must|of|to|from|with|and|or|that|which|for|by|on|in|at|as|along|between|through|within|upon|above|below|across|toward|towards|against|around|during|into|onto|beside|beneath|beyond|behind|before|after|among|about|inside|outside|throughout|until|without|but|if|so|yet|nor|who|whom|whose|where|when|while|wherein|comprising|consisting|including|having|configured|comprises|comprise|consists|consist|meets|reaches|presents|constitutes|flows|uses|exceeds|extend|constitute|stays|occur|approach|move|complies|passes|correspond|depends|stores|refers|conforms|follows|differs|acts|equals|obtains|enters|accesses|schedules|displays|forwards|opens|varies|resides|denotes|derives|mismatches|deletes|arrives|manages|displaces|succeeds|refuses|desires|finds|penetrate|penetrates|counts(?=\\s+(?:a|an|the)\\b)|sent|prior(?=\\s+to\\b)|removes|intends|occurs|matches(?=\\s+(?:a|an|the)\\b)|fails(?=\\s+(?:to|a|an|the)\\b)|sends|continues|sets(?=\\s+(?:a|an|the)\\b)|execute|reflect|charges(?=\\s+or\\b)|discharges(?=\\s+(?:or|to|from)\\b)|face(?=\\s+(?:toward|towards|inward|outward|away|each\\s+other))|drive(?=\\s+(?:a|an|the)\\b)|swing(?=\\s+(?:on|toward|towards|inward|outward|away)\\b)|surround(?=\\s+(?:a|an|the|each)\\b)|takes(?=\\s+(?:up|a|an|the)\\b)|via(?=\\s+(?:one|two|three|four|five|six|seven|eight|nine|ten)\\b)|(?:out|in|up|down|for|back|rear|side)wards?(?=\\s*[.,;:])|enters?(?!\\s+(?:key|button|keys|buttons))|rotates?|parses|emits|lose|reviews(?=\\s+(?:a|an|the)\\b)|adds(?=\\s+(?:or|and)\\b)|fail(?=\\s+(?:to|a|an|the)\\b)|implements(?=\\s+(?:a|an|the|at\\s+least)\\b)|runs(?=\\s+(?:on|a|an|the)\\b)|uploads(?=\\s+(?:a|an|the)\\b)|acquires(?=\\s+(?:a|an|the)\\b)|remains(?=\\s+in\\b)|presses(?=\\s+(?:against|on|onto|into|down|a|an|the)\\b)|brings(?=\\s+(?:a|an|the|about|into|together|back)\\b)|returns(?=\\s+(?:to|a|an|the)\\b)|shifts(?=\\s+(?:down|up|a|an|the)\\b)|senses(?!\\s*[.,;:)]|\\s+(?:of|and|or|is|are|was|were)\\b)|protrudes?|diffuse(?=\\s+(?:in|into|through|from|to|toward|towards|out|across|along|within)\\b)|complementary(?=\\s+(?:to|with)\\b)|accounts(?=\\s+for)|include|adapted|arranged|coupled|connected|mounted|disposed|storing|determining|corresponding|extends|provides|receives|generates|produces|performs|executes|transmits|operates|determines|defines|forms|supports|enables|allows|causes|includes|contains|encompasses|creates|maintains|controls|establishes|represents|surrounds|overlaps|satisfies|crosses|corresponds|relates|close|directed|a|an|the|said)\\b)\\w+(?:[-\\u2010\\u2011]\\w+)*))",
+"flags": 2
+},
+{
+"p": "\\b(?:a|an)\\s+((?:(?!(?:is|are|was|were|has|have|had|do|does|did|being|been|can|could|may|might|will|would|shall|should|must|of|to|from|with|and|or|that|which|for|by|on|in|at|as|along|between|through|within|upon|above|below|across|toward|towards|against|around|during|into|onto|beside|beneath|beyond|behind|before|after|among|about|inside|outside|throughout|until|without|but|if|so|yet|nor|who|whom|whose|where|when|while|wherein|comprising|consisting|including|having|configured|comprises|comprise|consists|consist|meets|reaches|presents|constitutes|flows|uses|exceeds|extend|constitute|stays|occur|approach|move|complies|passes|correspond|depends|stores|refers|conforms|follows|differs|acts|equals|obtains|enters|accesses|schedules|displays|forwards|opens|varies|resides|denotes|derives|mismatches|deletes|arrives|manages|displaces|succeeds|refuses|desires|finds|penetrate|penetrates|counts(?=\\s+(?:a|an|the)\\b)|sent|prior(?=\\s+to\\b)|removes|intends|occurs|matches(?=\\s+(?:a|an|the)\\b)|fails(?=\\s+(?:to|a|an|the)\\b)|sends|continues|sets(?=\\s+(?:a|an|the)\\b)|execute|reflect|charges(?=\\s+or\\b)|discharges(?=\\s+(?:or|to|from)\\b)|face(?=\\s+(?:toward|towards|inward|outward|away|each\\s+other))|drive(?=\\s+(?:a|an|the)\\b)|swing(?=\\s+(?:on|toward|towards|inward|outward|away)\\b)|surround(?=\\s+(?:a|an|the|each)\\b)|takes(?=\\s+(?:up|a|an|the)\\b)|via(?=\\s+(?:one|two|three|four|five|six|seven|eight|nine|ten)\\b)|(?:out|in|up|down|for|back|rear|side)wards?(?=\\s*[.,;:])|enters?(?!\\s+(?:key|button|keys|buttons))|rotates?|parses|emits|lose|reviews(?=\\s+(?:a|an|the)\\b)|adds(?=\\s+(?:or|and)\\b)|fail(?=\\s+(?:to|a|an|the)\\b)|implements(?=\\s+(?:a|an|the|at\\s+least)\\b)|runs(?=\\s+(?:on|a|an|the)\\b)|uploads(?=\\s+(?:a|an|the)\\b)|acquires(?=\\s+(?:a|an|the)\\b)|remains(?=\\s+in\\b)|presses(?=\\s+(?:against|on|onto|into|down|a|an|the)\\b)|brings(?=\\s+(?:a|an|the|about|into|together|back)\\b)|returns(?=\\s+(?:to|a|an|the)\\b)|shifts(?=\\s+(?:down|up|a|an|the)\\b)|senses(?!\\s*[.,;:)]|\\s+(?:of|and|or|is|are|was|were)\\b)|protrudes?|diffuse(?=\\s+(?:in|into|through|from|to|toward|towards|out|across|along|within)\\b)|complementary(?=\\s+(?:to|with)\\b)|accounts(?=\\s+for)|include|adapted|arranged|coupled|connected|mounted|disposed|storing|determining|corresponding|extends|provides|receives|generates|produces|performs|executes|transmits|operates|determines|defines|forms|supports|enables|allows|causes|includes|contains|encompasses|creates|maintains|controls|establishes|represents|surrounds|overlaps|satisfies|crosses|corresponds|relates|close|directed|a|an|the|said)\\b)\\w+(?:[-\\u2010\\u2011]\\w+)*\\s+){0,5}(?:(?!(?:is|are|was|were|has|have|had|do|does|did|being|been|can|could|may|might|will|would|shall|should|must|of|to|from|with|and|or|that|which|for|by|on|in|at|as|along|between|through|within|upon|above|below|across|toward|towards|against|around|during|into|onto|beside|beneath|beyond|behind|before|after|among|about|inside|outside|throughout|until|without|but|if|so|yet|nor|who|whom|whose|where|when|while|wherein|comprising|consisting|including|having|configured|comprises|comprise|consists|consist|meets|reaches|presents|constitutes|flows|uses|exceeds|extend|constitute|stays|occur|approach|move|complies|passes|correspond|depends|stores|refers|conforms|follows|differs|acts|equals|obtains|enters|accesses|schedules|displays|forwards|opens|varies|resides|denotes|derives|mismatches|deletes|arrives|manages|displaces|succeeds|refuses|desires|finds|penetrate|penetrates|counts(?=\\s+(?:a|an|the)\\b)|sent|prior(?=\\s+to\\b)|removes|intends|occurs|matches(?=\\s+(?:a|an|the)\\b)|fails(?=\\s+(?:to|a|an|the)\\b)|sends|continues|sets(?=\\s+(?:a|an|the)\\b)|execute|reflect|charges(?=\\s+or\\b)|discharges(?=\\s+(?:or|to|from)\\b)|face(?=\\s+(?:toward|towards|inward|outward|away|each\\s+other))|drive(?=\\s+(?:a|an|the)\\b)|swing(?=\\s+(?:on|toward|towards|inward|outward|away)\\b)|surround(?=\\s+(?:a|an|the|each)\\b)|takes(?=\\s+(?:up|a|an|the)\\b)|via(?=\\s+(?:one|two|three|four|five|six|seven|eight|nine|ten)\\b)|(?:out|in|up|down|for|back|rear|side)wards?(?=\\s*[.,;:])|enters?(?!\\s+(?:key|button|keys|buttons))|rotates?|parses|emits|lose|reviews(?=\\s+(?:a|an|the)\\b)|adds(?=\\s+(?:or|and)\\b)|fail(?=\\s+(?:to|a|an|the)\\b)|implements(?=\\s+(?:a|an|the|at\\s+least)\\b)|runs(?=\\s+(?:on|a|an|the)\\b)|uploads(?=\\s+(?:a|an|the)\\b)|acquires(?=\\s+(?:a|an|the)\\b)|remains(?=\\s+in\\b)|presses(?=\\s+(?:against|on|onto|into|down|a|an|the)\\b)|brings(?=\\s+(?:a|an|the|about|into|together|back)\\b)|returns(?=\\s+(?:to|a|an|the)\\b)|shifts(?=\\s+(?:down|up|a|an|the)\\b)|senses(?!\\s*[.,;:)]|\\s+(?:of|and|or|is|are|was|were)\\b)|protrudes?|diffuse(?=\\s+(?:in|into|through|from|to|toward|towards|out|across|along|within)\\b)|complementary(?=\\s+(?:to|with)\\b)|accounts(?=\\s+for)|include|adapted|arranged|coupled|connected|mounted|disposed|storing|determining|corresponding|extends|provides|receives|generates|produces|performs|executes|transmits|operates|determines|defines|forms|supports|enables|allows|causes|includes|contains|encompasses|creates|maintains|controls|establishes|represents|surrounds|overlaps|satisfies|crosses|corresponds|relates|close|directed|a|an|the|said)\\b)\\w+(?:[-\\u2010\\u2011]\\w+)*))",
+"flags": 2
+},
+{
+"p": "\\b(?:a|an)\\s+(given|particular|selected|respective|corresponding|specific)\\s+one\\s+of\\s+(?:the|said)\\s+(?:(?:one|two)\\s+or\\s+more\\s+|plurality\\s+of\\s+)?((?:[a-z][a-z-]*\\s+){0,3}[a-z][a-z-]*s)\\b",
+"flags": 0
+},
+{
+"p": "\\b(?:compris(?:e|es|ing|ed)|consist(?:s|ing|ed)\\s+(?:essentially\\s+)?of|character(?:i[sz]ed)\\s+(?:in\\s+that|by)|including|containing)\\b",
+"flags": 0
+},
+{
+"p": "\\b(?:compris(?:e|es|ing|ed)|consist(?:s|ing|ed)\\s+(?:essentially\\s+)?of|character(?:i[sz]ed)\\s+(?:in\\s+that|by)|including|containing)\\b",
+"flags": 2
+},
+{
+"p": "\\b(?:comprising|comprises|consisting\\s+essentially\\s+of|consists\\s+essentially\\s+of|consisting\\s+of|consists\\s+of|including|includes|containing|contains|having|characterized\\s+in\\s+that|characterized\\s+by)\\b",
+"flags": 0
+},
+{
+"p": "\\b(?:comprising|comprises|consisting\\s+essentially\\s+of|consists\\s+essentially\\s+of|consisting\\s+of|consists\\s+of|including|includes|containing|contains|having|characterized\\s+in\\s+that|characterized\\s+by)\\b",
+"flags": 2
+},
+{
+"p": "\\b(?:computer[- ]?readable|machine[- ]?readable)\\s+(?:storage\\s+)?medium|\\b(?:storage|recording)\\s+medium",
+"flags": 0
+},
+{
+"p": "\\b(?:computer[- ]?readable|machine[- ]?readable)\\s+(?:storage\\s+)?medium|\\b(?:storage|recording)\\s+medium",
+"flags": 2
+},
+{
+"p": "\\b(?:includes?|including|comprises?|comprising|consisting(?:\\s+essentially)?\\s+of|selected\\s+from(?:\\s+the\\s+group(?:\\s+consisting\\s+of)?)?|(?:at\\s+least\\s+)?one\\s+(?:or\\s+more\\s+)?of)\\s*:?\\s*(?P<list>(?:(?!\\bwherein\\b)[^.])+)",
+"flags": 0
+},
+{
+"p": "\\b(?:includes?|including|comprises?|comprising|consisting(?:\\s+essentially)?\\s+of|selected\\s+from(?:\\s+the\\s+group(?:\\s+consisting\\s+of)?)?|(?:at\\s+least\\s+)?one\\s+(?:or\\s+more\\s+)?of)\\s*:?\\s*(?P<list>(?:(?!\\bwherein\\b)[^.])+)",
+"flags": 18
+},
+{
+"p": "\\b(?:perform|performs|performed|performing|execute|executes|executed|executing|conduct|conducts|conducted|conducting|complete|completes|completed|completing|during|after|before|upon|without|via|through)\\s+$",
+"flags": 0
+},
+{
+"p": "\\b(?:reference numerals|reference numbers)\\b",
+"flags": 0
+},
+{
+"p": "\\b(?:the\\s+improvement\\s+(?:comprising|which\\s+comprises|wherein)|wherein\\s+the\\s+improvement(?:\\s+comprises)?)\\b",
+"flags": 0
+},
+{
+"p": "\\b(?:the\\s+improvement\\s+(?:comprising|which\\s+comprises|wherein)|wherein\\s+the\\s+improvement(?:\\s+comprises)?)\\b",
+"flags": 2
+},
+{
+"p": "\\b(?:the|said)\\s+[\\w\\-]+(?:\\s+[\\w\\-]+){0,4}\\s+(?:of|according\\s+to|as\\s+(?:in|claimed\\s+in|recited\\s+in|set\\s+forth\\s+in|defined\\s+in))\\s*claims?\\s+(\\d+)\\b",
+"flags": 0
+},
+{
+"p": "\\b(?:the|said)\\s+[\\w\\-]+(?:\\s+[\\w\\-]+){0,4}\\s+(?:of|according\\s+to|as\\s+(?:in|claimed\\s+in|recited\\s+in|set\\s+forth\\s+in|defined\\s+in))\\s*claims?\\s+(\\d+)\\b",
+"flags": 2
+},
+{
+"p": "\\b(?:the|said|a|an|each|every|any|its|their|this|these|that|those|one or more|at least one)\\s+(?:[a-z0-9-]+\\s+){0,3}$",
+"flags": 0
+},
+{
+"p": "\\b(?:when|whenever|if|once|unless|while|wherein|whereby|(?:to|in|of|on|from|with|at|by|for|into|under|within)\\s+which|(?:increas|decreas|ris|fall|drop|chang|var|grow|declin|reduc|diminish|expand|contract|rais|lower)[a-z]*\\s+as)\\s+$",
+"flags": 0
+},
+{
+"p": "\\b(?P<prefix>the|said)\\s+(?P<noun>(?:(?!(?:is|are|was|were|has|have|had|do|does|did|being|been|can|could|may|might|will|would|shall|should|must|of|to|from|with|and|or|that|which|for|by|on|in|at|as|along|between|through|within|upon|above|below|across|toward|towards|against|around|during|into|onto|beside|beneath|beyond|behind|before|after|among|about|inside|outside|throughout|until|without|but|if|so|yet|nor|who|whom|whose|where|when|while|wherein|comprising|consisting|including|having|configured|comprises|comprise|consists|consist|meets|reaches|presents|constitutes|flows|uses|exceeds|extend|constitute|stays|occur|approach|move|complies|passes|correspond|depends|stores|refers|conforms|follows|differs|acts|equals|obtains|enters|accesses|schedules|displays|forwards|opens|varies|resides|denotes|derives|mismatches|deletes|arrives|manages|displaces|succeeds|refuses|desires|finds|penetrate|penetrates|counts(?=\\s+(?:a|an|the)\\b)|sent|prior(?=\\s+to\\b)|removes|intends|occurs|matches(?=\\s+(?:a|an|the)\\b)|fails(?=\\s+(?:to|a|an|the)\\b)|sends|continues|sets(?=\\s+(?:a|an|the)\\b)|execute|reflect|charges(?=\\s+or\\b)|discharges(?=\\s+(?:or|to|from)\\b)|face(?=\\s+(?:toward|towards|inward|outward|away|each\\s+other))|drive(?=\\s+(?:a|an|the)\\b)|swing(?=\\s+(?:on|toward|towards|inward|outward|away)\\b)|surround(?=\\s+(?:a|an|the|each)\\b)|takes(?=\\s+(?:up|a|an|the)\\b)|via(?=\\s+(?:one|two|three|four|five|six|seven|eight|nine|ten)\\b)|(?:out|in|up|down|for|back|rear|side)wards?(?=\\s*[.,;:])|enters?(?!\\s+(?:key|button|keys|buttons))|rotates?|parses|emits|lose|reviews(?=\\s+(?:a|an|the)\\b)|adds(?=\\s+(?:or|and)\\b)|fail(?=\\s+(?:to|a|an|the)\\b)|implements(?=\\s+(?:a|an|the|at\\s+least)\\b)|runs(?=\\s+(?:on|a|an|the)\\b)|uploads(?=\\s+(?:a|an|the)\\b)|acquires(?=\\s+(?:a|an|the)\\b)|remains(?=\\s+in\\b)|presses(?=\\s+(?:against|on|onto|into|down|a|an|the)\\b)|brings(?=\\s+(?:a|an|the|about|into|together|back)\\b)|returns(?=\\s+(?:to|a|an|the)\\b)|shifts(?=\\s+(?:down|up|a|an|the)\\b)|senses(?!\\s*[.,;:)]|\\s+(?:of|and|or|is|are|was|were)\\b)|protrudes?|diffuse(?=\\s+(?:in|into|through|from|to|toward|towards|out|across|along|within)\\b)|complementary(?=\\s+(?:to|with)\\b)|accounts(?=\\s+for)|include|adapted|arranged|coupled|connected|mounted|disposed|storing|determining|corresponding|extends|provides|receives|generates|produces|performs|executes|transmits|operates|determines|defines|forms|supports|enables|allows|causes|includes|contains|encompasses|creates|maintains|controls|establishes|represents|surrounds|overlaps|satisfies|crosses|corresponds|relates|close|directed|a|an|the|said)\\b)\\w+(?:[-\\u2010\\u2011]\\w+)*\\s+){0,5}(?:(?!(?:is|are|was|were|has|have|had|do|does|did|being|been|can|could|may|might|will|would|shall|should|must|of|to|from|with|and|or|that|which|for|by|on|in|at|as|along|between|through|within|upon|above|below|across|toward|towards|against|around|during|into|onto|beside|beneath|beyond|behind|before|after|among|about|inside|outside|throughout|until|without|but|if|so|yet|nor|who|whom|whose|where|when|while|wherein|comprising|consisting|including|having|configured|comprises|comprise|consists|consist|meets|reaches|presents|constitutes|flows|uses|exceeds|extend|constitute|stays|occur|approach|move|complies|passes|correspond|depends|stores|refers|conforms|follows|differs|acts|equals|obtains|enters|accesses|schedules|displays|forwards|opens|varies|resides|denotes|derives|mismatches|deletes|arrives|manages|displaces|succeeds|refuses|desires|finds|penetrate|penetrates|counts(?=\\s+(?:a|an|the)\\b)|sent|prior(?=\\s+to\\b)|removes|intends|occurs|matches(?=\\s+(?:a|an|the)\\b)|fails(?=\\s+(?:to|a|an|the)\\b)|sends|continues|sets(?=\\s+(?:a|an|the)\\b)|execute|reflect|charges(?=\\s+or\\b)|discharges(?=\\s+(?:or|to|from)\\b)|face(?=\\s+(?:toward|towards|inward|outward|away|each\\s+other))|drive(?=\\s+(?:a|an|the)\\b)|swing(?=\\s+(?:on|toward|towards|inward|outward|away)\\b)|surround(?=\\s+(?:a|an|the|each)\\b)|takes(?=\\s+(?:up|a|an|the)\\b)|via(?=\\s+(?:one|two|three|four|five|six|seven|eight|nine|ten)\\b)|(?:out|in|up|down|for|back|rear|side)wards?(?=\\s*[.,;:])|enters?(?!\\s+(?:key|button|keys|buttons))|rotates?|parses|emits|lose|reviews(?=\\s+(?:a|an|the)\\b)|adds(?=\\s+(?:or|and)\\b)|fail(?=\\s+(?:to|a|an|the)\\b)|implements(?=\\s+(?:a|an|the|at\\s+least)\\b)|runs(?=\\s+(?:on|a|an|the)\\b)|uploads(?=\\s+(?:a|an|the)\\b)|acquires(?=\\s+(?:a|an|the)\\b)|remains(?=\\s+in\\b)|presses(?=\\s+(?:against|on|onto|into|down|a|an|the)\\b)|brings(?=\\s+(?:a|an|the|about|into|together|back)\\b)|returns(?=\\s+(?:to|a|an|the)\\b)|shifts(?=\\s+(?:down|up|a|an|the)\\b)|senses(?!\\s*[.,;:)]|\\s+(?:of|and|or|is|are|was|were)\\b)|protrudes?|diffuse(?=\\s+(?:in|into|through|from|to|toward|towards|out|across|along|within)\\b)|complementary(?=\\s+(?:to|with)\\b)|accounts(?=\\s+for)|include|adapted|arranged|coupled|connected|mounted|disposed|storing|determining|corresponding|extends|provides|receives|generates|produces|performs|executes|transmits|operates|determines|defines|forms|supports|enables|allows|causes|includes|contains|encompasses|creates|maintains|controls|establishes|represents|surrounds|overlaps|satisfies|crosses|corresponds|relates|close|directed|a|an|the|said)\\b)\\w+(?:[-\\u2010\\u2011]\\w+)*))",
+"flags": 2
+},
+{
+"p": "\\b(__stdcall|WINAPI)\\b",
+"flags": 0
+},
+{
+"p": "\\b(always|never|must|solely|every|required|essential|critical|key|vital)\\b",
+"flags": 0
+},
+{
+"p": "\\b(always|never|must|solely|every|required|essential|critical|key|vital)\\b",
+"flags": 2
+},
+{
+"p": "\\b(always|never|must|solely|every|required|essential|critical|vital)\\b|\\b(key)(?=\\s+(?:feature|aspect|factor|role|advantage|benefit|innovation|point|characteristic|difference|distinction|parameter|requirement|consideration|importance)s?\\b)",
+"flags": 0
+},
+{
+"p": "\\b(always|never|must|solely|every|required|essential|critical|vital)\\b|\\b(key)(?=\\s+(?:feature|aspect|factor|role|advantage|benefit|innovation|point|characteristic|difference|distinction|parameter|requirement|consideration|importance)s?\\b)",
+"flags": 2
+},
+{
+"p": "\\b(any\\s+preceding\\s+claim|any(?:\\s+one)?\\s+of\\s+claims?\\s+\\d+(?:\\s*(?:to|and|or|-)\\s*\\d+)?|according\\s+to\\s+claims?\\s+\\d+(?:\\s*(?:to|and|or|-)\\s*\\d+)?|claims?\\s+\\d+(?:\\s*(?:to|and|or|-)\\s*\\d+)?)\\b",
+"flags": 0
+},
+{
+"p": "\\b(any\\s+preceding\\s+claim|any(?:\\s+one)?\\s+of\\s+claims?\\s+\\d+(?:\\s*(?:to|and|or|-)\\s*\\d+)?|according\\s+to\\s+claims?\\s+\\d+(?:\\s*(?:to|and|or|-)\\s*\\d+)?|claims?\\s+\\d+(?:\\s*(?:to|and|or|-)\\s*\\d+)?)\\b",
+"flags": 2
+},
+{
+"p": "\\b(double|float)\\s*\\.\\.\\.",
+"flags": 0
+},
+{
+"p": "\\b(e\\.g\\.|i\\.e\\.|etc\\.|cf\\.|et\\s+al\\.)",
+"flags": 0
+},
+{
+"p": "\\b(for|of|to|with|having|comprising|including|that|which|based\\s+on|adapted\\s+to|configured\\s+to|capable\\s+of|storing)\\b",
+"flags": 0
+},
+{
+"p": "\\b(for|of|to|with|having|comprising|including|that|which|based\\s+on|adapted\\s+to|configured\\s+to|capable\\s+of|storing)\\b",
+"flags": 2
+},
+{
+"p": "\\b(may|might|can|could|should|substantially|approximately|capable of|about|generally|normally|typically|usually|relatively|fairly|reasonably|essentially|similar|comparable|close|near|fast|slow|hard|soft|wide|narrow|preferably|desirably|optionally|if desired|as desired|as needed|as appropriate|where appropriate|in particular)\\b|\\b(for example|such as|kind of|type of|and the like|or the like)\\b|(?<![A-Za-z])(?:e\\.g\\.|etc\\.)",
+"flags": 0
+},
+{
+"p": "\\b(may|might|can|could|should|substantially|approximately|capable of|about|generally|normally|typically|usually|relatively|fairly|reasonably|essentially|similar|comparable|close|near|fast|slow|hard|soft|wide|narrow|preferably|desirably|optionally|if desired|as desired|as needed|as appropriate|where appropriate|in particular)\\b|\\b(for example|such as|kind of|type of|and the like|or the like)\\b|(?<![A-Za-z])(?:e\\.g\\.|etc\\.)",
+"flags": 2
+},
+{
+"p": "\\b(of|to|in|with|as)\\s*(claims?)\\b",
+"flags": 0
+},
+{
+"p": "\\b(of|to|in|with|as)\\s*(claims?)\\b",
+"flags": 2
+},
+{
+"p": "\\b(see\\s+paragraph\\s+\\[?\\d+\\]?|as\\s+(?:described|shown|illustrated|set\\s+forth)\\s+in\\s+(?:paragraph|Figure|FIG\\.?|Fig\\.?)\\s+\\[?\\d+\\]?|with\\s+reference\\s+to\\s+(?:paragraph|Figure|FIG\\.?|Fig\\.?)\\s+\\[?\\d+\\]?|in\\s+paragraph\\s+\\[?\\d+\\]?)\\b",
+"flags": 0
+},
+{
+"p": "\\b(see\\s+paragraph\\s+\\[?\\d+\\]?|as\\s+(?:described|shown|illustrated|set\\s+forth)\\s+in\\s+(?:paragraph|Figure|FIG\\.?|Fig\\.?)\\s+\\[?\\d+\\]?|with\\s+reference\\s+to\\s+(?:paragraph|Figure|FIG\\.?|Fig\\.?)\\s+\\[?\\d+\\]?|in\\s+paragraph\\s+\\[?\\d+\\]?)\\b",
+"flags": 2
+},
+{
+"p": "\\bFIG\\.",
+"flags": 0
+},
+{
+"p": "\\bFig\\.|\\bfig\\.",
+"flags": 0
+},
+{
+"p": "\\b[A-Z]{2,}[- ]?\\d{2,}[A-Z0-9\\-]*\\b",
+"flags": 0
+},
+{
+"p": "\\b__cdecl\\b",
+"flags": 0
+},
+{
+"p": "\\band\\b|,",
+"flags": 2
+},
+{
+"p": "\\band\\s*$",
+"flags": 0
+},
+{
+"p": "\\bany\\s+preceding\\s+claim\\b",
+"flags": 0
+},
+{
+"p": "\\bart\\b|\\bconventional\\b|\\btraditional\\b|\\bprior art\\b",
+"flags": 0
+},
+{
+"p": "\\bcharacter(?:i[sz]ed)\\s+(?:in\\s+that|by)\\b",
+"flags": 0
+},
+{
+"p": "\\bcharacter(?:i[sz]ed)\\s+(?:in\\s+that|by)\\b",
+"flags": 2
+},
+{
+"p": "\\bclaims?\\s*(\\d+)\\b",
+"flags": 0
+},
+{
+"p": "\\bclaims?\\s+((?:\\d+\\s*(?:,|and|or)\\s*)+\\d+)\\b",
+"flags": 0
+},
+{
+"p": "\\bclaims?\\s+(\\d+)\\b",
+"flags": 0
+},
+{
+"p": "\\bclaims?\\s+(\\d+)\\s*(?:and|or)\\s*(?:claims?\\s+)?(\\d+)\\b",
+"flags": 0
+},
+{
+"p": "\\bclaims?\\s+(\\d+)\\s*(?:to|-)\\s*(\\d+)\\b",
+"flags": 0
+},
+{
+"p": "\\bclaims?\\s+\\d+(?:\\s*(?:to|and|or|[\\-,\u2013])\\s*\\d+)*",
+"flags": 0
+},
+{
+"p": "\\bclaims?\\s+\\d+(?:\\s*(?:to|and|or|[\\-,\u2013])\\s*\\d+)*",
+"flags": 2
+},
+{
+"p": "\\beach\\s+(?:one\\s+)?of\\s+$",
+"flags": 0
+},
+{
+"p": "\\bextern\\s*\"(Python|Python\\s*\\+\\s*C|C\\s*\\+\\s*Python)\"\\s*.",
+"flags": 0
+},
+{
+"p": "\\bgroup\\s+(?:consisting\\s+of|of)\\b",
+"flags": 0
+},
+{
+"p": "\\bhaving\\s+((?:[a-z][\\w\\-]*\\s+){0,4}[a-z][\\w\\-]*)\\s+(?:stored|configured|arranged|positioned|coupled|connected|disposed|operable|adapted|defined|formed|integrated|attached|mounted)\\b",
+"flags": 0
+},
+{
+"p": "\\bhaving\\s+((?:[a-z][\\w\\-]*\\s+){0,4}[a-z][\\w\\-]*)\\s+(?:stored|configured|arranged|positioned|coupled|connected|disposed|operable|adapted|defined|formed|integrated|attached|mounted)\\b",
+"flags": 2
+},
+{
+"p": "\\bnon[- ]?transitory\\b",
+"flags": 0
+},
+{
+"p": "\\bnon[- ]?transitory\\b",
+"flags": 2
+},
+{
+"p": "\\bsubstantially\\s+as\\s+(?:shown|described|illustrated)\\b|\\bas\\s+(?:herein|hereinbefore|hereinabove)\\s+described\\b|\\bas\\s+(?:shown|described|illustrated|depicted)\\s+in\\s+(?:the\\s+)?(?:figures?|drawings?|FIG)\\b|\\bthe\\s+invention\\s+as\\s+described\\b",
+"flags": 0
+},
+{
+"p": "\\bsubstantially\\s+as\\s+(?:shown|described|illustrated)\\b|\\bas\\s+(?:herein|hereinbefore|hereinabove)\\s+described\\b|\\bas\\s+(?:shown|described|illustrated|depicted)\\s+in\\s+(?:the\\s+)?(?:figures?|drawings?|FIG)\\b|\\bthe\\s+invention\\s+as\\s+described\\b",
+"flags": 2
+},
+{
+"p": "\\bthe\\s+((?:[a-z-]+\\s+){0,2}[a-z-]+)\\s+of\\s+$",
+"flags": 0
+},
+{
+"p": "\\bthe\\s+(?:present\\s+)?invention\\b|\\bthis\\s+invention\\b",
+"flags": 0
+},
+{
+"p": "\\bthe\\s+(?:present\\s+)?invention\\b|\\bthis\\s+invention\\b",
+"flags": 2
+},
+{
+"p": "\\bthe\\s+(?P<defined>(?:(?!(?:is|are|was|were|has|have|had|do|does|did|being|been|can|could|may|might|will|would|shall|should|must|of|to|from|with|and|or|that|which|for|by|on|in|at|as|along|between|through|within|upon|above|below|across|toward|towards|against|around|during|into|onto|beside|beneath|beyond|behind|before|after|among|about|inside|outside|throughout|until|without|but|if|so|yet|nor|who|whom|whose|where|when|while|wherein|comprising|consisting|including|having|configured|comprises|comprise|consists|consist|meets|reaches|presents|constitutes|flows|uses|exceeds|extend|constitute|stays|occur|approach|move|complies|passes|correspond|depends|stores|refers|conforms|follows|differs|acts|equals|obtains|enters|accesses|schedules|displays|forwards|opens|varies|resides|denotes|derives|mismatches|deletes|arrives|manages|displaces|succeeds|refuses|desires|finds|penetrate|penetrates|counts(?=\\s+(?:a|an|the)\\b)|sent|prior(?=\\s+to\\b)|removes|intends|occurs|matches(?=\\s+(?:a|an|the)\\b)|fails(?=\\s+(?:to|a|an|the)\\b)|sends|continues|sets(?=\\s+(?:a|an|the)\\b)|execute|reflect|charges(?=\\s+or\\b)|discharges(?=\\s+(?:or|to|from)\\b)|face(?=\\s+(?:toward|towards|inward|outward|away|each\\s+other))|drive(?=\\s+(?:a|an|the)\\b)|swing(?=\\s+(?:on|toward|towards|inward|outward|away)\\b)|surround(?=\\s+(?:a|an|the|each)\\b)|takes(?=\\s+(?:up|a|an|the)\\b)|via(?=\\s+(?:one|two|three|four|five|six|seven|eight|nine|ten)\\b)|(?:out|in|up|down|for|back|rear|side)wards?(?=\\s*[.,;:])|enters?(?!\\s+(?:key|button|keys|buttons))|rotates?|parses|emits|lose|reviews(?=\\s+(?:a|an|the)\\b)|adds(?=\\s+(?:or|and)\\b)|fail(?=\\s+(?:to|a|an|the)\\b)|implements(?=\\s+(?:a|an|the|at\\s+least)\\b)|runs(?=\\s+(?:on|a|an|the)\\b)|uploads(?=\\s+(?:a|an|the)\\b)|acquires(?=\\s+(?:a|an|the)\\b)|remains(?=\\s+in\\b)|presses(?=\\s+(?:against|on|onto|into|down|a|an|the)\\b)|brings(?=\\s+(?:a|an|the|about|into|together|back)\\b)|returns(?=\\s+(?:to|a|an|the)\\b)|shifts(?=\\s+(?:down|up|a|an|the)\\b)|senses(?!\\s*[.,;:)]|\\s+(?:of|and|or|is|are|was|were)\\b)|protrudes?|diffuse(?=\\s+(?:in|into|through|from|to|toward|towards|out|across|along|within)\\b)|complementary(?=\\s+(?:to|with)\\b)|accounts(?=\\s+for)|include|adapted|arranged|coupled|connected|mounted|disposed|storing|determining|corresponding|extends|provides|receives|generates|produces|performs|executes|transmits|operates|determines|defines|forms|supports|enables|allows|causes|includes|contains|encompasses|creates|maintains|controls|establishes|represents|surrounds|overlaps|satisfies|crosses|corresponds|relates|close|directed|a|an|the|said)\\b)\\w+(?:[-\\u2010\\u2011]\\w+)*\\s+){0,5}(?:(?!(?:is|are|was|were|has|have|had|do|does|did|being|been|can|could|may|might|will|would|shall|should|must|of|to|from|with|and|or|that|which|for|by|on|in|at|as|along|between|through|within|upon|above|below|across|toward|towards|against|around|during|into|onto|beside|beneath|beyond|behind|before|after|among|about|inside|outside|throughout|until|without|but|if|so|yet|nor|who|whom|whose|where|when|while|wherein|comprising|consisting|including|having|configured|comprises|comprise|consists|consist|meets|reaches|presents|constitutes|flows|uses|exceeds|extend|constitute|stays|occur|approach|move|complies|passes|correspond|depends|stores|refers|conforms|follows|differs|acts|equals|obtains|enters|accesses|schedules|displays|forwards|opens|varies|resides|denotes|derives|mismatches|deletes|arrives|manages|displaces|succeeds|refuses|desires|finds|penetrate|penetrates|counts(?=\\s+(?:a|an|the)\\b)|sent|prior(?=\\s+to\\b)|removes|intends|occurs|matches(?=\\s+(?:a|an|the)\\b)|fails(?=\\s+(?:to|a|an|the)\\b)|sends|continues|sets(?=\\s+(?:a|an|the)\\b)|execute|reflect|charges(?=\\s+or\\b)|discharges(?=\\s+(?:or|to|from)\\b)|face(?=\\s+(?:toward|towards|inward|outward|away|each\\s+other))|drive(?=\\s+(?:a|an|the)\\b)|swing(?=\\s+(?:on|toward|towards|inward|outward|away)\\b)|surround(?=\\s+(?:a|an|the|each)\\b)|takes(?=\\s+(?:up|a|an|the)\\b)|via(?=\\s+(?:one|two|three|four|five|six|seven|eight|nine|ten)\\b)|(?:out|in|up|down|for|back|rear|side)wards?(?=\\s*[.,;:])|enters?(?!\\s+(?:key|button|keys|buttons))|rotates?|parses|emits|lose|reviews(?=\\s+(?:a|an|the)\\b)|adds(?=\\s+(?:or|and)\\b)|fail(?=\\s+(?:to|a|an|the)\\b)|implements(?=\\s+(?:a|an|the|at\\s+least)\\b)|runs(?=\\s+(?:on|a|an|the)\\b)|uploads(?=\\s+(?:a|an|the)\\b)|acquires(?=\\s+(?:a|an|the)\\b)|remains(?=\\s+in\\b)|presses(?=\\s+(?:against|on|onto|into|down|a|an|the)\\b)|brings(?=\\s+(?:a|an|the|about|into|together|back)\\b)|returns(?=\\s+(?:to|a|an|the)\\b)|shifts(?=\\s+(?:down|up|a|an|the)\\b)|senses(?!\\s*[.,;:)]|\\s+(?:of|and|or|is|are|was|were)\\b)|protrudes?|diffuse(?=\\s+(?:in|into|through|from|to|toward|towards|out|across|along|within)\\b)|complementary(?=\\s+(?:to|with)\\b)|accounts(?=\\s+for)|include|adapted|arranged|coupled|connected|mounted|disposed|storing|determining|corresponding|extends|provides|receives|generates|produces|performs|executes|transmits|operates|determines|defines|forms|supports|enables|allows|causes|includes|contains|encompasses|creates|maintains|controls|establishes|represents|surrounds|overlaps|satisfies|crosses|corresponds|relates|close|directed|a|an|the|said)\\b)\\w+(?:[-\\u2010\\u2011]\\w+)*))(?:\\s+[a-z][a-z0-9]?'?)?\\s+is\\s+(?:a|an)\\s+",
+"flags": 2
+},
+{
+"p": "\\bthrough\\b|\\bto\\b|\\-|\u2013|\u2014|\\~",
+"flags": 2
+},
+{
+"p": "\\bwherein\\b",
+"flags": 0
+},
+{
+"p": "\\bwherein\\b",
+"flags": 2
+},
+{
+"p": "\\bwherein\\s+(?P<subj>(?:(?!(?:is|are|was|were|has|have|had|do|does|did|being|been|can|could|may|might|will|would|shall|should|must|of|to|from|with|and|or|that|which|for|by|on|in|at|as|along|between|through|within|upon|above|below|across|toward|towards|against|around|during|into|onto|beside|beneath|beyond|behind|before|after|among|about|inside|outside|throughout|until|without|but|if|so|yet|nor|who|whom|whose|where|when|while|wherein|comprising|consisting|including|having|configured|comprises|comprise|consists|consist|meets|reaches|presents|constitutes|flows|uses|exceeds|extend|constitute|stays|occur|approach|move|complies|passes|correspond|depends|stores|refers|conforms|follows|differs|acts|equals|obtains|enters|accesses|schedules|displays|forwards|opens|varies|resides|denotes|derives|mismatches|deletes|arrives|manages|displaces|succeeds|refuses|desires|finds|penetrate|penetrates|counts(?=\\s+(?:a|an|the)\\b)|sent|prior(?=\\s+to\\b)|removes|intends|occurs|matches(?=\\s+(?:a|an|the)\\b)|fails(?=\\s+(?:to|a|an|the)\\b)|sends|continues|sets(?=\\s+(?:a|an|the)\\b)|execute|reflect|charges(?=\\s+or\\b)|discharges(?=\\s+(?:or|to|from)\\b)|face(?=\\s+(?:toward|towards|inward|outward|away|each\\s+other))|drive(?=\\s+(?:a|an|the)\\b)|swing(?=\\s+(?:on|toward|towards|inward|outward|away)\\b)|surround(?=\\s+(?:a|an|the|each)\\b)|takes(?=\\s+(?:up|a|an|the)\\b)|via(?=\\s+(?:one|two|three|four|five|six|seven|eight|nine|ten)\\b)|(?:out|in|up|down|for|back|rear|side)wards?(?=\\s*[.,;:])|enters?(?!\\s+(?:key|button|keys|buttons))|rotates?|parses|emits|lose|reviews(?=\\s+(?:a|an|the)\\b)|adds(?=\\s+(?:or|and)\\b)|fail(?=\\s+(?:to|a|an|the)\\b)|implements(?=\\s+(?:a|an|the|at\\s+least)\\b)|runs(?=\\s+(?:on|a|an|the)\\b)|uploads(?=\\s+(?:a|an|the)\\b)|acquires(?=\\s+(?:a|an|the)\\b)|remains(?=\\s+in\\b)|presses(?=\\s+(?:against|on|onto|into|down|a|an|the)\\b)|brings(?=\\s+(?:a|an|the|about|into|together|back)\\b)|returns(?=\\s+(?:to|a|an|the)\\b)|shifts(?=\\s+(?:down|up|a|an|the)\\b)|senses(?!\\s*[.,;:)]|\\s+(?:of|and|or|is|are|was|were)\\b)|protrudes?|diffuse(?=\\s+(?:in|into|through|from|to|toward|towards|out|across|along|within)\\b)|complementary(?=\\s+(?:to|with)\\b)|accounts(?=\\s+for)|include|adapted|arranged|coupled|connected|mounted|disposed|storing|determining|corresponding|extends|provides|receives|generates|produces|performs|executes|transmits|operates|determines|defines|forms|supports|enables|allows|causes|includes|contains|encompasses|creates|maintains|controls|establishes|represents|surrounds|overlaps|satisfies|crosses|corresponds|relates|close|directed|a|an|the|said)\\b)\\w+(?:[-\\u2010\\u2011]\\w+)*\\s+){0,5}(?:(?!(?:is|are|was|were|has|have|had|do|does|did|being|been|can|could|may|might|will|would|shall|should|must|of|to|from|with|and|or|that|which|for|by|on|in|at|as|along|between|through|within|upon|above|below|across|toward|towards|against|around|during|into|onto|beside|beneath|beyond|behind|before|after|among|about|inside|outside|throughout|until|without|but|if|so|yet|nor|who|whom|whose|where|when|while|wherein|comprising|consisting|including|having|configured|comprises|comprise|consists|consist|meets|reaches|presents|constitutes|flows|uses|exceeds|extend|constitute|stays|occur|approach|move|complies|passes|correspond|depends|stores|refers|conforms|follows|differs|acts|equals|obtains|enters|accesses|schedules|displays|forwards|opens|varies|resides|denotes|derives|mismatches|deletes|arrives|manages|displaces|succeeds|refuses|desires|finds|penetrate|penetrates|counts(?=\\s+(?:a|an|the)\\b)|sent|prior(?=\\s+to\\b)|removes|intends|occurs|matches(?=\\s+(?:a|an|the)\\b)|fails(?=\\s+(?:to|a|an|the)\\b)|sends|continues|sets(?=\\s+(?:a|an|the)\\b)|execute|reflect|charges(?=\\s+or\\b)|discharges(?=\\s+(?:or|to|from)\\b)|face(?=\\s+(?:toward|towards|inward|outward|away|each\\s+other))|drive(?=\\s+(?:a|an|the)\\b)|swing(?=\\s+(?:on|toward|towards|inward|outward|away)\\b)|surround(?=\\s+(?:a|an|the|each)\\b)|takes(?=\\s+(?:up|a|an|the)\\b)|via(?=\\s+(?:one|two|three|four|five|six|seven|eight|nine|ten)\\b)|(?:out|in|up|down|for|back|rear|side)wards?(?=\\s*[.,;:])|enters?(?!\\s+(?:key|button|keys|buttons))|rotates?|parses|emits|lose|reviews(?=\\s+(?:a|an|the)\\b)|adds(?=\\s+(?:or|and)\\b)|fail(?=\\s+(?:to|a|an|the)\\b)|implements(?=\\s+(?:a|an|the|at\\s+least)\\b)|runs(?=\\s+(?:on|a|an|the)\\b)|uploads(?=\\s+(?:a|an|the)\\b)|acquires(?=\\s+(?:a|an|the)\\b)|remains(?=\\s+in\\b)|presses(?=\\s+(?:against|on|onto|into|down|a|an|the)\\b)|brings(?=\\s+(?:a|an|the|about|into|together|back)\\b)|returns(?=\\s+(?:to|a|an|the)\\b)|shifts(?=\\s+(?:down|up|a|an|the)\\b)|senses(?!\\s*[.,;:)]|\\s+(?:of|and|or|is|are|was|were)\\b)|protrudes?|diffuse(?=\\s+(?:in|into|through|from|to|toward|towards|out|across|along|within)\\b)|complementary(?=\\s+(?:to|with)\\b)|accounts(?=\\s+for)|include|adapted|arranged|coupled|connected|mounted|disposed|storing|determining|corresponding|extends|provides|receives|generates|produces|performs|executes|transmits|operates|determines|defines|forms|supports|enables|allows|causes|includes|contains|encompasses|creates|maintains|controls|establishes|represents|surrounds|overlaps|satisfies|crosses|corresponds|relates|close|directed|a|an|the|said)\\b)\\w+(?:[-\\u2010\\u2011]\\w+)*))\\s+(?:of\\s+(?:the|a|an|each|said|one|two|three|four|five|six|seven|eight|nine|ten)|gradually|respectively|generally|substantially|essentially|form|forms|include|includes|comprise|comprises|correspond|corresponds|represent|represents)",
+"flags": 2
+},
+{
+"p": "\\d+",
+"flags": 0
+},
+{
+"p": "\\d+(?:\\([a-zA-Z]\\)|[a-zA-Z])?",
+"flags": 0
+},
+{
+"p": "\\d+\\.$",
+"flags": 0
+},
+{
+"p": "\\d[\\d.]*\\s*(?:wt|vol|mol|\u91cd\u91cf|\u9ad4\u7a4d|\u83ab\u8033)?\\s*[%\uff05]\\s*\u4e4b(?!\u9593)[\u4e00\u8a72]?(?:\u6240\u8ff0)?(?P<y>[\\u4e00-\\u9fff]{2,12})",
+"flags": 0
+},
+{
+"p": "\\n[^ \\t]+:",
+"flags": 0
+},
+{
+"p": "\\r?\\n",
+"flags": 0
+},
+{
+"p": "\\r\\n|\\r|\\n",
+"flags": 0
+},
+{
+"p": "\\s*",
+"flags": 0
+},
+{
+"p": "\\s*(#.*)?$",
+"flags": 0
+},
+{
+"p": "\\s*(?:((?:[\\w!#$%&\\'*+\\-/=?^_`{|}~]+\\s+)*[\\w!#$%&\\'*+\\-/=?^_`{|}~]+)|\"((?:[^\"]|\\\")+)\")?\\s*<(.+)>\\s*",
+"flags": 0
+},
+{
+"p": "\\s*(?:,\\s*)?(?:and|or|and/or)\\s+\\S",
+"flags": 0
+},
+{
+"p": "\\s*(?:[,;.:]|$)",
+"flags": 0
+},
+{
+"p": "\\s*(?:[,;:.)]|$|(?:to|of|from|on|in|into|for|with|by|at|as|and|or|that|which|is|are|being|during|after|before|upon|when|while|via|through|between|based|according)\\b)",
+"flags": 0
+},
+{
+"p": "\\s*(?:from|to|with|across|within|through|into|onto|on|in|at|for|by|between|via|under|over|along|toward|towards|against|about|as)\\b",
+"flags": 0
+},
+{
+"p": "\\s*(?:not\\s+)?[a-z-]{3,}(?:ed|able|ible|ant|ent|ive|ary)\\b",
+"flags": 0
+},
+{
+"p": "\\s*(?:the|a|an|each|said|one|two|three|its|their|it|them|all|any|at least|no|another|such|this|these|that|whether)\\b",
+"flags": 0
+},
+{
+"p": "\\s*(?:the|said|a|an)\\s+((?:(?!(?:is|are|was|were|has|have|had|do|does|did|being|been|can|could|may|might|will|would|shall|should|must|of|to|from|with|and|or|that|which|for|by|on|in|at|as|along|between|through|within|upon|above|below|across|toward|towards|against|around|during|into|onto|beside|beneath|beyond|behind|before|after|among|about|inside|outside|throughout|until|without|but|if|so|yet|nor|who|whom|whose|where|when|while|wherein|comprising|consisting|including|having|configured|comprises|comprise|consists|consist|meets|reaches|presents|constitutes|flows|uses|exceeds|extend|constitute|stays|occur|approach|move|complies|passes|correspond|depends|stores|refers|conforms|follows|differs|acts|equals|obtains|enters|accesses|schedules|displays|forwards|opens|varies|resides|denotes|derives|mismatches|deletes|arrives|manages|displaces|succeeds|refuses|desires|finds|penetrate|penetrates|counts(?=\\s+(?:a|an|the)\\b)|sent|prior(?=\\s+to\\b)|removes|intends|occurs|matches(?=\\s+(?:a|an|the)\\b)|fails(?=\\s+(?:to|a|an|the)\\b)|sends|continues|sets(?=\\s+(?:a|an|the)\\b)|execute|reflect|charges(?=\\s+or\\b)|discharges(?=\\s+(?:or|to|from)\\b)|face(?=\\s+(?:toward|towards|inward|outward|away|each\\s+other))|drive(?=\\s+(?:a|an|the)\\b)|swing(?=\\s+(?:on|toward|towards|inward|outward|away)\\b)|surround(?=\\s+(?:a|an|the|each)\\b)|takes(?=\\s+(?:up|a|an|the)\\b)|via(?=\\s+(?:one|two|three|four|five|six|seven|eight|nine|ten)\\b)|(?:out|in|up|down|for|back|rear|side)wards?(?=\\s*[.,;:])|enters?(?!\\s+(?:key|button|keys|buttons))|rotates?|parses|emits|lose|reviews(?=\\s+(?:a|an|the)\\b)|adds(?=\\s+(?:or|and)\\b)|fail(?=\\s+(?:to|a|an|the)\\b)|implements(?=\\s+(?:a|an|the|at\\s+least)\\b)|runs(?=\\s+(?:on|a|an|the)\\b)|uploads(?=\\s+(?:a|an|the)\\b)|acquires(?=\\s+(?:a|an|the)\\b)|remains(?=\\s+in\\b)|presses(?=\\s+(?:against|on|onto|into|down|a|an|the)\\b)|brings(?=\\s+(?:a|an|the|about|into|together|back)\\b)|returns(?=\\s+(?:to|a|an|the)\\b)|shifts(?=\\s+(?:down|up|a|an|the)\\b)|senses(?!\\s*[.,;:)]|\\s+(?:of|and|or|is|are|was|were)\\b)|protrudes?|diffuse(?=\\s+(?:in|into|through|from|to|toward|towards|out|across|along|within)\\b)|complementary(?=\\s+(?:to|with)\\b)|accounts(?=\\s+for)|include|adapted|arranged|coupled|connected|mounted|disposed|storing|determining|corresponding|extends|provides|receives|generates|produces|performs|executes|transmits|operates|determines|defines|forms|supports|enables|allows|causes|includes|contains|encompasses|creates|maintains|controls|establishes|represents|surrounds|overlaps|satisfies|crosses|corresponds|relates|close|directed|a|an|the|said)\\b)\\w+(?:[-\\u2010\\u2011]\\w+)*\\s+){0,5}(?:(?!(?:is|are|was|were|has|have|had|do|does|did|being|been|can|could|may|might|will|would|shall|should|must|of|to|from|with|and|or|that|which|for|by|on|in|at|as|along|between|through|within|upon|above|below|across|toward|towards|against|around|during|into|onto|beside|beneath|beyond|behind|before|after|among|about|inside|outside|throughout|until|without|but|if|so|yet|nor|who|whom|whose|where|when|while|wherein|comprising|consisting|including|having|configured|comprises|comprise|consists|consist|meets|reaches|presents|constitutes|flows|uses|exceeds|extend|constitute|stays|occur|approach|move|complies|passes|correspond|depends|stores|refers|conforms|follows|differs|acts|equals|obtains|enters|accesses|schedules|displays|forwards|opens|varies|resides|denotes|derives|mismatches|deletes|arrives|manages|displaces|succeeds|refuses|desires|finds|penetrate|penetrates|counts(?=\\s+(?:a|an|the)\\b)|sent|prior(?=\\s+to\\b)|removes|intends|occurs|matches(?=\\s+(?:a|an|the)\\b)|fails(?=\\s+(?:to|a|an|the)\\b)|sends|continues|sets(?=\\s+(?:a|an|the)\\b)|execute|reflect|charges(?=\\s+or\\b)|discharges(?=\\s+(?:or|to|from)\\b)|face(?=\\s+(?:toward|towards|inward|outward|away|each\\s+other))|drive(?=\\s+(?:a|an|the)\\b)|swing(?=\\s+(?:on|toward|towards|inward|outward|away)\\b)|surround(?=\\s+(?:a|an|the|each)\\b)|takes(?=\\s+(?:up|a|an|the)\\b)|via(?=\\s+(?:one|two|three|four|five|six|seven|eight|nine|ten)\\b)|(?:out|in|up|down|for|back|rear|side)wards?(?=\\s*[.,;:])|enters?(?!\\s+(?:key|button|keys|buttons))|rotates?|parses|emits|lose|reviews(?=\\s+(?:a|an|the)\\b)|adds(?=\\s+(?:or|and)\\b)|fail(?=\\s+(?:to|a|an|the)\\b)|implements(?=\\s+(?:a|an|the|at\\s+least)\\b)|runs(?=\\s+(?:on|a|an|the)\\b)|uploads(?=\\s+(?:a|an|the)\\b)|acquires(?=\\s+(?:a|an|the)\\b)|remains(?=\\s+in\\b)|presses(?=\\s+(?:against|on|onto|into|down|a|an|the)\\b)|brings(?=\\s+(?:a|an|the|about|into|together|back)\\b)|returns(?=\\s+(?:to|a|an|the)\\b)|shifts(?=\\s+(?:down|up|a|an|the)\\b)|senses(?!\\s*[.,;:)]|\\s+(?:of|and|or|is|are|was|were)\\b)|protrudes?|diffuse(?=\\s+(?:in|into|through|from|to|toward|towards|out|across|along|within)\\b)|complementary(?=\\s+(?:to|with)\\b)|accounts(?=\\s+for)|include|adapted|arranged|coupled|connected|mounted|disposed|storing|determining|corresponding|extends|provides|receives|generates|produces|performs|executes|transmits|operates|determines|defines|forms|supports|enables|allows|causes|includes|contains|encompasses|creates|maintains|controls|establishes|represents|surrounds|overlaps|satisfies|crosses|corresponds|relates|close|directed|a|an|the|said)\\b)\\w+(?:[-\\u2010\\u2011]\\w+)*))",
+"flags": 0
+},
+{
+"p": "\\s*(?:when|whenever|while|once|until|during|upon)\\b",
+"flags": 0
+},
+{
+"p": "\\s*([A-Za-z][A-Za-z'\\u2019-]*)",
+"flags": 0
+},
+{
+"p": "\\s*([A-Za-z][A-Za-z'\\u2019-]*)\\s+([A-Za-z][A-Za-z'\\u2019-]*)",
+"flags": 0
+},
+{
+"p": "\\s*([A-Za-z_][A-Za-z_0-9]*)\\s*:\\s*([xcbB?hHiIlLqQfd]|[0-9]+[ps]|([0-9]+)\\.([0-9]+)(F))\\s*(#.*)?$",
+"flags": 0
+},
+{
+"p": "\\s*([x@=<>!])\\s*(#.*)?$",
+"flags": 0
+},
+{
+"p": "\\s*(\\d+)",
+"flags": 0
+},
+{
+"p": "\\s*from\\b",
+"flags": 0
+},
+{
+"p": "\\s+",
+"flags": 0
+},
+{
+"p": "\\s+(?:a|an|the|said|each)\\b",
+"flags": 0
+},
+{
+"p": "\\s+(?:ones?\\s+)?of\\s+(?:the|a|an|said|these|those|each)\\b",
+"flags": 0
+},
+{
+"p": "\\s+(?:said|the|an?|each|every|both|all|at\\s+least|one\\s+of)\\b",
+"flags": 0
+},
+{
+"p": "\\s+([a-z]{3,}ed)\\b",
+"flags": 0
+},
+{
+"p": "\\s+([a-z]{3,}s)\\b",
+"flags": 0
+},
+{
+"p": "\\s+(\\w+)\\s*=\\s*(?:\\'([^\\']*)\\'|\"([^\"]*)\")",
+"flags": 32
+},
+{
+"p": "\\s+href\\s*=\\s*(?:\\'([^\\']*)\\'|\"([^\"]*)\")",
+"flags": 0
+},
+{
+"p": "\\s+of\\b",
+"flags": 0
+},
+{
+"p": "\\s+or\\s+(?:more|fewer|less)\\b",
+"flags": 0
+},
+{
+"p": "\\s{2,}",
+"flags": 0
+},
+{
+"p": "\\w+",
+"flags": 0
+},
+{
+"p": "\\w+|\\S",
+"flags": 0
+},
+{
+"p": "\\{\\{\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*\\}\\}",
+"flags": 0
+},
+{
+"p": "^$",
+"flags": 0
+},
+{
+"p": "^(.?[<>=^])?[+ -]?#?0?(\\d+|{\\w+})?[,_]?(\\.(\\d+|{\\w+}))?[bcdefgnosx%]?$",
+"flags": 2
+},
+{
+"p": "^(19|20)\\d\\d$",
+"flags": 0
+},
+{
+"p": "^(<\\?xml[^>]+)\\s+encoding\\s*=\\s*[\"\\'][^\"\\']*[\"\\'](\\s*\\?>|)",
+"flags": 32
+},
+{
+"p": "^(?:(?P<days>-?\\d+) (days?, )?)?((?:(?P<hours>-?\\d+):)(?=\\d+:\\d+))?(?:(?P<minutes>-?\\d+):)?(?P<seconds>-?\\d+)(?:\\.(?P<microseconds>\\d{1,6})\\d{0,6})?$",
+"flags": 0
+},
+{
+"p": "^(?:/\u6216|/\u548c|\u548c/\u6216|\u6216/|/)",
+"flags": 0
+},
+{
+"p": "^(?:\\d+\\s*[.\\-]?\\s*)?(The|An?)\\s+(.*?)\\s+(?:of|according\\s+to|as\\s+in|as\\s+claimed\\s+in|as\\s+recited\\s+in|as\\s+set\\s+forth\\s+in)?\\s*claims?\\s+(\\d+)",
+"flags": 0
+},
+{
+"p": "^(?:\\d+\\s*[.\\-]?\\s*)?(The|An?)\\s+(.*?)\\s+(?:of|according\\s+to|as\\s+in|as\\s+claimed\\s+in|as\\s+recited\\s+in|as\\s+set\\s+forth\\s+in)?\\s*claims?\\s+(\\d+)",
+"flags": 2
+},
+{
+"p": "^(?:\\s*(\\w+)\\s*\\.)?\\s*(\\w+)",
+"flags": 0
+},
+{
+"p": "^(?:a|an)\\s+",
+"flags": 0
+},
+{
+"p": "^(?:a|an)\\s+",
+"flags": 2
+},
+{
+"p": "^(?:a|an|the)\\s+",
+"flags": 0
+},
+{
+"p": "^(?:two|three|four|five|six|seven|eight|nine|ten|\\d+)$",
+"flags": 0
+},
+{
+"p": "^(?:two|three|four|five|six|seven|eight|nine|ten|\\d+)$",
+"flags": 2
+},
+{
+"p": "^(?:\u3010\\d{4}\u3011\\s*)?\\[(?:\u5c08\u5229\u6587\u737b|\u975e\u5c08\u5229\u6587\u737b)\\s*\\d+\\].*$",
+"flags": 0
+},
+{
+"p": "^(?:\u3010\\d{4}\u3011\\s*)?\\[.+\\]$",
+"flags": 0
+},
+{
+"p": "^(?:\u3010\\d{4}\u3011\\s*)?\uff1c{1,2}.+\uff1e{1,2}$",
+"flags": 0
+},
+{
+"p": "^(?:\u4e00\u4e2a\u6216\u66f4\u591a\u4e2a|\u4e00\u4e2a\u6216\u591a\u4e2a|\u81f3\u5c11\u4e00\u4e2a|\u6216\u66f4\u591a\u4e2a|\u6216\u591a\u4e2a|\u590d\u6570\u4e2a|\u591a\u4e2a|\u6570\u4e2a|\u4e24\u4e2a|\u4e00\u4e2a|\u590d\u6570|\u4e00\u79cd|\u4e00\u5bf9)",
+"flags": 0
+},
+{
+"p": "^(?:\u4e00\u79cd|\u4e00\u4e2a)\\s*",
+"flags": 0
+},
+{
+"p": "^(?:\u4e00\u79cd|\u4e00\u4e2a|\u8be5|\u6240\u8ff0|\u6240\u8ff0\u7684)\\s*",
+"flags": 0
+},
+{
+"p": "^(?:\u4e00\u7a2e|\u4e00\u500b)\\s*",
+"flags": 0
+},
+{
+"p": "^(?:\u4e00\u7a2e|\u4e00\u500b|\u8a72|\u6240\u8ff0|\u6240\u8ff0\u7684)\\s*",
+"flags": 0
+},
+{
+"p": "^(?:\u4ee5\u53ca|\u53ca)\\s*",
+"flags": 0
+},
+{
+"p": "^(?:\u5982|\u4f9d\u64da|\u6839\u64da|\u4f9d)?(?:\u8acb\u6c42\u9805|\u7533\u8acb\u5c08\u5229\u7bc4\u570d\u7b2c)\\s*\\d+(?:\u9805)?(?:\\s*(?:~|\u81f3|\u5230)\\s*\\d+(?:\u9805)?)?(?:\\s*(?:\u6216|\u3001)\\s*\\d+(?:\u9805)?)*(?:\\s*\u4e2d\\s*\u4efb\u4e00?\u9805)?\\s*(?:\u6240(?:\u8ff0|\u8a18\u8f09|\u63ed\u793a|\u63cf\u8ff0)[\u4e4b\u7684]|[\u4e4b\u7684])",
+"flags": 0
+},
+{
+"p": "^(?:\u5982|\u6839\u636e|\u4f9d\u636e|\u4f9d)?\u6743\u5229\u8981\u6c42\\s*\\d+(?:\\s*(?:~|\u81f3|\u5230)\\s*\\d+)?(?:\\s*(?:\u6216|\u3001)\\s*\\d+)*(?:\\s*\u4e2d\\s*\u4efb\u4e00?\u9879)?\\s*(?:\u6240(?:\u8ff0|\u8bb0\u8f7d|\u63ed\u793a|\u63cf\u8ff0)\u7684?|\u7684)?",
+"flags": 0
+},
+{
+"p": "^(?:\u6216\u591a[\u79cd\u4e2a\u6761]|\u6216\u66f4\u591a[\u79cd\u4e2a\u6761]|[\u79cd\u4e2a\u6761])",
+"flags": 0
+},
+{
+"p": "^(?:\u6216\u591a[\u7a2e\u500b\u689d]|\u6216\u66f4\u591a[\u7a2e\u500b\u689d]|[\u7a2e\u500b\u689d])",
+"flags": 0
+},
+{
+"p": "^(?:\u8acb\u6c42\u9805|\u8acb\u6c42|\u6b0a\u5229\u8981\u6c42|\u6b0a\u5229\u7bc4\u570d|\u7b2c)\\s*(\\d+)\\s*\u9805?$",
+"flags": 0
+},
+{
+"p": "^(?:\u8bf4\u660e\u4e66)?\u6458\u8981\u9644\u56fe(?:\\d+/\\d+\u9875)?$",
+"flags": 0
+},
+{
+"p": "^(?:\u8bf4\u660e\u4e66)?\u9644\u56fe(?:\\d+/\\d+\u9875)?$",
+"flags": 0
+},
+{
+"p": "^(?:\u8bf4\u660e\u4e66\u6458\u8981|\u6458\u8981)(?:\\d+/\\d+\u9875)?$",
+"flags": 0
+},
+{
+"p": "^(?P<host>[a-z0-9._~%!$&'()*+,;=-]+|\\[(?:(?P<ipv6>[a-f0-9]*:[a-f0-9.:]+)|(?-i:v)[a-f0-9]+\\.[a-z0-9._~!$&'()*+,;=:-]+)\\])(?::(?P<port>[0-9]+))?$",
+"flags": 2
+},
+{
+"p": "^(?P<name>\\w+)\\*((?P<num>[0-9]+)\\*?)?$",
+"flags": 256
+},
+{
+"p": "^(?P<sign>[-+]?)P(?:(?P<days>\\d+(.\\d+)?)D)?(?:T(?:(?P<hours>\\d+(.\\d+)?)H)?(?:(?P<minutes>\\d+(.\\d+)?)M)?(?:(?P<seconds>\\d+(.\\d+)?)S)?)?$",
+"flags": 0
+},
+{
+"p": "^(CLAIMS|What is claimed is|I claim|We claim)$",
+"flags": 0
+},
+{
+"p": "^(CLAIMS|What is claimed is|I claim|We claim)$",
+"flags": 2
+},
+{
+"p": "^(From |[\\041-\\071\\073-\\176]*:|[\\t ])",
+"flags": 0
+},
+{
+"p": "^([0-9a-f])([0-9a-f])([0-9a-f])$",
+"flags": 2
+},
+{
+"p": "^([0-9a-f])([0-9a-f])([0-9a-f])([0-9a-f])$",
+"flags": 2
+},
+{
+"p": "^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$",
+"flags": 2
+},
+{
+"p": "^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$",
+"flags": 2
+},
+{
+"p": "^([A-Z][A-Za-z]*?)(\\d+)\\s*[~\uff5e\\-]\\s*\\1(\\d+)$",
+"flags": 0
+},
+{
+"p": "^([A-Z][A-Za-z]*?)(\\d+)\\s*[~\uff5e\\-]\\s*\\1[nN]$",
+"flags": 0
+},
+{
+"p": "^([A-Za-z0-9~\uff5e\\-]+(?:\\s*[\u3001,\uff0c]\\s*[A-Za-z0-9~\uff5e\\-]+)*)\\s*(?:[\u2027\u00b7.\u2026\uff1a:\\t]\\s*[\u2027\u00b7.\u2026]*\\s*|\\s{2,})(.+)$",
+"flags": 0
+},
+{
+"p": "^([A-Za-z])\u578b(.*)$",
+"flags": 0
+},
+{
+"p": "^([\\u4e00-\\u9fff]{2,})[\\u4e00-\\u9fff]{2,3}\\u5730[\\u4e00-\\u9fff]{1,3}$",
+"flags": 0
+},
+{
+"p": "^([\\u4e00-\\u9fff]{2,})\\u6574\\u4f53\\u5448[\\u4e00-\\u9fff]{1,8}$",
+"flags": 0
+},
+{
+"p": "^([\\w.+-]{2,}:(/){0,2})$",
+"flags": 0
+},
+{
+"p": "^([a-zA-Z][a-zA-Z0-9.+-]+):",
+"flags": 0
+},
+{
+"p": "^([\u4e00-\u9fff]{2,})[\u4e00-\u9fff]{2,3}\u5730[\u4e00-\u9fff]{1,3}$",
+"flags": 0
+},
+{
+"p": "^([\u4e00-\u9fff]{2,})\u6574\u9ad4\u5448[\u4e00-\u9fff]{1,8}$",
+"flags": 0
+},
+{
+"p": "^(\\d+)G(.*)$",
+"flags": 0
+},
+{
+"p": "^(\\d+)[\u81f3\u5230\\-](\\d+)(?:\u4e2d?\u4efb[\u4e00\u610f]\u9879)?$",
+"flags": 0
+},
+{
+"p": "^(\\d+)\\s*[~\uff5e\\-]\\s*(\\d+)$",
+"flags": 0
+},
+{
+"p": "^(\\d+|\\w+)(\\.\\w+|\\[[^]]+\\])*$",
+"flags": 0
+},
+{
+"p": "^/api/analyze$",
+"flags": 0
+},
+{
+"p": "^/api/analyze/report$",
+"flags": 0
+},
+{
+"p": "^/api/health$",
+"flags": 0
+},
+{
+"p": "^/docs$",
+"flags": 0
+},
+{
+"p": "^/docs/oauth2\\-redirect$",
+"flags": 0
+},
+{
+"p": "^/openapi\\.json$",
+"flags": 0
+},
+{
+"p": "^/redoc$",
+"flags": 0
+},
+{
+"p": "^ABSTRACT[\\s\\S]*?\\n",
+"flags": 0
+},
+{
+"p": "^ELSE|ENDF|EIF\\[ \\]\\t.+",
+"flags": 0
+},
+{
+"p": "^FDEF|IDEF|IF|ELSE\\[ \\]\\t.+",
+"flags": 0
+},
+{
+"p": "^In\\s+(?:a|an)\\s+.*?,\\s+the\\s+improvement\\s+comprising",
+"flags": 0
+},
+{
+"p": "^In\\s+(?:a|an)\\s+.*?,\\s+the\\s+improvement\\s+comprising",
+"flags": 2
+},
+{
+"p": "^[ \t\n\f\r]*([+-]?)([0-9]+)",
+"flags": 0
+},
+{
+"p": "^[ \t\n\f\r]*([0-9]+([.][0-9]*)?)(%)?",
+"flags": 0
+},
+{
+"p": "^[ \t]*([0-9a-f]{2})-([0-9a-f]{32})-([0-9a-f]{16})-([0-9a-f]{2})(?:(-.*)|[ \t]*)$",
+"flags": 0
+},
+{
+"p": "^[ \t]+$",
+"flags": 8
+},
+{
+"p": "^[ \\t\\f]*#.*?coding[:=][ \\t]*([-\\w.]+)",
+"flags": 256
+},
+{
+"p": "^[ \\t]*#[ \\t]*(?:line|\\d+)\\b.*$",
+"flags": 8
+},
+{
+"p": "^[ \\t]*(?:BRIEF\\s+)?DESCRIPTION\\s+OF\\s+(?:THE\\s+)?(?:DRAWINGS|FIGURES)[ \\t]*$",
+"flags": 0
+},
+{
+"p": "^[ \\t]*(?:BRIEF\\s+)?DESCRIPTION\\s+OF\\s+(?:THE\\s+)?(?:SEVERAL\\s+VIEWS\\s+OF\\s+(?:THE\\s+)?)?(?:DRAWINGS|FIGURES)[ \\t]*$",
+"flags": 0
+},
+{
+"p": "^[ \\t]*(?:BRIEF\\s+)?SUMMARY(?:\\s+OF\\s+(?:THE\\s+)?(?:INVENTION|DISCLOSURE))?[ \\t]*$",
+"flags": 0
+},
+{
+"p": "^[ \\t]*(?:CLAIMS|What\\s+is\\s+claimed\\s+is\\s*:?|I\\s+claim\\s*:?|We\\s+(?:hereby\\s+)?claim\\s*:?|Claimed\\s+are\\s*:?)[ \\t]*$",
+"flags": 0
+},
+{
+"p": "^[ \\t]*(?:CROSS[- ]REFERENCES?\\s+TO\\s+RELATED(?:\\s+(?:PATENT\\s+)?APPLICATIONS?)?|REFERENCE\\s+TO\\s+RELATED\\s+(?:APPLICATIONS?|PATENTS?)|RELATED\\s+APPLICATIONS?|FIELD\\s+OF\\s+THE\\s+(?:INVENTION|DISCLOSURE)|TECHNICAL\\s+FIELD|FIELD\\s+AND\\s+BACKGROUND\\s+OF\\s+(?:THE\\s+)?INVENTION|BACKGROUND(?:\\s+(?:OF\\s+(?:THE\\s+)?)?(?:DISCLOSURE|INVENTION|ART))?|DESCRIPTION\\s+OF\\s+(?:THE\\s+)?(?:RELATED\\s+ART|PRIOR\\s+ART)|PRIOR\\s+ART|(?:BRIEF\\s+)?SUMMARY(?:\\s+OF\\s+(?:THE\\s+)?(?:INVENTION|DISCLOSURE))?|OBJECT(?:\\s+AND\\s+SUMMARY)?\\s+OF\\s+(?:THE\\s+)?INVENTION|DISCLOSURE\\s+OF\\s+INVENTION|(?:BRIEF\\s+)?DESCRIPTION\\s+OF\\s+(?:THE\\s+)?(?:SEVERAL\\s+VIEWS\\s+OF\\s+(?:THE\\s+)?)?(?:DRAWINGS|FIGURES)|DETAILED\\s+DESCRIPTION(?:\\s+OF\\s+(?:THE\\s+)?(?:EXEMPLARY\\s+|PREFERRED\\s+)?(?:EMBODIMENTS?|INVENTION|DISCLOSURE))?|(?:DETAILED|DETAIL)\\s+DESCRIPTION\\s+OF\\s+(?:THE\\s+)?(?:(?:EXEMPLARY|PREFERRED|EXAMPLE|ILLUSTRATIVE|ILLUSTRATED|SPECIFIC|DISCLOSED|PARTICULAR|VARIOUS|CERTAIN)\\s+)?(?:EMBODIMENTS?|INVENTION|DISCLOSURE|DRAWINGS|FIGURES)|DESCRIPTION\\s+OF\\s+(?:THE\\s+)?(?:(?:EXEMPLARY|PREFERRED|EXAMPLE|ILLUSTRATIVE|ILLUSTRATED|SPECIFIC|DISCLOSED|PARTICULAR|VARIOUS|CERTAIN)\\s+)?EMBODIMENTS?|(?:(?:BEST|PREFERRED)\\s+)?MODES?\\s+(?:FOR|OF)\\s+(?:CARRYING\\s+OUT|PRACTICING|IMPLEMENTING)(?:\\s+THE\\s+(?:INVENTION|DISCLOSURE))?|MODE\\s+FOR\\s+(?:THE\\s+)?INVENTION|DESCRIPTION\\s+OF\\s+(?:THE\\s+)?INVENTION|BEST\\s+MODE\\s+FOR\\s+CARRYING\\s+OUT|CLAIMS|What\\s+is\\s+claimed\\s+is\\s*:?|I\\s+claim\\s*:?|We\\s+(?:hereby\\s+)?claim\\s*:?|Claimed\\s+are\\s*:?|ABSTRACT(?:\\s+OF\\s+(?:THE\\s+)?(?:DISCLOSURE|INVENTION))?)[ \\t]*$",
+"flags": 10
+},
+{
+"p": "^[ \\t]*(?:CROSS[- ]REFERENCES?\\s+TO\\s+RELATED(?:\\s+(?:PATENT\\s+)?APPLICATIONS?)?|REFERENCE\\s+TO\\s+RELATED\\s+(?:APPLICATIONS?|PATENTS?)|RELATED\\s+APPLICATIONS?|FIELD\\s+OF\\s+THE\\s+(?:INVENTION|DISCLOSURE)|TECHNICAL\\s+FIELD|FIELD\\s+AND\\s+BACKGROUND\\s+OF\\s+(?:THE\\s+)?INVENTION|BACKGROUND(?:\\s+(?:OF\\s+(?:THE\\s+)?)?(?:DISCLOSURE|INVENTION|ART))?|DESCRIPTION\\s+OF\\s+(?:THE\\s+)?(?:RELATED\\s+ART|PRIOR\\s+ART)|PRIOR\\s+ART|(?:BRIEF\\s+)?SUMMARY(?:\\s+OF\\s+(?:THE\\s+)?(?:INVENTION|DISCLOSURE))?|OBJECT(?:\\s+AND\\s+SUMMARY)?\\s+OF\\s+(?:THE\\s+)?INVENTION|DISCLOSURE\\s+OF\\s+INVENTION|(?:BRIEF\\s+)?DESCRIPTION\\s+OF\\s+(?:THE\\s+)?(?:SEVERAL\\s+VIEWS\\s+OF\\s+(?:THE\\s+)?)?(?:DRAWINGS|FIGURES)|DETAILED\\s+DESCRIPTION(?:\\s+OF\\s+(?:THE\\s+)?(?:EXEMPLARY\\s+|PREFERRED\\s+)?(?:EMBODIMENTS?|INVENTION|DISCLOSURE))?|(?:DETAILED|DETAIL)\\s+DESCRIPTION\\s+OF\\s+(?:THE\\s+)?(?:(?:EXEMPLARY|PREFERRED|EXAMPLE|ILLUSTRATIVE|ILLUSTRATED|SPECIFIC|DISCLOSED|PARTICULAR|VARIOUS|CERTAIN)\\s+)?(?:EMBODIMENTS?|INVENTION|DISCLOSURE|DRAWINGS|FIGURES)|DESCRIPTION\\s+OF\\s+(?:THE\\s+)?(?:(?:EXEMPLARY|PREFERRED|EXAMPLE|ILLUSTRATIVE|ILLUSTRATED|SPECIFIC|DISCLOSED|PARTICULAR|VARIOUS|CERTAIN)\\s+)?EMBODIMENTS?|(?:(?:BEST|PREFERRED)\\s+)?MODES?\\s+(?:FOR|OF)\\s+(?:CARRYING\\s+OUT|PRACTICING|IMPLEMENTING)(?:\\s+THE\\s+(?:INVENTION|DISCLOSURE))?|MODE\\s+FOR\\s+(?:THE\\s+)?INVENTION|DESCRIPTION\\s+OF\\s+(?:THE\\s+)?INVENTION|BEST\\s+MODE\\s+FOR\\s+CARRYING\\s+OUT|CLAIMS|What\\s+is\\s+claimed\\s+is\\s*:?|I\\s+claim\\s*:?|We\\s+(?:hereby\\s+)?claim\\s*:?|Claimed\\s+are\\s*:?|ABSTRACT(?:\\s+OF\\s+(?:THE\\s+)?(?:DISCLOSURE|INVENTION))?|DISCLOSURE\\s+OF\\s+(?:THE\\s+)?INVENTION|SUMMARY\\s+OF\\s+(?:THE\\s+)?DISCLOSURE|BACKGROUND\\s+ART|DETAILED\\s+DESCRIPTION\\s+OF\\s+(?:THE\\s+)?EMBODIMENT(?:S)?|WAYS?\\s+OF\\s+CARRYING\\s+OUT(?:\\s+THE\\s+INVENTION)?)[ \\t]*$",
+"flags": 10
+},
+{
+"p": "^[ \\t]*(?:FIELD\\s+OF\\s+THE\\s+(?:INVENTION|DISCLOSURE)|TECHNICAL\\s+FIELD|FIELD\\s+AND\\s+BACKGROUND\\s+OF\\s+(?:THE\\s+)?INVENTION)[ \\t]*$",
+"flags": 0
+},
+{
+"p": "^[ \\t]*(?:TECHNICAL\\s+FIELD|FIELD\\s+OF\\s+THE\\s+(?:INVENTION|DISCLOSURE))[ \\t]*$",
+"flags": 0
+},
+{
+"p": "^[ \\t]*(BACKGROUND(?:\\s+(?:OF\\s+(?:THE\\s+)?)?(?:DISCLOSURE|INVENTION|ART))?|DESCRIPTION\\s+OF\\s+(?:THE\\s+)?(?:RELATED\\s+ART|PRIOR\\s+ART)|PRIOR\\s+ART|FIELD\\s+AND\\s+BACKGROUND\\s+OF\\s+(?:THE\\s+)?INVENTION)[ \\t]*$",
+"flags": 0
+},
+{
+"p": "^[ \\t]*(CLAIMS|What\\s+is\\s+claimed\\s+is\\s*:?|I\\s+claim\\s*:?|We\\s+(?:hereby\\s+)?claim\\s*:?|Claimed\\s+are\\s*:?)[ \\t]*$",
+"flags": 0
+},
+{
+"p": "^[ \\t]*(CROSS[- ]?REFERENCES?\\s+TO\\s+RELATED\\s+(?:PATENT\\s+)?APPLICATIONS?|REFERENCE\\s+TO\\s+RELATED\\s+(?:APPLICATIONS?|PATENTS?)|RELATED\\s+APPLICATIONS?)[ \\t]*$",
+"flags": 0
+},
+{
+"p": "^[ \\t]*ABSTRACT(?:\\s+OF\\s+(?:THE\\s+)?(?:DISCLOSURE|INVENTION))?[ \\t]*$",
+"flags": 0
+},
+{
+"p": "^[ \\t]*BACKGROUND(?:\\s+(?:OF\\s+(?:THE\\s+)?)?(?:DISCLOSURE|INVENTION|ART))?[ \\t]*$",
+"flags": 0
+},
+{
+"p": "^[ \\t]*DETAILED\\s+DESCRIPTION(?:\\s+.*)?[ \\t]*$",
+"flags": 0
+},
+{
+"p": "^[ \\t]*DISCLOSURE\\s+OF\\s+(?:THE\\s+)?INVENTION[ \\t]*$",
+"flags": 0
+},
+{
+"p": "^[ \\t]*TITLE(?:[ \\t]+OF(?:[ \\t]+THE)?[ \\t]+INVENTION)?[ \\t]*[:.\\u2013-]?[ \\t]*(.*)$",
+"flags": 0
+},
+{
+"p": "^[ \\t]*TITLE(?:[ \\t]+OF(?:[ \\t]+THE)?[ \\t]+INVENTION)?[ \\t]*[:.\\u2013-]?[ \\t]*(.*)$",
+"flags": 2
+},
+{
+"p": "^[ \\t]*[\\[(]\\s*\\d{1,5}\\s*[\\])]",
+"flags": 0
+},
+{
+"p": "^[A-Z]+",
+"flags": 0
+},
+{
+"p": "^[A-Za-z0-9~\\-]+\\s*(?:[\u2027\u00b7.\u2026\uff1a:\\t]\\s*[\u2027\u00b7.\u2026]*\\s*|\\s{2,}).+",
+"flags": 0
+},
+{
+"p": "^[ACDEFGHIKLMNPQRSTVWY]\\d{2,4}[ACDEFGHIKLMNPQRSTVWY]$",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*(?:[\\(\uff08][^\\)\uff09]{1,4}[\\)\uff09]|\\d+[\\.\uff0e\u3001])\\s*",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*(?:\u4e00\u79cd|\u4e00\u4e2a)[^\uff0c,\u3002\\n]{0,40}(?:\u5b58\u50a8\u4ecb\u8d28|\u5b58\u50a8\u5a92\u4ecb|\u8ba1\u7b97\u673a\u7a0b\u5e8f|\u8ba1\u7b97\u673a\u53ef\u8bfb)",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*(?:\u4e00\u79cd|\u4e00\u4e2a)[^\uff0c,\u3002\\n]{0,40}(?:\u7ec4\u5408\u7269|\u6df7\u5408\u7269|\u6811\u8102\u7ec4\u5408\u7269|\u836f\u5242\u7ec4\u5408\u7269|\u7ec4\u6210\u7269)",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*(?:\u4e00\u79cd|\u4e00\u4e2a)[^\uff0c,\u3002\\n]{0,40}\u65b9\u6cd5[\uff0c,\u3002 \\u3000]",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*(?:\u4e00\u79cd|\u4e00\u500b|\u4e00\u79cd|\u4e00\u4e2a)",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*(?:\u4e00\u7a2e|\u4e00\u500b)",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*(?:\u4e00\u7a2e|\u4e00\u500b)[^\uff0c,\u3002\\n]{0,40}(?:\u5132\u5b58\u5a92\u9ad4|\u5b58\u5132\u5a92\u9ad4|\u96fb\u8166\u7a0b\u5f0f|\u96fb\u8166\u7a0b\u5e8f|\u96fb\u8166\u53ef\u8b80)",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*(?:\u4e00\u7a2e|\u4e00\u500b)[^\uff0c,\u3002\\n]{0,40}(?:\u7d44\u6210\u7269|\u7d44\u5408\u7269|\u6df7\u5408\u7269|\u6a39\u8102\u7d44\u6210\u7269|\u85e5\u5291\u7d44\u6210\u7269)",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*(?:\u4e00\u7a2e|\u4e00\u500b)[^\uff0c,\u3002\\n]{0,40}\u65b9\u6cd5[\uff0c,\u3002 \\u3000]",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*(\\d+)\\s*(?:[.\uff0e](?!\\d)|[\u3002\u3001])\\s*",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*(\\d+)\\s*(?:[.\uff0e](?!\\d)|[\u3002\u3001])\\s*",
+"flags": 8
+},
+{
+"p": "^[\\s\\u3000]*(\\d+)\\s*[.\uff0e](?!\\d)\\s*",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*(\\d+)\\s*[.\uff0e](?!\\d)\\s*",
+"flags": 8
+},
+{
+"p": "^[\\s\\u3000]*\u4e13\u5229\u6587\u732e[\\s\\u3000]*$",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*\u5148\u524d\u6280\u672f[\\s\\u3000]*$",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*\u5148\u524d\u6280\u672f\u6587\u732e[\\s\\u3000]*$",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*\u5177\u4f53\u5b9e\u65bd\u65b9\u5f0f[\\s\\u3000]*$",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*\u53d1\u660e\u5185\u5bb9[\\s\\u3000]*$",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*\u6280\u672f\u9886\u57df[\\s\\u3000]*$",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*\u80cc\u666f\u6280\u672f[\\s\\u3000]*$",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*\u9644\u56fe\u8bf4\u660e[\\s\\u3000]*$",
+"flags": 0
+},
+{
+"p": "^[\\s\\u3000]*\u975e\u4e13\u5229\u6587\u732e[\\s\\u3000]*$",
+"flags": 0
+},
+{
+"p": "^[\\s\u3000]*\\d+\\s*[.\uff0e]\\s*",
+"flags": 0
+},
+{
+"p": "^[\\s\u3000]*\\d+\\s*[.\uff0e\u3002\u3001]\\s*",
+"flags": 0
+},
+{
+"p": "^[\\u4e00\\u4e8c\\u4e09\\u56db\\u4e94\\u516d\\u4e03\\u516b\\u4e5d\\u5341]+(?:\\u500b|\\u689d|\\u9053|\\u7d44|\\u7a2e|\\u8005)?",
+"flags": 0
+},
+{
+"p": "^[a-z][a-z0-9]?'?$",
+"flags": 0
+},
+{
+"p": "^[\uff1c\u3008<][^\uff1e\u3009>]+[\uff1e\u3009>]\\s*$",
+"flags": 0
+},
+{
+"p": "^\\(54\\)\\s*(?:\u53d1\u660e|\u5b9e\u7528\u65b0\u578b|\u5916\u89c2\u8bbe\u8ba1)\u540d\u79f0\\s*$",
+"flags": 0
+},
+{
+"p": "^\\(57\\)\\s*\u6458\u8981\\s*$",
+"flags": 0
+},
+{
+"p": "^\\([^)]*(?:\\([^)]*\\)[^)]*)*\\)\\s*$",
+"flags": 0
+},
+{
+"p": "^\\(\\d{2}\\)",
+"flags": 0
+},
+{
+"p": "^\\S+@\\w[\\w.-]*\\.\\w+$",
+"flags": 0
+},
+{
+"p": "^\\[(?:\u4e13\u5229\u6587\u732e|\u975e\u4e13\u5229\u6587\u732e)\\s*\\d+\\].*$",
+"flags": 0
+},
+{
+"p": "^\\[(?:\u5316|\u8868|\u5f0f)\\s*\\d+[A-Za-z]?\\s*\\].*$",
+"flags": 0
+},
+{
+"p": "^\\[(\\d{4})\\]",
+"flags": 0
+},
+{
+"p": "^\\[[^\\]]{1,20}\\]\\s*$",
+"flags": 0
+},
+{
+"p": "^\\[\\d+\\]",
+"flags": 0
+},
+{
+"p": "^\\[\\d+\\]\\s*",
+"flags": 0
+},
+{
+"p": "^\\[\\d{4}\\][\\s\u3000\\t]*",
+"flags": 0
+},
+{
+"p": "^\\d{4}$",
+"flags": 0
+},
+{
+"p": "^\\s*#\\s*define\\s+([A-Za-z_][A-Za-z_0-9]*)\\b((?:[^\\n\\\\]|\\\\.)*?)$",
+"flags": 24
+},
+{
+"p": "^\\s*(?:A|An|The)\\s+(.+?)(?=,|\\s+comprising|\\s+according to|\\s+characteri[sz]ed|\\s+wherein|$)",
+"flags": 0
+},
+{
+"p": "^\\s*(?:\\d+\\s*[.\uff0e\u3001]\\s*)?(?!\u6240\u8ff0|\u8a72|\u8be5|\u524d\u8ff0|\u4e0a\u8ff0|\u6b64)(?:\u4e00\u79cd)?(?:[^\uff0c\u3002\uff1b,;:\uff1a]{2,80})(?:\u7684|\u4e4b(?![\u9593\u95f4\u5f8c\u540e\u524d\u4e0a\u4e0b\u5167\u5185\u5916\u4e2d\u969b\u9645]))(?P<head>(?=[A-Za-z0-9\\-]*[\u4e00-\u9fff])[A-Za-z0-9\\-\u4e00-\u9fff]{2,20})(?=[\uff0c,\u3002\uff1b;:\uff1a])",
+"flags": 0
+},
+{
+"p": "^\\s*(?:\\d+\\s*[.\uff0e\u3001]\\s*)?(?!\u6240\u8ff0|\u8a72|\u8be5|\u524d\u8ff0|\u4e0a\u8ff0|\u6b64)(?:\u4e00\u7a2e)?(?:[^\uff0c\u3002\uff1b,;:\uff1a]{2,80})(?:\u7684|\u4e4b(?![\u9593\u95f4\u5f8c\u540e\u524d\u4e0a\u4e0b\u5167\u5185\u5916\u4e2d\u969b\u9645]))(?P<head>(?=[A-Za-z0-9\\-]*[\u4e00-\u9fff])[A-Za-z0-9\\-\u4e00-\u9fff]{2,20})(?=[\uff0c,\u3002\uff1b;:\uff1a])",
+"flags": 0
+},
+{
+"p": "^\\s*(?:\\d+\\s*[.\uff0e\u3001]\\s*)?(?:\u4e00\u79cd)?(?:\u7528\u4e8e|\u7528\u4ee5)?(?P<verb>(?:\u6cbb\u7597|\u64cd\u4f5c|\u64cd\u63a7|\u4ea7\u751f|\u751f\u6210|\u5904\u7406|\u9a71\u52a8|\u63d0\u4f9b|\u4f7f\u7528|\u5229\u7528|\u8fd0\u7528|\u5e94\u7528|\u8bca\u65ad|\u63a7\u5236|\u8c03\u8282|\u68c0\u6d4b|\u4fa6\u6d4b|\u68c0\u67e5|\u76d1\u6d4b|\u6d4b\u91cf|\u91cf\u6d4b|\u6d4b\u8bd5|\u51cf\u5c11|\u964d\u4f4e|\u6291\u5236|\u9884\u9632|\u9632\u6b62|\u6d88\u9664|\u6740\u706d|\u663e\u793a|\u6295\u5f71|\u7ec4\u88c5|\u6539\u88c5|\u6784\u9020|\u8bbe\u8ba1|\u5b9a\u5236|\u8bc4\u4f30|\u5206\u6790|\u9274\u5b9a|\u9274\u522b|\u8bc6\u522b|\u533a\u5206|\u7b5b\u9009|\u8868\u5f81|\u5b9a\u6027|\u5b9a\u91cf|\u89e3\u8bfb|\u5370\u5237|\u5206\u914d|\u9012\u9001|\u8fd0\u9001|\u4f20\u9001|\u53d1\u9001|\u63a5\u6536|\u8f6c\u79fb|\u5b58\u53d6|\u50a8\u5b58|\u5b58\u50a8|\u68c0\u7d22|\u63a2\u8be2|\u6539\u5584|\u63d0\u9ad8|\u589e\u52a0|\u589e\u5f3a|\u4f18\u5316|\u5bcc\u96c6|\u8865\u507f|\u6821\u51c6|\u6821\u6b63|\u56de\u590d|\u6062\u590d|\u4fdd\u62a4|\u4fdd\u6301|\u4fdd\u7559|\u7ba1\u7406|\u8ffd\u8e2a|\u9884\u6d4b|\u5224\u5b9a|\u786e\u5b9a|\u8ba1\u7b97|\u6267\u884c|\u8bad\u7ec3|\u538b\u7f29|\u8f6c\u6362|\u53d8\u6362|\u5207\u6362|\u6539\u53d8|\u4fee\u6539|\u8c03\u5236|\u8c03\u53d8|\u9009\u62e9|\u521b\u5efa|\u5efa\u7acb|\u5f00\u53d1|\u56de\u6536|\u6df7\u5408|\u5206\u79bb|\u5206\u89e3|\u70e7\u7ed3|\u63a5\u5408|\u7ed3\u5408|\u523a\u6fc0|\u8bf1\u53d1|\u8bf1\u5bfc|\u8868\u8fbe|\u5212\u5206|\u79fb\u52a8|\u56fa\u5b9a|\u9501\u7d27|\u89e6\u53d1|\u6307\u793a|\u4fc3\u8fdb|\u6a21\u62df|\u6388\u6743|\u652f\u63f4|\u7ec4\u6001|\u914d\u7f6e|\u514b\u670d|\u5b9e\u65bd|\u6559\u5bfc|\u8d2d\u4e70|\u50ac\u5316|\u5236\u5907|\u5236\u9020|\u751f\u4ea7|\u5236\u4f5c|\u5408\u6210|\u5f62\u6210|\u5236\u5f97))(?!\u5177|\u5305\u542b|\u5305\u62ec|\u542b\u6709)(?P<head>(?![^\u7684\u4e4b\uff0c\u3002\uff1b,;:\uff1a]*[^\u7684\u4e4b\uff0c\u3002\uff1b,;:\uff1a]\u4e2d)(?=[A-Za-z0-9\\-]*[\u4e00-\u9fff])(?:(?![\u7684\u4e4b])[A-Za-z0-9\\-\u4e00-\u9fff]){2,40})(?:\u7684|\u4e4b)(?:(?P<obj>(?=[A-Za-z0-9\\-]*[\u4e00-\u9fff])(?:(?![\u7684\u4e4b])[A-Za-z0-9\\-\u4e00-\u9fff]){2,40})(?:\u7684|\u4e4b))?(?:(?![\u7684\u4e4b])[^\uff0c\u3002\uff1b,;:\uff1a]){0,6}?(?:\u65b9\u6cd5|\u5236\u7a0b|\u5236\u6cd5|\u5236\u5907\u65b9\u6cd5|\u5de5\u827a|\u6d41\u7a0b)(?=[\uff0c,\u3002\uff1b;:\uff1a])",
+"flags": 0
+},
+{
+"p": "^\\s*(?:\\d+\\s*[.\uff0e\u3001]\\s*)?(?:\u4e00\u79cd|\u4e00\u4e2a)?(?P<subject>[^\uff0c,\u3002\uff1b;\uff1a:]{2,80})",
+"flags": 0
+},
+{
+"p": "^\\s*(?:\\d+\\s*[.\uff0e\u3001]\\s*)?(?:\u4e00\u7a2e)?(?:\u7528\u65bc|\u7528\u4ee5)?(?P<verb>(?:\u6cbb\u7642|\u64cd\u4f5c|\u64cd\u63a7|\u7522\u751f|\u751f\u6210|\u8655\u7406|\u9a45\u52d5|\u63d0\u4f9b|\u4f7f\u7528|\u5229\u7528|\u904b\u7528|\u61c9\u7528|\u8a3a\u65b7|\u63a7\u5236|\u8abf\u7bc0|\u6aa2\u6e2c|\u5075\u6e2c|\u6aa2\u67e5|\u76e3\u6e2c|\u6e2c\u91cf|\u91cf\u6e2c|\u6e2c\u8a66|\u6e1b\u5c11|\u964d\u4f4e|\u6291\u5236|\u9810\u9632|\u9632\u6b62|\u6d88\u9664|\u6bba\u6ec5|\u986f\u793a|\u6295\u5f71|\u7d44\u88dd|\u6539\u88dd|\u69cb\u9020|\u8a2d\u8a08|\u5b9a\u5236|\u8a55\u4f30|\u5206\u6790|\u9451\u5b9a|\u9451\u5225|\u8b58\u5225|\u5340\u5206|\u7be9\u9078|\u8868\u5fb5|\u5b9a\u6027|\u5b9a\u91cf|\u89e3\u8b80|\u5370\u5237|\u5206\u914d|\u905e\u9001|\u904b\u9001|\u50b3\u9001|\u767c\u9001|\u63a5\u6536|\u8f49\u79fb|\u5b58\u53d6|\u5132\u5b58|\u6aa2\u7d22|\u63a2\u8a62|\u6539\u5584|\u63d0\u9ad8|\u589e\u52a0|\u589e\u5f37|\u512a\u5316|\u5bcc\u96c6|\u88dc\u511f|\u6821\u6e96|\u6821\u6b63|\u56de\u5fa9|\u6062\u5fa9|\u4fdd\u8b77|\u4fdd\u6301|\u4fdd\u7559|\u7ba1\u7406|\u8ffd\u8e64|\u9810\u6e2c|\u5224\u5b9a|\u78ba\u5b9a|\u8a08\u7b97|\u57f7\u884c|\u8a13\u7df4|\u58d3\u7e2e|\u8f49\u63db|\u8b8a\u63db|\u5207\u63db|\u6539\u8b8a|\u4fee\u6539|\u8abf\u5236|\u8abf\u8b8a|\u9078\u64c7|\u5275\u5efa|\u5efa\u7acb|\u958b\u767c|\u56de\u6536|\u6df7\u5408|\u5206\u96e2|\u5206\u89e3|\u71d2\u7d50|\u63a5\u5408|\u7d50\u5408|\u523a\u6fc0|\u8a98\u767c|\u8a98\u5c0e|\u8868\u9054|\u5283\u5206|\u79fb\u52d5|\u56fa\u5b9a|\u9396\u7dca|\u89f8\u767c|\u6307\u793a|\u4fc3\u9032|\u6a21\u64ec|\u6388\u6b0a|\u652f\u63f4|\u7d44\u614b|\u914d\u7f6e|\u514b\u670d|\u5be6\u65bd|\u6559\u5c0e|\u8cfc\u8cb7|\u50ac\u5316|\u88fd\u5099|\u88fd\u9020|\u751f\u7522|\u88fd\u4f5c|\u5408\u6210|\u5f62\u6210|\u88fd\u5f97))(?!\u5177|\u5305\u542b|\u5305\u62ec|\u542b\u6709)(?P<head>(?![^\u7684\u4e4b\uff0c\u3002\uff1b,;:\uff1a]*[^\u7684\u4e4b\uff0c\u3002\uff1b,;:\uff1a]\u4e2d)(?=[A-Za-z0-9\\-]*[\u4e00-\u9fff])(?:(?![\u7684\u4e4b])[A-Za-z0-9\\-\u4e00-\u9fff]){2,40})(?:\u7684|\u4e4b)(?:(?P<obj>(?=[A-Za-z0-9\\-]*[\u4e00-\u9fff])(?:(?![\u7684\u4e4b])[A-Za-z0-9\\-\u4e00-\u9fff]){2,40})(?:\u7684|\u4e4b))?(?:(?![\u7684\u4e4b])[^\uff0c\u3002\uff1b,;:\uff1a]){0,6}?(?:\u65b9\u6cd5|\u88fd\u7a0b|\u88fd\u6cd5|\u88fd\u5099\u65b9\u6cd5|\u5de5\u85dd|\u6d41\u7a0b)(?=[\uff0c,\u3002\uff1b;:\uff1a])",
+"flags": 0
+},
+{
+"p": "^\\s*(?:mmHg|mmH2O|\u00b5m|um|\u03bcm|nm|pm|fm|\u00c5|angstrom|mm|cm|dm|km|m|in|ft|yd|mil|mile|miles|days?|hours?|minutes?|seconds?|hr|hrs|min|mins|sec|secs|ms|\u00b5s|\u03bcs|us|ns|ps|fs|s|kHz|MHz|GHz|THz|Hz|kV|mV|\u00b5V|\u03bcV|V|kA|mA|\u00b5A|\u03bcA|A|[Aa]mperes|[Aa]mpere|[Aa]mps|[Aa]mp|kW|MW|GW|mW|\u00b5W|\u03bcW|W|mC|\u00b5C|\u03bcC|nC|C|k\u03a9|M\u03a9|m\u03a9|\u03a9|ohm|ohms|psi|psia|psig|bar|mbar|atm|torr|mmHg|kPa|MPa|GPa|hPa|mPa|\u00b5Pa|\u03bcPa|Pa|kg|mg|\u00b5g|\u03bcg|ng|pg|g|lb|lbs|oz|ton|tons|MDa|kDa|Da|mol|mmol|\u00b5mol|\u03bcmol|nmol|pmol|M|mM|\u00b5M|\u03bcM|nM|pM|N|wt%|vol%|mol%|w/v|w/w|v/v|ppm|ppb|ppt|phr|equiv|equivs|mL|\u00b5L|\u03bcL|nL|pL|cL|dL|L|cc|cm3|ml|liter|liters|\u00b0C|\u00b0F|\u00b0R|\u00b0K|K|kK|kJ|MJ|GJ|mJ|\u00b5J|\u03bcJ|J|kcal|cal|BTU|Wh|kWh|MWh|eV|keV|MeV|GeV|kGy|MGy|Sv|mSv|\u00b5Sv|\u03bcSv|Gy|mGy|\u00b5Gy|\u03bcGy|Bq|Ci|lm|lux|lx|cd|nit|nits|sr|T|mT|\u00b5T|\u03bcT|G|Oe|Wb|bps|Kbps|Mbps|Gbps|Tbps|kbps|kB|MB|GB|TB|PB|kbit|Mbit|Gbit|baud|dB|dBm|dBu|dBi|dBA|rpm|fps|kph|mph|knots|m/s|km/h|ft/s|degrees|degree|\u00b0|deg|rad|sr|arcsec|arcmin|%)(?![A-Za-z0-9])",
+"flags": 0
+},
+{
+"p": "^\\s*(\\d*\\.?\\d+)\\s*(\\w+)?",
+"flags": 2
+},
+{
+"p": "^\\s*[,;.:]",
+"flags": 0
+},
+{
+"p": "^\\s*\\d+[.\uff0e\u3002]\\s*",
+"flags": 0
+},
+{
+"p": "^\\s*\\d+\\.\\s+(?:A|An|The)\\s+",
+"flags": 0
+},
+{
+"p": "^\\s*\\d+\\s*[.\uff0e]\\s*",
+"flags": 0
+},
+{
+"p": "^\\s*\\d+\\s*[.\uff0e\u3002\u3001]",
+"flags": 0
+},
+{
+"p": "^\\s*\\d+\\s*[\\.\uff0e\u3001]\\s*",
+"flags": 0
+},
+{
+"p": "^\\s*and(?:\\s+|(?=[a-z]))",
+"flags": 0
+},
+{
+"p": "^\\s*and(?:\\s+|(?=[a-z]))",
+"flags": 2
+},
+{
+"p": "^\\s*\u56fe\\s*\\d+[A-Za-z]?\\s*$",
+"flags": 0
+},
+{
+"p": "^\\s+(?:consisting\\s+of|of)\\b",
+"flags": 0
+},
+{
+"p": "^\\s+(?:consisting\\s+of|of)\\b",
+"flags": 2
+},
+{
+"p": "^\\s+of\\s+(?:the|a|an|said|these|those|each)\\b",
+"flags": 0
+},
+{
+"p": "^\\s+of\\s+(?:the|a|an|said|these|those|each)\\b",
+"flags": 2
+},
+{
+"p": "^\\s+through\\s+(?P<head>holes?)\\b",
+"flags": 0
+},
+{
+"p": "^\\s+through\\s+(?P<head>holes?)\\b",
+"flags": 2
+},
+{
+"p": "^\\w+:\\w+$",
+"flags": 32
+},
+{
+"p": "^doc-?page",
+"flags": 0
+},
+{
+"p": "^doc-?page",
+"flags": 2
+},
+{
+"p": "^glyph(\\d+)$",
+"flags": 0
+},
+{
+"p": "^n(-[0-9]+)$",
+"flags": 0
+},
+{
+"p": "^\u3010(.+?)\u3011",
+"flags": 0
+},
+{
+"p": "^\u3010([^\\d].+?)\u3011(.*)$",
+"flags": 0
+},
+{
+"p": "^\u3010(\\d{4})\u3011",
+"flags": 0
+},
+{
+"p": "^\u3010[^\\d].+?\u3011",
+"flags": 0
+},
+{
+"p": "^\u3010[^\\d].+?\u3011",
+"flags": 8
+},
+{
+"p": "^\u3010\\d{4}\u3011\\s*$",
+"flags": 0
+},
+{
+"p": "^\u4efb[\u4e00\u4e8c\u5169\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341]+\u500b?",
+"flags": 0
+},
+{
+"p": "^\u5176(?=[\u4e00-\u9fff]{2,})",
+"flags": 0
+},
+{
+"p": "^\u5f0f\\([^)]+\\)$",
+"flags": 0
+},
+{
+"p": "^\u6240\u8ff0[\\u4e00-\\u9fffA-Za-z0-9]{1,20}(?:\u8fd8|\u9084)?(?:\u7528\u4e8e|\u7528\u65bc|\u7528\u4ee5|\u88ab|\u4f4d\u4e8e|\u4f4d\u65bc)",
+"flags": 0
+},
+{
+"p": "^\u6743\u5229\u8981\u6c42\u4e66?(?:\\d+/\\d+\u9875)?$",
+"flags": 0
+},
+{
+"p": "^\u7b2c([\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e\u5343\u842c\u5169\u96f6\u4e07\u4e24]+|\\d+)(.*)$",
+"flags": 0
+},
+{
+"p": "^\u7b2c[A-Za-z]",
+"flags": 0
+},
+{
+"p": "^\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\\d]+$",
+"flags": 0
+},
+{
+"p": "^\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e0-9]+",
+"flags": 0
+},
+{
+"p": "^\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e0-9]+$",
+"flags": 0
+},
+{
+"p": "^\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e\u96f60-9]+",
+"flags": 0
+},
+{
+"p": "^\u81f3\u5c11[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e0-9]+\u4e2a",
+"flags": 0
+},
+{
+"p": "^\u81f3\u5c11[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e0-9]+\u500b",
+"flags": 0
+},
+{
+"p": "^\u8bf4\u660e\u4e66(?:\\d+/\\d+\u9875)?$",
+"flags": 0
+},
+{
+"p": "^\uff08[^\uff09]*(?:\uff08[^\uff09]*\uff09[^\uff09]*)*\uff09\\s*$",
+"flags": 0
+},
+{
+"p": "__dotdotdot\\d+__$",
+"flags": 0
+},
+{
+"p": "any\\s+preceding\\s+claim|any(?:\\s+one)?\\s+of\\s+claims?\\s+\\d+\\s*(?:to|and|or|-)\\s*\\d+|claims?\\s+\\d+\\s*(?:to|and|or|-)\\s*(?:claims?\\s+)?\\d+",
+"flags": 0
+},
+{
+"p": "any\\s+preceding\\s+claim|any(?:\\s+one)?\\s+of\\s+claims?\\s+\\d+\\s*(?:to|and|or|-)\\s*\\d+|claims?\\s+\\d+\\s*(?:to|and|or|-)\\s*(?:claims?\\s+)?\\d+",
+"flags": 2
+},
+{
+"p": "claim(s)?\\s+\\d+\\s*(to|and|or|-)\\s*(claim(s)?\\s+)?\\d+",
+"flags": 0
+},
+{
+"p": "claim(s)?\\s+\\d+\\s*(to|and|or|-)\\s*(claim(s)?\\s+)?\\d+",
+"flags": 2
+},
+{
+"p": "selected\\s+from\\s+(?!(?:the\\s+)?group\\s+consisting\\s+of)(?:[\\w\\s,]+?)\\s+(?:or|and)\\b",
+"flags": 0
+},
+{
+"p": "selected\\s+from\\s+(?!(?:the\\s+)?group\\s+consisting\\s+of)(?:[\\w\\s,]+?)\\s+(?:or|and)\\b",
+"flags": 2
+},
+{
+"p": "selected\\s+from\\s+(?:the\\s+)?group\\s+consisting\\s+of\\b",
+"flags": 0
+},
+{
+"p": "selected\\s+from\\s+(?:the\\s+)?group\\s+consisting\\s+of\\b",
+"flags": 2
+},
+{
+"p": "selected\\s+from\\s+(?:the|a)\\s+group\\s+(comprising|including|containing)",
+"flags": 0
+},
+{
+"p": "selected\\s+from\\s+(?:the|a)\\s+group\\s+(comprising|including|containing)",
+"flags": 2
+},
+{
+"p": "{([a-zA-Z_][a-zA-Z0-9_]*)(:[a-zA-Z_][a-zA-Z0-9_]*)?}",
+"flags": 0
+},
+{
+"p": "{([a-zA-Z_][a-zA-Z0-9_]*)}",
+"flags": 0
+},
+{
+"p": "\u4e00([^\\s\uff0c,\uff1b;\uff1a:\u3002\u3001\u7684\u4e4b\u6240\u8a72]{2,12})\u6240\u5c0d\u61c9\u7684?",
+"flags": 0
+},
+{
+"p": "\u4e00([^\\s\uff0c\u3002\uff1b\uff1a\u3001\u53ca\u4e0e\u548c\u4e4b\u7684\u8be5\u5c06\u80fd\u987b\u5e94\u7686\u88ab\u4e8e\u4ee5\u5e76\u4e14\u5176\u800c\u8fd8\u53e6\u65f6\u5728\u7531]{2,12})",
+"flags": 0
+},
+{
+"p": "\u4e00([^\\s\uff0c\u3002\uff1b\uff1a\u3001\u53ca\u8207\u548c\u4e4b\u7684\u8a72\u5c07\u80fd\u9808\u61c9\u7686\u88ab\u65bc\u4ee5\u4e26\u4e14\u5176\u800c\u9084\u53e6\u6642\u5728\u66f4\u7531\u53c8\u4ea6\u9010\u5f9e]{2,12})",
+"flags": 0
+},
+{
+"p": "\u4e00[\\u4e00-\\u7683\\u7685-\\u9fff]{2,}\\([A-Za-z0-9]+\\)\u7684([\\u4e00-\\u7683\\u7685-\\u9fff]{2,}(?:\\([A-Za-z0-9]+\\))?)",
+"flags": 0
+},
+{
+"p": "\u4e00[\\u4e00-\\u9fff]+?\u7684([\\u4e00-\\u7683\\u7685-\\u9fff]{2,}(?:\\([A-Za-z0-9]+\\))?)",
+"flags": 0
+},
+{
+"p": "\u4e00\u79cd(?:[^\uff0c\u3002\uff1b,;:\uff1a]{4,80})\u7684(?P<head>[\u4e00-\u9fff]{2,12})(?=[\uff0c,\u3002\uff1b;:\uff1a])",
+"flags": 0
+},
+{
+"p": "\u4e00\u7a2e(?:[^\uff0c\u3002\uff1b,;:\uff1a]{4,80})\u7684(?P<head>[\u4e00-\u9fff]{2,12})(?=[\uff0c,\u3002\uff1b;:\uff1a])",
+"flags": 0
+},
+{
+"p": "\u4e00\u7a2e|\u4e00\u79cd",
+"flags": 0
+},
+{
+"p": "\u4e4b(?P<noun>[A-Za-z0-9\uff0f\u4e00-\u4e4a\u4e4c-\u7683\u7685-\u9fff]{2,12}(?:\\([A-Za-z0-9]+\\))?)(?![A-Za-z0-9\uff0f\u4e00-\u4e4a\u4e4c-\u7683\u7685-\u9fff])",
+"flags": 0
+},
+{
+"p": "\u4ee5\u53ca|\u3001|\u53ca|\u548c|\u4e0e|\uff0c|,",
+"flags": 0
+},
+{
+"p": "\u4ee5\u53ca|\u3001|\u53ca|\u548c|\u8207|\uff0c|,",
+"flags": 0
+},
+{
+"p": "\u4ee5\u53ca|\u53ca|\u548c|\u4e0e",
+"flags": 0
+},
+{
+"p": "\u4ee5\u53ca|\u53ca|\u548c|\u8207",
+"flags": 0
+},
+{
+"p": "\u4f8b\u5982|\u8af8\u5982|\u8f03\u4f73|\u512a\u9078",
+"flags": 0
+},
+{
+"p": "\u4f8b\u5982|\u8bf8\u5982|\u8f83\u4f73|\u4f18\u9009",
+"flags": 0
+},
+{
+"p": "\u5176\u7279\u5f81\u5728\u4e8e|\u5176\u7279\u5f81\u662f|\u5176\u6539\u8fdb\u5728\u4e8e",
+"flags": 0
+},
+{
+"p": "\u5305\u62ec|\u5305\u542b|\u542b\u6709|\u5177\u5099|\u5177\u6709",
+"flags": 0
+},
+{
+"p": "\u5305\u62ec|\u5305\u542b|\u542b\u6709|\u5177\u5907|\u5177\u6709",
+"flags": 0
+},
+{
+"p": "\u56fe\\s*(\\d+)",
+"flags": 0
+},
+{
+"p": "\u56fe\\s*(\\d+[a-zA-Z]?)",
+"flags": 0
+},
+{
+"p": "\u56fe\\s*\\d+[^\\n\u3002\uff1b]{0,20}?(?:\u73b0\u6709\u6280\u672f|\u5df2\u77e5\u6280\u672f|\u80cc\u666f\u6280\u672f)|(?:\u73b0\u6709\u6280\u672f|\u5df2\u77e5\u6280\u672f|\u80cc\u666f\u6280\u672f)[^\\n\u3002\uff1b]{0,20}?\u56fe\\s*\\d+",
+"flags": 0
+},
+{
+"p": "\u5728(?P<noun>[A-Za-z0-9\uff0f\u4e00-\u4e4a\u4e4c-\u7683\u7685-\u9fff]{2,8}(?:\\([A-Za-z0-9]+\\))?)\u4e4b\u9593",
+"flags": 0
+},
+{
+"p": "\u5728(?P<noun>[A-Za-z0-9\uff0f\u4e00-\u4e4a\u4e4c-\u7683\u7685-\u9fff]{2,8}(?:\\([A-Za-z0-9]+\\))?)\u4e4b\u95f4",
+"flags": 0
+},
+{
+"p": "\u5728[^\uff0c,\uff1b;\u3002\uff1a:\u3001]*$",
+"flags": 0
+},
+{
+"p": "\u5982\u8aaa\u660e\u66f8(?:\u53ca\u9644\u5716)?(?:\u6240\u8ff0|\u6240\u63cf\u8ff0|\u6240\u8a18\u8f09)|\u5982\u8aaa\u660e\u66f8\u548c\u9644\u5716(?:\u6240\u8ff0|\u6240\u63cf\u8ff0|\u6240\u793a|\u6240\u63cf\u8ff0\u7684)|\u5982(?:\u9644\u5716|\u5716)\\s*\\d*(?:\u6240\u793a|\u6240\u8ff0|\u6240\u63cf\u8ff0)|\u57fa\u672c\u4e0a\u5982\u8aaa\u660e\u66f8(?:\u6240\u8ff0|\u6240\u63cf\u8ff0)|\u5982(?:\u524d\u8ff0|\u524d\u6587)(?:\u6240\u8ff0|\u6240\u63cf\u8ff0)\u8aaa\u660e\u66f8",
+"flags": 0
+},
+{
+"p": "\u5982\u8aaa\u660e\u66f8|\u5982\u5716|\u53c3\u898b\u8aaa\u660e\u66f8|\u53c3\u898b\u5716|\u53c3\u7167\u8aaa\u660e\u66f8|\u53c3\u7167\u9644\u5716|\u5982\u5716\u6240\u793a",
+"flags": 0
+},
+{
+"p": "\u5982\u8aaa\u660e\u66f8\u6240(?:\u8ff0|\u8a18\u8f09|\u63ed\u793a|\u63cf\u8ff0)|\u5982\u5716\\d*\u6240\u793a|\u53c3\u898b\u8aaa\u660e\u66f8|\u53c3\u898b\u5716|\u898b\u8aaa\u660e\u66f8|\u898b\u5716",
+"flags": 0
+},
+{
+"p": "\u5982\u8bf4\u660e\u4e66(?:\u53ca\u9644\u56fe)?(?:\u6240\u8ff0|\u6240\u63cf\u8ff0|\u6240\u8bb0\u8f7d)|\u5982\u8bf4\u660e\u4e66\u548c\u9644\u56fe(?:\u6240\u8ff0|\u6240\u63cf\u8ff0|\u6240\u793a|\u6240\u63cf\u8ff0\u7684)|\u5982(?:\u9644\u56fe|\u56fe)\\s*\\d*(?:\u6240\u793a|\u6240\u8ff0|\u6240\u63cf\u8ff0)|\u57fa\u672c\u4e0a\u5982\u8bf4\u660e\u4e66(?:\u6240\u8ff0|\u6240\u63cf\u8ff0)|\u5982(?:\u524d\u8ff0|\u524d\u6587)(?:\u6240\u8ff0|\u6240\u63cf\u8ff0)\u8bf4\u660e\u4e66",
+"flags": 0
+},
+{
+"p": "\u5982\u8bf4\u660e\u4e66|\u5982\u56fe|\u53c2\u89c1\u8bf4\u660e\u4e66|\u53c2\u89c1\u56fe|\u53c2\u7167\u8bf4\u660e\u4e66|\u53c2\u7167\u9644\u56fe",
+"flags": 0
+},
+{
+"p": "\u6240\u8ff0|\u524d\u8ff0",
+"flags": 0
+},
+{
+"p": "\u6240\u8ff0|\u8a72|\u524d\u8ff0|\u4e0a\u8ff0",
+"flags": 0
+},
+{
+"p": "\u6240\u8ff0|\u8be5|\u524d\u8ff0|\u4e0a\u8ff0",
+"flags": 0
+},
+{
+"p": "\u6240\u8ff0\u7684(.+?)(?:[\uff0c,]|$)",
+"flags": 0
+},
+{
+"p": "\u624b\u6bb5",
+"flags": 0
+},
+{
+"p": "\u6458\u8981\u9644\u56fe",
+"flags": 0
+},
+{
+"p": "\u65b9\u5f0f[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341]+[\u4e0b\u4e2d\u88e1\u91cc]?",
+"flags": 0
+},
+{
+"p": "\u6743\u5229\u8981\u6c42\\d+(?:\\s*(?:-|~|\uff5e|\u81f3|\u5230|\u6216\u8005|\u6216|\u548c|\u3001|\uff0c|,)\\s*\\d+)*(?:\u4e2d)?(?:\u4efb\u4e00\u9879|\u4efb\u610f\u4e00\u9879|\u4efb\u4e00)?(?:\u6240\u8ff0|\u6240\u8ff0\u7684)?$",
+"flags": 0
+},
+{
+"p": "\u6743\u5229\u8981\u6c42\\s*\\d+(?:\\s*(?:~|\u81f3|\u5230|[\u2010-\u2015\\-])\\s*(?:\u6743\u5229\u8981\u6c42\\s*)?\\d+(?:\\s*(?:\u4e2d(?:\\s*\u7684)?\\s*)?\u4efb\\s*(?:\u610f\\s*)?(?:\u4e00|\u4f55)?\\s*\u9879)?|(?:\\s*(?:\u6216|\u3001)\\s*(?:\u6743\u5229\u8981\u6c42\\s*)?\\d+)+(?:\\s*(?:\u4e2d(?:\\s*\u7684)?\\s*)?\u4efb\\s*(?:\u610f\\s*)?(?:\u4e00|\u4f55)?\\s*\u9879)?)[\\s\\S]*?\u6240(?:\u8ff0|\u8bb0\u8f7d|\u63ed\u793a|\u63cf\u8ff0)\u7684?",
+"flags": 0
+},
+{
+"p": "\u6743\u5229\u8981\u6c42\\s*\\d+[\\s\\S]*?\u6240(?:\u8ff0|\u8bb0\u8f7d|\u63ed\u793a|\u63cf\u8ff0)\u7684?",
+"flags": 0
+},
+{
+"p": "\u6743\u5229\u8981\u6c42\\s*\\d+[^\u6240\u3002]{0,20}\u6240\u8ff0",
+"flags": 0
+},
+{
+"p": "\u6743\u5229\u8981\u6c42\u4e66?",
+"flags": 0
+},
+{
+"p": "\u73b0\u6709\u6280\u672f|\u5df2\u77e5\u6280\u672f|\u80cc\u666f\u6280\u672f",
+"flags": 0
+},
+{
+"p": "\u7531[\u5916\u5167\u4e0a\u4e0b\u5de6\u53f3\u524d\u5f8c][\u671d\u5411\u5f80\u81f3]",
+"flags": 0
+},
+{
+"p": "\u7684(?P<head>[^\\s\uff0c\u3002\uff1b\uff1a\u3001\u53ca\u4e0e\u548c\u4e4b\u7684\u8be5\u5c06\u80fd\u987b\u5e94\u7686\u88ab\u4e8e\u4ee5\u5e76\u4e14\u5176\u800c\u8fd8\u53e6\u65f6\u5728\u7531]{2,12})",
+"flags": 0
+},
+{
+"p": "\u7684(?P<head>[^\\s\uff0c\u3002\uff1b\uff1a\u3001\u53ca\u8207\u548c\u4e4b\u7684\u8a72\u5c07\u80fd\u9808\u61c9\u7686\u88ab\u65bc\u4ee5\u4e26\u4e14\u5176\u800c\u9084\u53e6\u6642\u5728\u66f4\u7531]{2,12})",
+"flags": 0
+},
+{
+"p": "\u7684(?P<noun>[\\u4e00-\\u4e4a\\u4e4c-\\u7683\\u7685-\\u9fff]{1,7}?[\u4ef6\u5074\u53e3\u5668\u57df\u584a\u58c1\u5957\u5b54\u5ba4\u5c64\u5e36\u5e95\u5ea7\u5fc3\u6750\u677f\u67b6\u67f1\u6838\u6846\u687f\u6975\u69fd\u6a1e\u6a21\u6a5f\u6ac3\u6bbc\u6c60\u6cd5\u7247\u7403\u74b0\u76e4\u7b52\u7ba1\u7d44\u7db2\u7dda\u7e2b\u7f69\u819c\u84cb\u89d2\u8def\u8ef8\u8f2a\u9053\u908a\u90e8\u9310\u95a5\u9762\u9802\u982d\u9ad4](?:\\([A-Za-z0-9]+\\))?)",
+"flags": 0
+},
+{
+"p": "\u7684(?P<noun>[\\u4e00-\\u4e4a\\u4e4c-\\u7683\\u7685-\\u9fff]{2,8}(?:\\([A-Za-z0-9]+\\))?)(?![\\u4e00-\\u4e4a\\u4e4c-\\u7683\\u7685-\\u9fff])",
+"flags": 0
+},
+{
+"p": "\u7684([\\u4e00-\\u7683\\u7685-\\u9fff]{2,}(?:\\([A-Za-z0-9]+\\))?)",
+"flags": 0
+},
+{
+"p": "\u7684(\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\\d]+[\\u4e00-\\u7683\\u7685-\\u9fff]+(?:\\([A-Za-z0-9]+\\))?)",
+"flags": 0
+},
+{
+"p": "\u76f8\u914d\u5408\u7684([\\u4e00-\\u9fff]{2,}(?:\\([A-Za-z0-9]+\\))?)",
+"flags": 0
+},
+{
+"p": "\u7b2c(\\d{1,2})(?!\\d)",
+"flags": 0
+},
+{
+"p": "\u7b2c?[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e\\d]+",
+"flags": 0
+},
+{
+"p": "\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u53410-9]+\u5305",
+"flags": 0
+},
+{
+"p": "\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\\d]+",
+"flags": 0
+},
+{
+"p": "\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\\d]+$",
+"flags": 0
+},
+{
+"p": "\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341]+",
+"flags": 0
+},
+{
+"p": "\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e\\d]+",
+"flags": 0
+},
+{
+"p": "\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e\u96f60-9]+",
+"flags": 0
+},
+{
+"p": "\u81f3|\u5230|\\~|\uff5e|\u2013|\u2014|\\-",
+"flags": 0
+},
+{
+"p": "\u8a72|\u6240\u8ff0|\u524d\u8ff0",
+"flags": 0
+},
+{
+"p": "\u8acb\u6c42\u9805\\s*\\d+(?:\\s*(?:\u81f3|\u5230|~|\u3001|\u6216)\\s*(?:\u8acb\u6c42\u9805\\s*)?\\d+)?[^\u3002]{0,20}?(?:\u6240(?:\u8ff0|\u8a18\u8f09|\u63ed\u793a|\u63cf\u8ff0)|[\u4e4b\u7684])",
+"flags": 0
+},
+{
+"p": "\u8be5|\u6240\u8ff0|\u524d\u8ff0",
+"flags": 0
+},
+{
+"p": "\u8bf4\u660e\u4e66(?!\u6458\u8981|\u9644\u56fe)",
+"flags": 0
+},
+{
+"p": "\u8bf4\u660e\u4e66\u6458\u8981|\u6458\u8981(?!\u9644\u56fe)",
+"flags": 0
+},
+{
+"p": "\u8bf4\u660e\u4e66\u9644\u56fe",
+"flags": 0
+},
+{
+"p": "\u8bf7\u6c42\u9879|\u8acb\u6c42\u9805",
+"flags": 0
+},
+{
+"p": "\u8fdb\u4e00\u6b65(?:\u5305\u542b|\u5305\u62ec|\u5177\u6709|\u542b\u6709|\u5177\u5907|\u8bbe\u6709|\u8bbe\u7f6e\u6709)([\\u4e00-\\u7683\\u7685-\\u9fff]{2,12})",
+"flags": 0
+},
+{
+"p": "\u9009\u81ea\u7531[^\uff0c\u3002\uff1b]{0,80}?(\u5305\u62ec|\u5177\u6709|\u542b\u6709)",
+"flags": 0
+},
+{
+"p": "\u9009\u81ea\u7531[^\uff0c\u3002\uff1b]{0,80}?\u7ec4\u6210",
+"flags": 0
+},
+{
+"p": "\u900f\u904e([\\u4e00-\\u9fff]{2,}(?:\\([A-Za-z0-9]+\\))?)(?:\u9023\u63a5|\u9023\u7d50)",
+"flags": 0
+},
+{
+"p": "\u9032\u4e00\u6b65(?:\u5305\u542b|\u5305\u62ec|\u5177\u6709|\u542b\u6709|\u5177\u5099|\u8a2d\u6709|\u8a2d\u7f6e\u6709)([\\u4e00-\\u7683\\u7685-\\u9fff]{2,12})",
+"flags": 0
+},
+{
+"p": "\u9078\u81ea\u7531[^\uff0c\u3002\uff1b]{0,80}?(\u5305\u62ec|\u5177\u6709|\u542b\u6709)",
+"flags": 0
+},
+{
+"p": "\u9078\u81ea\u7531[^\uff0c\u3002\uff1b]{0,80}?\u7d44\u6210",
+"flags": 0
+},
+{
+"p": "\u934d(?:\u6709)?(\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\\d]+[\\u4e00-\\u4e4a\\u4e4c-\\u7683\\u7685-\\u9fff]+)$",
+"flags": 0
+},
+{
+"p": "\u9540(?:\u6709)?(\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\\d]+[\\u4e00-\\u7683\\u7685-\\u9fff]+)$",
+"flags": 0
+},
+{
+"p": "\u975e\u6682\u6001|\u975e\u6682\u65f6\u6027|\u975e\u4e34\u65f6\u6027",
+"flags": 0
+},
+{
+"p": "\u975e\u66ab\u614b|\u975e\u66ab\u6642\u6027",
+"flags": 0
+},
+{
+"p": "\uff1b|;|\u3001|\u53ca|\u4e0e|\u548c|\u4ee5\u53ca",
+"flags": 0
+},
+{
+"p": "\uff1b|;|\u3001|\u53ca|\u8207|\u548c|\u4ee5\u53ca",
+"flags": 0
+}
+]
+}

@@ -1,0 +1,40 @@
+[workspace]
+name = "patentlint-go"
+version = "0.1.0"
+description = "PatentLint analysis core in Go/WASM — S1 contract, oracle and compatibility baseline"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+# Isolate from the host's ~/.local site-packages: mixing a user-installed
+# pydantic (2.14.x) into this environment silently changes the oracle
+# serialization rules.
+[activation.env]
+PYTHONNOUSERSITE = "1"
+
+[dependencies]
+go = "1.26.*"
+python = "3.12.7.*"
+nodejs = "22.*"
+pip = "*"
+weasyprint = ">=69.0,<70"
+
+# Oracle-side dependencies are pinned to the exact versions observed in the
+# frozen browser runtime (Pyodide 0.27.7 / CPython 3.12.7). See docs/oracle.md.
+[pypi-dependencies]
+pydantic = "==2.10.5"
+python-docx = "==1.2.0"
+snowballstemmer = "==2.2.0"
+click = ">=8.1,<9"
+
+[tasks]
+test = { cmd = "go test ./...", description = "Run the Go test suite (contract, jsonenc, regexcompat, spike)" }
+vet = { cmd = "go vet ./...", description = "Static checks" }
+docs = { cmd = "go doc ./internal/contract", description = "Print the frozen ReportData contract" }
+"wasm:build" = { cmd = "bash scripts/build-wasm.sh", description = "Build the wasm spike and the analysis core for GOOS=js GOARCH=wasm" }
+"oracle:test" = { cmd = "bash scripts/oracle-test.sh", description = "Compare Go contract output against frozen oracle JSON" }
+"oracle:refresh" = { cmd = "bash scripts/oracle-refresh.sh", description = "Regenerate the oracle from the frozen wheel (requires PATENTLINT_WHEEL)" }
+"regex:harness" = { cmd = "bash scripts/regex-harness.sh", description = "Run the 601x47x3 regex consistency matrix (Python re vs regexp2)" }
+"regex:extract" = { cmd = "bash scripts/regex-extract.sh", description = "Extract the pattern matrix from the frozen wheel" }
+"unicode:report" = { cmd = "bash scripts/unicode-report.sh", description = "Compare Go 1.26 Unicode tables with the CPython 3.12.7 oracle" }
+"order:report" = { cmd = "bash scripts/order-report.sh", description = "Report the emission-order baseline for the frozen fixtures" }
+verify = { cmd = "bash scripts/verify.sh", description = "Run the full S1 acceptance sweep" }
