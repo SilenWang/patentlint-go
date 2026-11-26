@@ -149,6 +149,15 @@
    "rubric_letter": "-"
   },
   {
+   "fixture": "tw_repeat.docx",
+   "jurisdiction": "TW",
+   "input_sha256": "1b73b639411c22213b8f35c3a83cdc31f5a1f925cb4153a73f79537e23aae3dc",
+   "outcome": "report",
+   "output_sha256": "1d3d4cbcab40c826ebfb3226a09555b800fd314e73b4dee4319ee58ff570f746",
+   "check_items": 44,
+   "rubric_letter": "A"
+  },
+  {
    "fixture": "us_ab.docx",
    "jurisdiction": "US",
    "input_sha256": "30149dd440bcf8eadb36c910134a1c947355cac0b0a59c486012da3b95d3d176",

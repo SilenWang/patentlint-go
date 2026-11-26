@@ -96,6 +96,11 @@
    "bytes": 37010
   },
   {
+   "name": "tw_repeat.docx",
+   "sha256": "1b73b639411c22213b8f35c3a83cdc31f5a1f925cb4153a73f79537e23aae3dc",
+   "bytes": 37021
+  },
+  {
    "name": "us_ab.docx",
    "sha256": "30149dd440bcf8eadb36c910134a1c947355cac0b0a59c486012da3b95d3d176",
    "bytes": 36879
@@ -139,8 +144,8 @@
  "expected": [
   {
    "path": "oracle/expected/case_index.json",
-   "sha256": "4a0b68a4aacec0a931f8c23957e01df9f69df2b4fee1acd50de8e649c0336640",
-   "bytes": 7530
+   "sha256": "71032532363bdf3eaa32537a1f6c5c31c94be2095decbb50c3dda9f1d96c9fa9",
+   "bytes": 7841
   },
   {
    "path": "oracle/expected/check_order.json",
@@ -211,6 +216,11 @@
    "path": "oracle/expected/fixtures/tw_rejects.json",
    "sha256": "453d4871707a3446e4c1c8aab14f39e6c231bd66159602afabc389470e29a6eb",
    "bytes": 12928
+  },
+  {
+   "path": "oracle/expected/fixtures/tw_repeat.json",
+   "sha256": "1d3d4cbcab40c826ebfb3226a09555b800fd314e73b4dee4319ee58ff570f746",
+   "bytes": 16913
   },
   {
    "path": "oracle/expected/fixtures/us_ab.json",

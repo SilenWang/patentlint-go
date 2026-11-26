@@ -145,7 +145,11 @@ func CheckTWAntecedentBasis(doc *parser.TwPatentDocument) []*contract.OrderedMap
 	}
 
 	issues := []*contract.OrderedMap{}
-	type dedupKey struct{ term, form string }
+	type dedupKey struct {
+		claimID int
+		term    string
+		form    string
+	}
 	seenFindings := map[dedupKey]bool{}
 
 	for _, claim := range doc.Claims {
@@ -236,7 +240,7 @@ func CheckTWAntecedentBasis(doc *parser.TwPatentDocument) []*contract.OrderedMap
 					break
 				}
 			}
-			key := dedupKey{term, referenceForm}
+			key := dedupKey{claim.ID, term, referenceForm}
 			if seenFindings[key] {
 				continue
 			}
@@ -251,7 +255,7 @@ func CheckTWAntecedentBasis(doc *parser.TwPatentDocument) []*contract.OrderedMap
 				V("cross_ref", nil),
 				V("diagnostics", diag),
 				S("document_dedup_key", term+"|"+referenceForm),
-				I64("confidence_score", cnConfidence(term, prefix, len(intros))),
+				I64("confidence_score", confidenceScore(term, prefix, len(intros), formalPrefixes)),
 				B("term_in_symbol_table", termInSymbolTable),
 				B("tipo_authoritative_anchor", false),
 				V("ancestor_claim_ids", ancestorIDs),

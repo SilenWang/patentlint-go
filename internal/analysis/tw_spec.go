@@ -864,13 +864,13 @@ func CheckTWNumeralConsistency(doc *parser.TwPatentDocument) []contract.CheckIte
 			"check.tw.spec.numeralConsistency.pass").Reference("專利法施行細則 §19 第2款"))
 	}
 	sort.Strings(conflicts)
-	return checked(buildTWD1CheckItem(conflicts, "verify", "verify"))
+	return checked(buildTWD1CheckItem(conflicts))
 }
 
-// buildTWD1CheckItem mirrors _build_tw_d1_check_item, including the amend
-// branch the registry declares (the frozen wheel emits the ADVISORY verify
-// tier; the amend implementation stays reachable for the registered key).
-func buildTWD1CheckItem(conflicts []string, status, suffix string) *Check {
+// buildTWD1CheckItem mirrors _build_tw_d1_check_item. The frozen wheel only
+// passes ("verify", "verify"); the amend variant is not a real emission site
+// and is deliberately not ported.
+func buildTWD1CheckItem(conflicts []string) *Check {
 	inlineParts := conflicts
 	if len(inlineParts) > 3 {
 		inlineParts = inlineParts[:3]
@@ -878,25 +878,6 @@ func buildTWD1CheckItem(conflicts []string, status, suffix string) *Check {
 	inline := strings.Join(inlineParts, "；")
 	if len(conflicts) > 3 {
 		inline += "（另 " + strconv.Itoa(len(conflicts)-3) + " 處）"
-	}
-	if status == "amend" {
-		return NewCheck("amend",
-			strconv.Itoa(len(conflicts))+" 個元件代表符號的使用前後不一致。範例："+inline,
-			"check.tw.spec.numeralConsistency.amend").
-			DetailsKey("details.tw.numeralConsistency").
-			Params(Obj(
-				I("count", len(conflicts)),
-				V("findings", []contract.Value{}),
-				I("extra", 0),
-				S("inline_summary", inline),
-			)).
-			Reference("專利法施行細則 §19 第2款").
-			Diag(dx(
-				I("conflict_count", len(conflicts)),
-				I("instance_collisions", 0),
-				I("element_collisions", 0),
-				V("samples", []contract.Value{}),
-			))
 	}
 	return NewCheck("verify",
 		strconv.Itoa(len(conflicts))+" 個元件代表符號可能使用不一致，建議複查。範例："+inline,

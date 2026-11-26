@@ -42,6 +42,7 @@ ok   epc_cycle (frozen contract error)
 ok   epc_min (byte-identical)
 ok   epc_xref (byte-identical)
 ok   tw_ante (byte-identical)
+ok   tw_repeat (byte-identical)
 ok   tw_cycle (byte-identical)
 ok   tw_cycle2 (frozen contract error)
 ok   tw_ok (byte-identical)
@@ -54,7 +55,7 @@ ok   us_notrans (byte-identical)
 ok   us_noxref (byte-identical)
 ok   us_self (byte-identical)
 ok   us_table (byte-identical)
-== analyze:diff: 24 passed, 0 failed ==
+== analyze:diff: 25 passed, 0 failed ==
 ```
 
 `byte-identical` is a `cmp` against `oracle/expected/fixtures/<name>.json`.
@@ -65,13 +66,14 @@ ok   us_table (byte-identical)
 The frozen oracle was refreshed from the pinned wheel
 (`a2d9d43e…`) with the S1/S2 dependency pins; the previously frozen reports
 are unchanged (`git diff oracle/expected/fixtures/` shows additions only).
-S3 adds six report snapshots and one entity-expansion case:
+S3 adds seven report snapshots and one entity-expansion case:
 
 | Fixture | Input | What it pins |
 |---|---|---|
 | `cn_rejects.docx` | CN 五书 | manual `[0001]` numbering, missing `。`, subject mismatch, no `一种` preamble |
 | `tw_rejects.docx` | TW `【】` | bare `發明名稱` header, missing claim `。`, missing title |
 | `tw_ante.docx` | TW `【】` + one un-introduced reference | `antecedentBasis.verify` tile, one `散熱模組` finding (pool 5, confidence 35 after the spec cross-check) |
+| `tw_repeat.docx` | TW `【】` + the same reference in claims 2 and 3 | per-claim dedup: two findings, one per claim |
 | `cn_xml.xml` | CNIPA filing XML | XML section/claims/abstract/figure extraction |
 | `cn_zip.zip` | converter package | ZIP entry discovery (`patent.xml` inside) |
 | `cn_dtd.xml` | XML + internal DTD entity | entity expansion inside the XML boundary |
@@ -102,8 +104,9 @@ fails before it can quietly change a rule result.
 ```
 $ pixi run coverage
 registry: 346 keys
-Go implementation: 335 emitted (333 live, 13 registered-not-yet-ported, 2 unregistered)
+Go implementation: 333 emitted (331 live, 15 registered-not-yet-ported, 2 unregistered)
 oracle baseline: 341 emitted (341 live, 5 dead, 4 unregistered)
+registered keys the oracle emits but the Go core does not (yet): 10
 ```
 
 Definitions used by `cmd/coverage` (same family rule as `tools/coverage_python.py`):
@@ -112,37 +115,43 @@ with a status suffix, or its family emits through a sub-topic key; **dead**
 when nothing emits it; **unregistered** when an emitted key is absent from the
 registry.
 
-The 13 registered keys the Go core does not emit are **8 live + 5 dead**:
+The 15 registered keys the Go core does not emit split **6 live + 9 dead**:
 
-| # | Key | Class | Why it is not emitted |
+| # | Key | Class | Why |
 |---|---|---|---|
-| 1 | `check.cn.claims.subjectConsistencyParseUnclear` | live | Go emits the `.verify` sub-key the oracle emits (itself unregistered); the parent key is never emitted by either implementation |
+| 1 | `check.cn.claims.subjectConsistencyParseUnclear` | live | Go emits the `.verify` sub-key (itself unregistered); the parent never emits |
 | 2 | `check.tw.claims.subjectConsistencyParseUnclear` | live | same family rule, TW side |
-| 3 | `check.epc.spec.figureRefConsistency.amend` | live | EPC G2 precision layer (S2 scope, unchanged by S3) |
-| 4 | `check.epc.spec.figureRefConsistency.verify` | live | EPC G2 precision layer (S2 scope) |
-| 5 | `check.epc.spec.numeralConsistency.amend` | live | EPC D1 not ported in S2; S5 precision item |
-| 6 | `check.epc.spec.numeralConsistency.pass` | live | EPC D1 not ported in S2; S5 precision item |
-| 7 | `check.epc.spec.numeralConsistency.verify` | live | EPC D1 not ported in S2; S5 precision item |
-| 8 | `check.spec.numeralConsistency.amend` | live | US D1 amend tier; S2 ported the US D1 verify/pass behaviour |
-| 9 | `check.cn.claims.connectionRelationships.pass` | dead | the check emits only the `.verify`/`.pass` sub-keys through the shared helper; the parent is never emitted by the oracle either |
-| 10 | `check.cn.claims.connectionRelationships.verify` | dead | same |
-| 11 | `check.tw.claims.connectionRelationships.pass` | dead | same |
-| 12 | `check.tw.claims.connectionRelationships.verify` | dead | same |
-| 13 | `check.tw.spec.symbolTablePresence.amend` | dead | the check only emits `.pass` (deferred to requiredSections) |
+| 3 | `check.epc.spec.figureRefConsistency.amend` | live | EPC G2 family emits through `orphanedBrief/orphanedDetailed` sub-topic keys |
+| 4 | `check.epc.spec.figureRefConsistency.verify` | live | same sub-topic family |
+| 5 | `check.epc.spec.numeralConsistency.pass` | live | EPC D1 re-keys the US pass key; not ported yet (S5) |
+| 6 | `check.epc.spec.numeralConsistency.verify` | live | EPC D1 re-keys the US verify key; not ported yet (S5) |
+| 7 | `check.cn.spec.numeralConsistency.amend` | dead | the wheel's `f"…numeralConsistency.{suffix}"` template expands to amend, but every call site passes `("verify", "verify")` — no runtime emission |
+| 8 | `check.tw.spec.numeralConsistency.amend` | dead | same template, same call site |
+| 9 | `check.spec.numeralConsistency.amend` | dead | same template (US `_build_d1_check_item`), same call site |
+| 10 | `check.epc.spec.numeralConsistency.amend` | dead | EPC re-key of the same unemitted amend variant |
+| 11 | `check.cn.claims.connectionRelationships.pass` | dead | the shared helper only emits `.verify` sub-keys |
+| 12 | `check.cn.claims.connectionRelationships.verify` | dead | same |
+| 13 | `check.tw.claims.connectionRelationships.pass` | dead | same |
+| 14 | `check.tw.claims.connectionRelationships.verify` | dead | same |
+| 15 | `check.tw.spec.symbolTablePresence.amend` | dead | the check only emits `.pass` (absence is reported by requiredSections) |
 
+- **The amend keys are not emission sites.** `tools/coverage_python.py` skips
+  `check_order.py` already; the five amend/pass variants in
+  `python_emit_sites.json` come from the AST rule that expands a single
+  `{suffix}` f-string over pass/verify/amend (plus the EPC re-key mapping).
+  Grepping the wheel shows the only call sites are
+  `_build_cn_d1_check_item(conflicts, "verify", "verify")`,
+  `_build_tw_d1_check_item(conflicts, "verify", "verify")` and the US twin, so
+  no runtime path emits amend. The Go port therefore does not keep an
+  unreachable amend branch; both keys are recorded as dead here.
+- The audit's "6 live + 7 dead" is the same classification over the previous
+  13-key snapshot; after removing the unreachable branches the unemitted set
+  returns to 15 keys, and the US/EPC amend variants (same f-string origin) join
+  the dead side, giving **6 live + 9 dead**.
 - **Unregistered (Go: 2)** — `check.cn.claims.subjectConsistencyParseUnclear.verify`,
   `check.tw.claims.subjectConsistencyParseUnclear.verify`. The oracle's own
-  unregistered set has 4 entries (those two plus
-  `check.epc.spec.figureRefConsistency.orphanedBrief.amend` /
-  `.orphanedDetailed.amend`). The coverage gate allows the **oracle's 4** and
-  fails on any other key; Go currently lands on 2 of the 4.
-- S3 closes four previously-unemitted keys: TW `antecedentBasis.verify`, TW
-  `specSupport.verify`, CN `numeralConsistency.amend`, TW
-  `numeralConsistency.amend`. The D1 amend builders are real code paths
-  (`buildCND1CheckItem` / `buildTWD1CheckItem`); the frozen wheel's call site
-  is the ADVISORY `verify` tier, so amend is not emitted on the frozen corpus
-  by either implementation — the key nevertheless has a reachable emission
-  site, which is what the `live` classification records.
+  unregistered set has 4 entries; the coverage gate allows those **4** and
+  fails on any other key, and Go currently lands on 2 of them.
 - Fixture check-item counts: CN 36 (9 spec / 21 claims / 3 abstract /
   3 drawings), TW 44 (14 / 24 / 4 / 2) — matching `oracle/expected/case_index.json`
   and the wheel re-run.
@@ -151,7 +160,7 @@ The 13 registered keys the Go core does not emit are **8 live + 5 dead**:
 
 | Acceptance item | Evidence |
 |---|---|
-| CN/TW/ST.36 corpus L1+L2 zero diff, no diff outside the whitelist | `pixi run analyze:diff` 24/24; no whitelist entries were added |
+| CN/TW/ST.36 corpus L1+L2 zero diff, no diff outside the whitelist | `pixi run analyze:diff` 25/25; no whitelist entries were added |
 | 4 jurisdiction routing, error copy, container magic order match Python | `cmd/analyze` routes US/EPC/CN/TW and CN `.xml`/`.zip`; `TestInferJurisdiction` / `TestAnalyseRoutesWithoutJurisdictionFlag` exercise the no-flag path; `internal/docx` `DetectContainer` + `InputErrorMessages` mirror `file_format` |
 | CN/TW claims, dependency graph, antecedent/support, symbol table and all related rules | CN antecedent + §26 第4款 support (`cn_unclear`); TW antecedent + §26 第2項 support (`tw_ante`); all 36/44 check items byte-identical |
 | Tables, revisions, numbering, XML entities and resource limits have automated tests | tables/revisions: `internal/docx` (`TestParagraphParity`, `TestResourceLimits`, `TestContainerSniffing`); numbering: `TestCNBackfillNumprClaimPrefixes`, `TestCNPresplitMidParagraphClaim` + loader parity; XML entities/limits: `TestParseCNIPAXMLInternalEntity`, `TestParseCNIPAXMLDepthLimit`, `TestParseCNIPAXMLEntityAmplification`, `TestExtractCNXMLFromZIPLimits` |
@@ -177,8 +186,9 @@ more complete than it is.
    findings.
 3. **TW antecedent walker depth.** The fixture-facing contract is ported end
    to end (pool with quantifier + bare-noun keys, prefix capture, exact /
-   longest-prefix resolution, filters, symbol-table flags, confidence,
-   diagnostics, ancestor enrichment) and `tw_ante` is byte-identical. The
+   longest-prefix resolution, filters, symbol-table flags, per-claim dedup,
+   the formal-prefix +5 in the confidence formula, diagnostics, ancestor
+   enrichment) and `tw_ante` / `tw_repeat` are byte-identical. The
    oracle's measured rescue tiers (R7 bare-noun, R9 possessive, R32/R52
    bridging, R61b/R61c symbol-table DYM and paren anchors, R66 predicate tails)
    are not ported. Residual direction is extra `verify` findings, never hidden

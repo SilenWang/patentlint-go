@@ -15,7 +15,7 @@ number changes, the oracle changed and the migration must be re-baselined.
 | python-docx | 1.2.0 |
 | snowballstemmer | 2.2.0 |
 | Go toolchain | 1.26.7 (UCD 15, matches CPython 3.12) |
-| Fixtures | 24 files (21 DOCX, 1 CNIPA XML, 1 converter ZIP, 1 XML with an internal DTD entity), sha256 per file in `MANIFEST.json` |
+| Fixtures | 25 files (22 DOCX, 1 CNIPA XML, 1 converter ZIP, 1 XML with an internal DTD entity), sha256 per file in `MANIFEST.json` |
 
 The pydantic pin is load-bearing: 2.14.x formats `1e16` as `1e+16`, while
 2.10.5 emits `1e16`. `pixi.toml` sets `PYTHONNOUSERSITE=1` so a host-installed
@@ -40,7 +40,7 @@ appends one `\n`. Nothing else is normalized:
 | `reportdata_empty.json` | 23 top-level fields at defaults |
 | `reportdata_full.json` | every field populated, including nested rubric, ordered maps and nullable flags |
 | `float_probes.json` | 21 float encodings, including NaN/±Inf → `null` |
-| `fixtures/*.json` | 20 normalized reports (one per non-error fixture) |
+| `fixtures/*.json` | 21 normalized reports (one per non-error fixture) |
 | `case_index.json` | input/output sha256, check-item counts, rubric letter |
 
 ### CNIPA ST.36 fixtures

@@ -179,8 +179,12 @@ func cnAncestorChain(claim patent.Claim, claims []patent.Claim) []cnAncestor {
 	return out
 }
 
-// cnConfidence mirrors compute_confidence_score for the CJK term signals.
-func cnConfidence(term, prefix string, introsPoolSize int) int64 {
+// twFormalPrefixes is the TW-surface subset (the TW walker's prefix set).
+var twFormalPrefixes = map[string]bool{"前述": true, "所述": true, "said": true}
+
+// confidenceScore mirrors compute_confidence_score for the CJK term signals.
+// The formal-register prefixes (前述/所述/said, shared formalPrefixes) add +5.
+func confidenceScore(term, prefix string, introsPoolSize int, formal map[string]bool) int64 {
 	score := 50
 	n := len([]rune(term))
 	switch {
@@ -203,7 +207,9 @@ func cnConfidence(term, prefix string, introsPoolSize int) int64 {
 	if introsPoolSize == 0 {
 		score -= 5
 	}
-	// _FORMAL_PREFIXES is empty for CN-surface prefixes.
+	if prefix != "" && formal[pystr.Lower(pystr.Strip(prefix))] {
+		score += 5
+	}
 	return int64(score)
 }
 
@@ -301,7 +307,7 @@ func CheckCNAntecedentBasis(doc *parser.CnPatentDocument) []*contract.OrderedMap
 				V("cross_ref", nil),
 				V("diagnostics", diag),
 				S("document_dedup_key", term+"|"+referenceForm),
-				I64("confidence_score", cnConfidence(term, prefix, len(intros))),
+				I64("confidence_score", confidenceScore(term, prefix, len(intros), formalPrefixes)),
 				V("ancestor_claim_ids", ancestorIDs),
 				V("ancestor_match_claim_id", ancMatchID),
 				V("ancestor_match_text", ancMatchText),

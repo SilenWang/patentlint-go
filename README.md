@@ -26,7 +26,7 @@ evidence and the documented precision layers.
 | TW DOCX chain: `【】` grouping, symbol table, 14+24+4+2 checks (44) | done (S3) | `pixi run analyze:diff` — `tw_ok` / `tw_rejects` / `tw_ante` byte-identical |
 | TW antecedent walker + §26 第2項 spec support | done (S3) | `tw_ante` — `antecedentBasis.verify` tile + one finding |
 | CNIPA XML / ZIP (ST.36) + unified input errors | done (S3) | `cn_xml`, `cn_zip`, `cn_dtd` byte-identical; `TestParseCNIPAXML*` |
-| Coverage reconciled with the runtime union (Go 335 emitted; per-key table) | done (S3) | `pixi run coverage`, `docs/s3-status.md` |
+| Coverage reconciled with the runtime union (Go 333 emitted; per-key 6 live + 9 dead table) | done (S3) | `pixi run coverage`, `docs/s3-status.md` |
 
 ## Quick start
 

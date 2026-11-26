@@ -836,14 +836,13 @@ func CheckCNNumeralConsistency(doc *parser.CnPatentDocument) []contract.CheckIte
 			"check.cn.spec.numeralConsistency.pass").Reference("专利法实施细则 §21 第2款"))
 	}
 	sort.Strings(conflicts)
-	return checked(buildCND1CheckItem(conflicts, "verify", "verify"))
+	return checked(buildCND1CheckItem(conflicts))
 }
 
-// buildCND1CheckItem mirrors _build_cn_d1_check_item. The frozen wheel's call
-// site is the ADVISORY verify tier; the amend branch is kept (and emitted from
-// this builder) so the registered `numeralConsistency.amend` key has a real
-// implementation instead of being unreachable.
-func buildCND1CheckItem(conflicts []string, status, suffix string) *Check {
+// buildCND1CheckItem mirrors _build_cn_d1_check_item. The frozen wheel only
+// ever passes ("verify", "verify"), so this port keeps the single reachable
+// verify emission; the unregistered amend variant is intentionally absent.
+func buildCND1CheckItem(conflicts []string) *Check {
 	inlineParts := conflicts
 	if len(inlineParts) > 3 {
 		inlineParts = inlineParts[:3]
@@ -851,25 +850,6 @@ func buildCND1CheckItem(conflicts []string, status, suffix string) *Check {
 	inline := strings.Join(inlineParts, "；")
 	if len(conflicts) > 3 {
 		inline += "（另 " + strconv.Itoa(len(conflicts)-3) + " 处）"
-	}
-	if status == "amend" {
-		return NewCheck("amend",
-			strconv.Itoa(len(conflicts))+" 个附图标记的使用前后不一致。范例："+inline,
-			"check.cn.spec.numeralConsistency.amend").
-			DetailsKey("details.cn.numeralConsistency").
-			Params(Obj(
-				I("count", len(conflicts)),
-				V("findings", []contract.Value{}),
-				I("extra", 0),
-				S("inline_summary", inline),
-			)).
-			Reference("专利法实施细则 §21 第2款").
-			Diag(dx(
-				I("conflict_count", len(conflicts)),
-				I("instance_collisions", 0),
-				I("element_collisions", 0),
-				V("samples", []contract.Value{}),
-			))
 	}
 	return NewCheck("verify",
 		strconv.Itoa(len(conflicts))+" 个附图标记可能使用不一致，建议复查。范例："+inline,
