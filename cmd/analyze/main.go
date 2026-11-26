@@ -16,11 +16,9 @@ import (
 	"flag"
 	"fmt"
 	"os"
-	"strings"
 
-	"github.com/SilenWang/patentlint-go/internal/jsonenc"
+	"github.com/SilenWang/patentlint-go/internal/analyze"
 	"github.com/SilenWang/patentlint-go/internal/pipeline"
-	"github.com/SilenWang/patentlint-go/internal/report"
 )
 
 func main() {
@@ -52,12 +50,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	reg, err := report.LoadRegistry()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "registry: %v\n", err)
-		os.Exit(1)
-	}
-	rd, err := result.ToReportData(reg)
+	body, err := analyze.EncodeReport(result)
 	if err != nil {
 		if ce, ok := err.(*pipeline.CycleErrorWrapper); ok {
 			fmt.Printf("PL_ERR:claim_cycle|%s\n", ce.Error())
@@ -66,10 +59,6 @@ func main() {
 		fmt.Fprintf(os.Stderr, "report: %v\n", err)
 		os.Exit(1)
 	}
-
-	enc := jsonenc.New()
-	rd.AppendTo(enc)
-	body := append(enc.Bytes(), '\n')
 
 	if *out != "" {
 		if err := os.WriteFile(*out, body, 0o644); err != nil {
@@ -81,55 +70,10 @@ func main() {
 	os.Stdout.Write(body)
 }
 
-// analyse routes a document to its jurisdiction pipeline. CN additionally
-// routes by container: the CNIPA parser reads .xml and converter .zip
-// packages, while .docx goes through the 五书 loader.
+// analyse keeps the CLI's historic helper name; routing lives in
+// internal/analyze so the WASM entry point shares it.
 func analyse(path, jur string, raw []byte) (*pipeline.Result, error) {
-	switch strings.ToUpper(jur) {
-	case "US":
-		return pipeline.RunUS(raw)
-	case "EPC":
-		return pipeline.RunEPC(raw)
-	case "CN":
-		lower := strings.ToLower(path)
-		switch {
-		case strings.HasSuffix(lower, ".xml"):
-			return pipeline.RunCNXML(raw)
-		case strings.HasSuffix(lower, ".zip"):
-			return pipeline.RunCNZip(raw)
-		case strings.HasSuffix(lower, ".docx"):
-			return pipeline.RunCN(raw)
-		default:
-			return nil, &unsupportedTypeError{path: path}
-		}
-	case "TW":
-		return pipeline.RunTW(raw)
-	}
-	return nil, &unknownJurisdictionError{jur: jur}
+	return analyze.Analyse(path, jur, raw)
 }
 
-type unsupportedTypeError struct{ path string }
-
-func (e *unsupportedTypeError) Error() string {
-	return "Unsupported file type for CN jurisdiction: " + e.path
-}
-
-type unknownJurisdictionError struct{ jur string }
-
-func (e *unknownJurisdictionError) Error() string { return "unknown jurisdiction " + e.jur }
-
-func inferJurisdiction(path string) string {
-	base := path
-	if idx := strings.LastIndex(base, "/"); idx >= 0 {
-		base = base[idx+1:]
-	}
-	switch {
-	case strings.HasPrefix(base, "epc_"):
-		return "EPC"
-	case strings.HasPrefix(base, "cn_"):
-		return "CN"
-	case strings.HasPrefix(base, "tw_"):
-		return "TW"
-	}
-	return "US"
-}
+func inferJurisdiction(path string) string { return analyze.Infer(path) }

@@ -2,11 +2,13 @@
 
 PatentLint's analysis core, rewritten in Go and compiled to WebAssembly.
 S1 froze the Python oracle, the Pixi workspace and the contract/compatibility
-layers. S2 added the US and EPC analysis chains. **S3 adds CN, TW and CNIPA
-ST.36**: 五书 / `【】` section grouping, both claim parsers, every CN/TW rule,
-the CNIPA XML/ZIP routes and eleven new frozen reports — all byte-identical to
-the oracle (`pixi run analyze:diff` → 23/23). See `docs/s3-status.md` for the
-evidence and the documented precision layers.
+layers. S2 added the US and EPC analysis chains. S3 added CN, TW and CNIPA
+ST.36, byte-identical to the oracle. **S4 makes it installable**: a Go/WASM
+worker, an offline-first service worker with per-release caches, a lazy
+print/PDF package, structured error handling and a low-end browser benchmark.
+Analysis behaviour is unchanged (`pixi run analyze:diff` → 27/27). See
+`docs/s4-status.md` for the browser contract, bounds and evidence, and
+`docs/m8-gate.md` for the provisional performance gate.
 
 ## Status
 
@@ -27,6 +29,10 @@ evidence and the documented precision layers.
 | TW antecedent walker + §26 第2項 spec support | done (S3) | `tw_ante` — `antecedentBasis.verify` tile + one finding |
 | CNIPA XML / ZIP (ST.36) + unified input errors | done (S3) | `cn_xml`, `cn_zip`, `cn_dtd` byte-identical; `TestParseCNIPAXML*` |
 | Coverage reconciled with the runtime union (Go 333 emitted; per-key 6 live + 9 dead table) | done (S3) | `pixi run coverage`, `docs/s3-status.md` |
+| Browser worker protocol, 16 MiB cap, timeout/cancel, structured errors | done (S4) | `internal/wasmapi`, `pixi run web:test` |
+| Offline PWA: manifest, versioned SW caches, update + failed-install safety, independent rollback | done (S4) | `web/`, `pixi run web:update-check`, `pixi run web:rollback-check` |
+| Lazy print/PDF package (9,320 B, system CJK fonts) | done (S4) | `web/pdf/report.js`, `docs/evidence/s4/pdf-print-view.png` |
+| Low-end bounds and browser evidence | done (S4, gate provisional) | `docs/evidence/s4/evidence.json`, `docs/m8-gate.md` |
 
 ## Quick start
 
@@ -38,6 +44,14 @@ pixi run coverage            # check-emission coverage vs the 346-key registry
 pixi run regex:harness       # 101,661-case regex matrix vs. CPython
 pixi run wasm:build          # GOOS=js GOARCH=wasm build
 pixi run verify              # every S1 acceptance check in sequence
+
+# S4 browser build and evidence
+pixi run web:build           # WASM core, PDF package, icons, release.json, sw.js
+pixi run web:wasm-check      # built WASM in Node against every frozen report
+pixi run web:test            # offline reload, abnormal inputs, cancel, 4x bench, PDF
+pixi run web:update-check    # update activation + broken release safety
+pixi run web:rollback-check  # core and PDF roll back independently
+pixi run web:serve -- --port 4173
 ```
 
 Analyse one document:
@@ -77,14 +91,18 @@ internal/patent       Claim / FigureReference domain types
 internal/analysis     US/EPC/CN/TW rule engines, walkers, D1 numerals
 internal/pipeline     loaders, per-jurisdiction pipelines, report assembly
 internal/report       frozen registry + rubric scorer
+internal/analyze      shared jurisdiction routing + report encoding (CLI and WASM)
+internal/wasmapi      browser envelope, input cap, structured errors
+cmd/pwa               GOOS=js GOARCH=wasm entry point
 cmd/analyze           analyse a .docx -> normalized ReportData JSON
 cmd/coverage          live/dead/unregistered check-key coverage
 cmd/regexharness      regex consistency matrix runner
 cmd/oraclecheck       contract-vs-oracle + frozen-hash verification
 cmd/unicodereport     Unicode table baseline
 cmd/orderreport       emission-order baseline
+web/                  PWA shell, worker, service worker template, print/PDF package
 oracle/               fixtures, oracle generator, frozen expected JSON
-docs/                 contract, oracle, regex, compliance and S2 status notes
+docs/                 contract, oracle, regex, compliance and stage status notes
 ```
 
 ## Boundaries
