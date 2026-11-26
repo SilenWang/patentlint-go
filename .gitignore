@@ -1,0 +1,16 @@
+# Pixi environment
+.pixi/
+
+# Never vendor the PolyForm-Strict wheel: it is not redistributable.
+# Fetch it locally (see oracle/vendor/README.md); the sha256 is pinned in
+# oracle/MANIFEST.json and checked by scripts/oracle-test.sh.
+oracle/vendor/*.whl
+
+# Generated wasm and node harness output
+dist/
+*.wasm
+*.test
+
+# Python caches from oracle tooling
+__pycache__/
+*.pyc
