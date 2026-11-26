@@ -69,7 +69,7 @@ corpus is still byte-identical.
 `S4_EVIDENCE=docs/evidence/s5/s4-recheck pixi run web:test` on the RC build
 (`S5_VERSION=1.0.0-rc.1 pixi run web:build`, core 9,890,093 B):
 
-| M8 row | Proposed gate | Measured | Result |
+| M8 row | M8 v1 gate | Measured | Result |
 |---|---:|---:|---|
 | core gzip | ≤ 3.0 MiB | 2,574,051 B | pass |
 | first-load transfer | ≤ 3.6 MiB | 2,657,559 B | pass |
@@ -85,14 +85,14 @@ corpus is still byte-identical.
 `docs/evidence/s5/s4-recheck/evidence.json`. This is a re-run of the S4 harness
 on the release candidate, not a replacement for the S4 evidence.
 
-## M8 gate — unconfirmed
+## M8 gate — v1 approved 2026-11-26
 
-`docs/m8-gate.md` still carries the S4 **proposed** thresholds; S5 re-checked
-SIL-1025, SIL-1029 and this issue and found no user-issued number, device
-profile or network profile. The release candidate is measured against the
-proposal and passes every row, but it is marked `1.0.0-rc.1`: a final release
-needs the user's choice (accept / replace / defer), recorded in the issue.
-This is the only open acceptance item.
+S5 initially found no user-issued number, device profile or network profile.
+Sylens Wong then chose **Accept** in SIL-1025 comment
+`01a2186a-0f26-7590-84d7-171757af03e2` (2026-11-26), so the S4 table is now
+**M8 v1** with every threshold and the measurement profile unchanged
+(`docs/m8-gate.md`). The release candidate is measured against M8 v1 and passes
+every row. Changing a threshold is a new M8 version, not an edit.
 
 ## Re-run
 
@@ -109,7 +109,7 @@ pixi run dualrun:diff
 pixi run licenses:check
 S5_VERSION=1.0.0-rc.1 pixi run web:build
 pixi run web:wasm-check
-pixi run web:test                  # 42 S4 browser checks, M8 proposal
+pixi run web:test                  # 42 S4 browser checks, M8 v1 gate
 pixi run dualrun:web
 pixi run s5:drill
 ```

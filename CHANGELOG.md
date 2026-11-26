@@ -47,8 +47,9 @@ is still byte-identical to the oracle.
 
 See `docs/known-differences.md`. The user-visible ones:
 
-- The M8 performance gate is still the S4 **proposal**; no user-confirmed
-  numbers exist. A release candidate may ship under it, a final release may not.
+- **M8 v1** — the S4 table, unchanged — was approved by Sylens Wong on
+  2026-11-26 (SIL-1025 comment `01a2186a-0f26-7590-84d7-171757af03e2`); see
+  `docs/m8-gate.md`. Later threshold changes are new M8 versions.
 - Peak memory is not measured; the gate proves no per-run leak.
 - The in-browser Pyodide leg is not exercised end-to-end in this environment
   (KD-004); the build-layer dual run is.

@@ -8,8 +8,9 @@ bounds, the package/update/rollback model, the measured numbers and how to
 re-run them.
 
 The numeric performance gate was not defined in SIL-1029 or anywhere else in
-the workspace, so `docs/m8-gate.md` holds an explicit **provisional** M8 table
-that must be confirmed or replaced by the user.
+the workspace, so S4 wrote the table in `docs/m8-gate.md` and asked for a
+decision. Sylens Wong approved it unchanged as **M8 v1** on 2026-11-26 (SIL-1025
+comment `01a2186a-0f26-7590-84d7-171757af03e2`).
 
 ## What is new
 
