@@ -6,9 +6,13 @@ layers. S2 added the US and EPC analysis chains. S3 added CN, TW and CNIPA
 ST.36, byte-identical to the oracle. **S4 makes it installable**: a Go/WASM
 worker, an offline-first service worker with per-release caches, a lazy
 print/PDF package, structured error handling and a low-end browser benchmark.
+**S5 hardens the delivery**: a dual-run path (Go/WASM vs the Python reference,
+with field-level difference attribution), a corpus-wide regression report, a
+signed whitelist, an optional in-browser Pyodide comparison, licences/NOTICE,
+known-difference and runbook docs, and the `1.0.0-rc.1` release candidate.
 Analysis behaviour is unchanged (`pixi run analyze:diff` → 27/27). See
-`docs/s4-status.md` for the browser contract, bounds and evidence, and
-`docs/m8-gate.md` for the provisional performance gate.
+`docs/s5-status.md` for the S5 evidence, `docs/s4-status.md` for the browser
+contract, and `docs/m8-gate.md` for the still-provisional performance gate.
 
 ## Status
 
@@ -33,6 +37,12 @@ Analysis behaviour is unchanged (`pixi run analyze:diff` → 27/27). See
 | Offline PWA: manifest, versioned SW caches, update + failed-install safety, independent rollback | done (S4) | `web/`, `pixi run web:update-check`, `pixi run web:rollback-check` |
 | Lazy print/PDF package (9,320 B, system CJK fonts) | done (S4) | `web/pdf/report.js`, `docs/evidence/s4/pdf-print-view.png` |
 | Low-end bounds and browser evidence | done (S4, gate provisional) | `docs/evidence/s4/evidence.json`, `docs/m8-gate.md` |
+| Dual-run comparator (Go + browser) and difference attribution | done (S5) | `internal/reportdiff`, `web/lib/reportdiff.js`, `pixi run dualrun:diff` — 11/11 |
+| Optional Pyodide comparison, off by default, fails closed | done (S5) | `web/dualrun.js`, `pixi run dualrun:web` — 8/8 |
+| Corpus-wide regression + attribution report | done (S5) | `pixi run s5:regression` → `docs/evidence/s5/regression.json` |
+| Off-corpus locative matrix and residual classification | done (S5) | `pixi run s5:locative` → `docs/evidence/s5/locative-matrix.json` |
+| Release candidate `1.0.0-rc.1`, changelog, NOTICE, runbook | done (S5) | `CHANGELOG.md`, `NOTICE`, `docs/runbook.md` |
+| Incident drill (broken release + independent rollback) | done (S5) | `pixi run s5:drill` → `docs/evidence/s5/rollback-drill.json` |
 
 ## Quick start
 
@@ -52,6 +62,15 @@ pixi run web:test            # offline reload, abnormal inputs, cancel, 4x bench
 pixi run web:update-check    # update activation + broken release safety
 pixi run web:rollback-check  # core and PDF roll back independently
 pixi run web:serve -- --port 4173
+
+# S5 delivery checks
+pixi run s5:regression       # 27 fixtures: bytes + attribution -> docs/evidence/s5
+pixi run s5:locative         # 120-case off-corpus locative matrix
+pixi run dualrun:diff        # JS and Go comparators agree
+pixi run dualrun:web         # dual-run UI boundary (headless)
+pixi run licenses:check      # every Go module is in NOTICE
+pixi run s5:drill            # broken release + independent rollback drill
+S5_VERSION=1.0.0-rc.1 pixi run web:build
 ```
 
 Analyse one document:
@@ -93,6 +112,8 @@ internal/pipeline     loaders, per-jurisdiction pipelines, report assembly
 internal/report       frozen registry + rubric scorer
 internal/analyze      shared jurisdiction routing + report encoding (CLI and WASM)
 internal/wasmapi      browser envelope, input cap, structured errors
+internal/reportdiff   ReportData difference attribution + signed whitelist
+internal/locativematrix  120-case off-corpus locative matrix
 cmd/pwa               GOOS=js GOARCH=wasm entry point
 cmd/analyze           analyse a .docx -> normalized ReportData JSON
 cmd/coverage          live/dead/unregistered check-key coverage
@@ -100,7 +121,11 @@ cmd/regexharness      regex consistency matrix runner
 cmd/oraclecheck       contract-vs-oracle + frozen-hash verification
 cmd/unicodereport     Unicode table baseline
 cmd/orderreport       emission-order baseline
-web/                  PWA shell, worker, service worker template, print/PDF package
+cmd/s5report          corpus-wide regression + attribution report
+cmd/locative          off-corpus locative matrix evidence
+cmd/reportdiff        CLI difference attribution
+web/                  PWA shell, worker, service worker template, print/PDF package,
+                      optional dual-run view + shared reportdiff module
 oracle/               fixtures, oracle generator, frozen expected JSON
 docs/                 contract, oracle, regex, compliance and stage status notes
 ```
@@ -112,3 +137,8 @@ docs/                 contract, oracle, regex, compliance and stage status notes
   committed, and only to this private repository.
 - No patent rule is ported in S1. Rule behaviour changes must update the
   oracle and go through a version change, never a migrating refactor.
+- The M8 performance gate is still the S4 proposal (`docs/m8-gate.md`); a final
+  release needs the product owner's confirmed numbers, device and network
+  profile. `1.0.0-rc.1` is measured against the proposal and passes it.
+- The optional Pyodide dual run reads the wheel from the user's disk only; see
+  `docs/dual-run.md` and KD-004 in `docs/known-differences.md`.

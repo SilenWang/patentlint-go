@@ -1,0 +1,91 @@
+{
+  "schema": "s5-dualrun-diff/1",
+  "note": "Comparator contract only: the live Pyodide leg needs PATENTLINT_WHEEL and is documented in docs/dual-run.md.",
+  "corpus": {
+    "expected_dir": "oracle/expected/fixtures",
+    "reports": 23,
+    "self_identical": 23
+  },
+  "injected": {
+    "paths": [
+      "changed:claims_checks[13].status"
+    ],
+    "js": [
+      "changed:claims_checks[13].status"
+    ],
+    "go": [
+      "changed:claims_checks[13].status"
+    ],
+    "agree": true
+  },
+  "whitelist": {
+    "unsigned_absorbs": false,
+    "go_unsigned_exit": 4,
+    "signed_absorbs": true,
+    "go_signed_exit": 0
+  },
+  "number_spelling_detected": true,
+  "key_order_only_reported": true,
+  "results": [
+    {
+      "name": "frozen corpus self-compares clean",
+      "ok": true,
+      "detail": "23/23 reports"
+    },
+    {
+      "name": "injection changed the document",
+      "ok": true
+    },
+    {
+      "name": "js attributes the injected difference",
+      "ok": true,
+      "detail": [
+        "changed:claims_checks[13].status"
+      ]
+    },
+    {
+      "name": "go attributes the same path",
+      "ok": true,
+      "detail": {
+        "js": [
+          "changed:claims_checks[13].status"
+        ],
+        "go": [
+          "changed:claims_checks[13].status"
+        ]
+      }
+    },
+    {
+      "name": "unclassified difference exits non-zero",
+      "ok": true,
+      "detail": "exit 4"
+    },
+    {
+      "name": "unsigned whitelist entry does not absorb",
+      "ok": true
+    },
+    {
+      "name": "go also refuses the unsigned entry",
+      "ok": true,
+      "detail": "exit 4"
+    },
+    {
+      "name": "signed whitelist entry absorbs",
+      "ok": true
+    },
+    {
+      "name": "go accepts the signed entry",
+      "ok": true,
+      "detail": "exit 0"
+    },
+    {
+      "name": "number spelling difference is reported",
+      "ok": true
+    },
+    {
+      "name": "key-order-only difference is reported",
+      "ok": true
+    }
+  ],
+  "failures": []
+}

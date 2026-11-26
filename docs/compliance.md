@@ -31,6 +31,24 @@ contract), not a translation of Python source, and this repository is
 4. If disclosure risk changes, the derived oracle JSON is the first artifact
    to review: it is behaviour, not source, but it is still PatentLint output.
 
+## Optional dual run
+
+The in-tab Python comparison (`web/dualrun.js`) is the only opt-in network path.
+It loads Pyodide from a URL the user enters and reads the wheel from the user's
+own disk; the app never fetches the wheel on its own, never writes it to a
+service-worker cache, and the offline package contains neither Pyodide nor the
+wheel. The build-layer dual run (`pixi run analyze:diff`,
+`pixi run s5:regression`) reads the wheel only through `PATENTLINT_WHEEL` on
+the operator's machine.
+
+## Third-party notices
+
+`NOTICE` lists every runtime dependency and its licence; `docs/licenses.md`
+explains the classes and the update procedure. `pixi run licenses:check` fails
+when a Go module in the build graph has no `NOTICE` entry. The full S5 document
+set (known differences, migration limits, runbook, release notes) is indexed in
+`docs/s5-status.md`.
+
 ## Verification
 
 `pixi run oracle:test` checks the pinned sha256 before using the wheel.

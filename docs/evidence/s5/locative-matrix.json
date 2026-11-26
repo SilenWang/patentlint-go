@@ -1,0 +1,1582 @@
+{
+  "schema": "s5-locative-matrix/1",
+  "description": "Off-corpus locative/verb matrix: 6 nouns x 10 verbs x CN/TW. wei_residual means the emitted display term ends with the single character 位; verb_residual means a verb fragment (for example 耦接 or 係) stuck to the noun; clean means the term is the bare noun. Only the display form is compared here; finding counts per case are in the case records.",
+  "shape": {
+    "cases": 120,
+    "jurisdictions": [
+      "CN",
+      "TW"
+    ],
+    "note": "This is the S3 audit's matrix shape, not the S3 sentence set; see docs/known-differences.md KD-001.",
+    "nouns_per_jurisdiction": 6,
+    "verbs_per_jurisdiction": 10
+  },
+  "summary": {
+    "clean": 48,
+    "no_finding": 40,
+    "total": 120,
+    "verb_residual": 32
+  },
+  "cases": [
+    {
+      "id": "CN-00-00",
+      "jurisdiction": "CN",
+      "noun": "散热模组",
+      "verb": "位于",
+      "body": "所述散热模组位于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散热模组",
+          "reference_form": "所述散热模组"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-00-01",
+      "jurisdiction": "CN",
+      "noun": "散热模组",
+      "verb": "位在",
+      "body": "所述散热模组位在该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散热模组",
+          "reference_form": "所述散热模组"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-00-02",
+      "jurisdiction": "CN",
+      "noun": "散热模组",
+      "verb": "设置于",
+      "body": "所述散热模组设置于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散热模组",
+          "reference_form": "所述散热模组"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-00-03",
+      "jurisdiction": "CN",
+      "noun": "散热模组",
+      "verb": "设于",
+      "body": "所述散热模组设于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散热模组设",
+          "reference_form": "所述散热模组设"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "CN-00-04",
+      "jurisdiction": "CN",
+      "noun": "散热模组",
+      "verb": "固定于",
+      "body": "所述散热模组固定于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散热模组",
+          "reference_form": "所述散热模组"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-00-05",
+      "jurisdiction": "CN",
+      "noun": "散热模组",
+      "verb": "耦接于",
+      "body": "所述散热模组耦接于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散热模组耦接",
+          "reference_form": "所述散热模组耦接"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "CN-00-06",
+      "jurisdiction": "CN",
+      "noun": "散热模组",
+      "verb": "耦接",
+      "body": "所述散热模组耦接该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散热模组耦接",
+          "reference_form": "所述散热模组耦接"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "CN-00-07",
+      "jurisdiction": "CN",
+      "noun": "散热模组",
+      "verb": "连接于",
+      "body": "所述散热模组连接于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散热模组",
+          "reference_form": "所述散热模组"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-00-08",
+      "jurisdiction": "CN",
+      "noun": "散热模组",
+      "verb": "穿设于",
+      "body": "所述散热模组穿设于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散热模组穿设",
+          "reference_form": "所述散热模组穿设"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "CN-00-09",
+      "jurisdiction": "CN",
+      "noun": "散热模组",
+      "verb": "形成于",
+      "body": "所述散热模组形成于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散热模组",
+          "reference_form": "所述散热模组"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-01-00",
+      "jurisdiction": "CN",
+      "noun": "处理器",
+      "verb": "位于",
+      "body": "所述处理器位于该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-01-01",
+      "jurisdiction": "CN",
+      "noun": "处理器",
+      "verb": "位在",
+      "body": "所述处理器位在该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-01-02",
+      "jurisdiction": "CN",
+      "noun": "处理器",
+      "verb": "设置于",
+      "body": "所述处理器设置于该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-01-03",
+      "jurisdiction": "CN",
+      "noun": "处理器",
+      "verb": "设于",
+      "body": "所述处理器设于该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-01-04",
+      "jurisdiction": "CN",
+      "noun": "处理器",
+      "verb": "固定于",
+      "body": "所述处理器固定于该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-01-05",
+      "jurisdiction": "CN",
+      "noun": "处理器",
+      "verb": "耦接于",
+      "body": "所述处理器耦接于该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-01-06",
+      "jurisdiction": "CN",
+      "noun": "处理器",
+      "verb": "耦接",
+      "body": "所述处理器耦接该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-01-07",
+      "jurisdiction": "CN",
+      "noun": "处理器",
+      "verb": "连接于",
+      "body": "所述处理器连接于该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-01-08",
+      "jurisdiction": "CN",
+      "noun": "处理器",
+      "verb": "穿设于",
+      "body": "所述处理器穿设于该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-01-09",
+      "jurisdiction": "CN",
+      "noun": "处理器",
+      "verb": "形成于",
+      "body": "所述处理器形成于该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-02-00",
+      "jurisdiction": "CN",
+      "noun": "基板",
+      "verb": "位于",
+      "body": "所述基板位于该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-02-01",
+      "jurisdiction": "CN",
+      "noun": "基板",
+      "verb": "位在",
+      "body": "所述基板位在该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-02-02",
+      "jurisdiction": "CN",
+      "noun": "基板",
+      "verb": "设置于",
+      "body": "所述基板设置于该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-02-03",
+      "jurisdiction": "CN",
+      "noun": "基板",
+      "verb": "设于",
+      "body": "所述基板设于该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-02-04",
+      "jurisdiction": "CN",
+      "noun": "基板",
+      "verb": "固定于",
+      "body": "所述基板固定于该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-02-05",
+      "jurisdiction": "CN",
+      "noun": "基板",
+      "verb": "耦接于",
+      "body": "所述基板耦接于该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-02-06",
+      "jurisdiction": "CN",
+      "noun": "基板",
+      "verb": "耦接",
+      "body": "所述基板耦接该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-02-07",
+      "jurisdiction": "CN",
+      "noun": "基板",
+      "verb": "连接于",
+      "body": "所述基板连接于该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-02-08",
+      "jurisdiction": "CN",
+      "noun": "基板",
+      "verb": "穿设于",
+      "body": "所述基板穿设于该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-02-09",
+      "jurisdiction": "CN",
+      "noun": "基板",
+      "verb": "形成于",
+      "body": "所述基板形成于该基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "CN-03-00",
+      "jurisdiction": "CN",
+      "noun": "存储器",
+      "verb": "位于",
+      "body": "所述存储器位于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "存储器",
+          "reference_form": "所述存储器"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-03-01",
+      "jurisdiction": "CN",
+      "noun": "存储器",
+      "verb": "位在",
+      "body": "所述存储器位在该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "存储器",
+          "reference_form": "所述存储器"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-03-02",
+      "jurisdiction": "CN",
+      "noun": "存储器",
+      "verb": "设置于",
+      "body": "所述存储器设置于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "存储器",
+          "reference_form": "所述存储器"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-03-03",
+      "jurisdiction": "CN",
+      "noun": "存储器",
+      "verb": "设于",
+      "body": "所述存储器设于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "存储器设",
+          "reference_form": "所述存储器设"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "CN-03-04",
+      "jurisdiction": "CN",
+      "noun": "存储器",
+      "verb": "固定于",
+      "body": "所述存储器固定于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "存储器",
+          "reference_form": "所述存储器"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-03-05",
+      "jurisdiction": "CN",
+      "noun": "存储器",
+      "verb": "耦接于",
+      "body": "所述存储器耦接于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "存储器耦接",
+          "reference_form": "所述存储器耦接"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "CN-03-06",
+      "jurisdiction": "CN",
+      "noun": "存储器",
+      "verb": "耦接",
+      "body": "所述存储器耦接该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "存储器耦接",
+          "reference_form": "所述存储器耦接"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "CN-03-07",
+      "jurisdiction": "CN",
+      "noun": "存储器",
+      "verb": "连接于",
+      "body": "所述存储器连接于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "存储器",
+          "reference_form": "所述存储器"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-03-08",
+      "jurisdiction": "CN",
+      "noun": "存储器",
+      "verb": "穿设于",
+      "body": "所述存储器穿设于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "存储器穿设",
+          "reference_form": "所述存储器穿设"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "CN-03-09",
+      "jurisdiction": "CN",
+      "noun": "存储器",
+      "verb": "形成于",
+      "body": "所述存储器形成于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "存储器",
+          "reference_form": "所述存储器"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-04-00",
+      "jurisdiction": "CN",
+      "noun": "壳体",
+      "verb": "位于",
+      "body": "所述壳体位于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "壳体",
+          "reference_form": "所述壳体"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-04-01",
+      "jurisdiction": "CN",
+      "noun": "壳体",
+      "verb": "位在",
+      "body": "所述壳体位在该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "壳体",
+          "reference_form": "所述壳体"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-04-02",
+      "jurisdiction": "CN",
+      "noun": "壳体",
+      "verb": "设置于",
+      "body": "所述壳体设置于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "壳体",
+          "reference_form": "所述壳体"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-04-03",
+      "jurisdiction": "CN",
+      "noun": "壳体",
+      "verb": "设于",
+      "body": "所述壳体设于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "壳体设",
+          "reference_form": "所述壳体设"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "CN-04-04",
+      "jurisdiction": "CN",
+      "noun": "壳体",
+      "verb": "固定于",
+      "body": "所述壳体固定于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "壳体",
+          "reference_form": "所述壳体"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-04-05",
+      "jurisdiction": "CN",
+      "noun": "壳体",
+      "verb": "耦接于",
+      "body": "所述壳体耦接于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "壳体耦接",
+          "reference_form": "所述壳体耦接"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "CN-04-06",
+      "jurisdiction": "CN",
+      "noun": "壳体",
+      "verb": "耦接",
+      "body": "所述壳体耦接该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "壳体耦接",
+          "reference_form": "所述壳体耦接"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "CN-04-07",
+      "jurisdiction": "CN",
+      "noun": "壳体",
+      "verb": "连接于",
+      "body": "所述壳体连接于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "壳体",
+          "reference_form": "所述壳体"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-04-08",
+      "jurisdiction": "CN",
+      "noun": "壳体",
+      "verb": "穿设于",
+      "body": "所述壳体穿设于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "壳体穿设",
+          "reference_form": "所述壳体穿设"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "CN-04-09",
+      "jurisdiction": "CN",
+      "noun": "壳体",
+      "verb": "形成于",
+      "body": "所述壳体形成于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "壳体",
+          "reference_form": "所述壳体"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-05-00",
+      "jurisdiction": "CN",
+      "noun": "镜头模组",
+      "verb": "位于",
+      "body": "所述镜头模组位于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "镜头模组",
+          "reference_form": "所述镜头模组"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-05-01",
+      "jurisdiction": "CN",
+      "noun": "镜头模组",
+      "verb": "位在",
+      "body": "所述镜头模组位在该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "镜头模组",
+          "reference_form": "所述镜头模组"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-05-02",
+      "jurisdiction": "CN",
+      "noun": "镜头模组",
+      "verb": "设置于",
+      "body": "所述镜头模组设置于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "镜头模组",
+          "reference_form": "所述镜头模组"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-05-03",
+      "jurisdiction": "CN",
+      "noun": "镜头模组",
+      "verb": "设于",
+      "body": "所述镜头模组设于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "镜头模组设",
+          "reference_form": "所述镜头模组设"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "CN-05-04",
+      "jurisdiction": "CN",
+      "noun": "镜头模组",
+      "verb": "固定于",
+      "body": "所述镜头模组固定于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "镜头模组",
+          "reference_form": "所述镜头模组"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-05-05",
+      "jurisdiction": "CN",
+      "noun": "镜头模组",
+      "verb": "耦接于",
+      "body": "所述镜头模组耦接于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "镜头模组耦接",
+          "reference_form": "所述镜头模组耦接"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "CN-05-06",
+      "jurisdiction": "CN",
+      "noun": "镜头模组",
+      "verb": "耦接",
+      "body": "所述镜头模组耦接该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "镜头模组耦接",
+          "reference_form": "所述镜头模组耦接"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "CN-05-07",
+      "jurisdiction": "CN",
+      "noun": "镜头模组",
+      "verb": "连接于",
+      "body": "所述镜头模组连接于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "镜头模组",
+          "reference_form": "所述镜头模组"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "CN-05-08",
+      "jurisdiction": "CN",
+      "noun": "镜头模组",
+      "verb": "穿设于",
+      "body": "所述镜头模组穿设于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "镜头模组穿设",
+          "reference_form": "所述镜头模组穿设"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "CN-05-09",
+      "jurisdiction": "CN",
+      "noun": "镜头模组",
+      "verb": "形成于",
+      "body": "所述镜头模组形成于该基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "镜头模组",
+          "reference_form": "所述镜头模组"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-00-00",
+      "jurisdiction": "TW",
+      "noun": "散熱模組",
+      "verb": "位於",
+      "body": "所述散熱模組位於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散熱模組",
+          "reference_form": "所述散熱模組"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-00-01",
+      "jurisdiction": "TW",
+      "noun": "散熱模組",
+      "verb": "位在",
+      "body": "所述散熱模組位在該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散熱模組",
+          "reference_form": "所述散熱模組"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-00-02",
+      "jurisdiction": "TW",
+      "noun": "散熱模組",
+      "verb": "設置於",
+      "body": "所述散熱模組設置於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散熱模組",
+          "reference_form": "所述散熱模組"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-00-03",
+      "jurisdiction": "TW",
+      "noun": "散熱模組",
+      "verb": "設於",
+      "body": "所述散熱模組設於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散熱模組設",
+          "reference_form": "所述散熱模組設"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "TW-00-04",
+      "jurisdiction": "TW",
+      "noun": "散熱模組",
+      "verb": "固定於",
+      "body": "所述散熱模組固定於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散熱模組",
+          "reference_form": "所述散熱模組"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-00-05",
+      "jurisdiction": "TW",
+      "noun": "散熱模組",
+      "verb": "耦接於",
+      "body": "所述散熱模組耦接於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散熱模組耦接",
+          "reference_form": "所述散熱模組耦接"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "TW-00-06",
+      "jurisdiction": "TW",
+      "noun": "散熱模組",
+      "verb": "耦接",
+      "body": "所述散熱模組耦接該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散熱模組耦接",
+          "reference_form": "所述散熱模組耦接"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "TW-00-07",
+      "jurisdiction": "TW",
+      "noun": "散熱模組",
+      "verb": "連接於",
+      "body": "所述散熱模組連接於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散熱模組",
+          "reference_form": "所述散熱模組"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-00-08",
+      "jurisdiction": "TW",
+      "noun": "散熱模組",
+      "verb": "穿設於",
+      "body": "所述散熱模組穿設於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散熱模組穿設",
+          "reference_form": "所述散熱模組穿設"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "TW-00-09",
+      "jurisdiction": "TW",
+      "noun": "散熱模組",
+      "verb": "形成於",
+      "body": "所述散熱模組形成於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "散熱模組",
+          "reference_form": "所述散熱模組"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-01-00",
+      "jurisdiction": "TW",
+      "noun": "處理器",
+      "verb": "位於",
+      "body": "所述處理器位於該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-01-01",
+      "jurisdiction": "TW",
+      "noun": "處理器",
+      "verb": "位在",
+      "body": "所述處理器位在該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-01-02",
+      "jurisdiction": "TW",
+      "noun": "處理器",
+      "verb": "設置於",
+      "body": "所述處理器設置於該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-01-03",
+      "jurisdiction": "TW",
+      "noun": "處理器",
+      "verb": "設於",
+      "body": "所述處理器設於該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-01-04",
+      "jurisdiction": "TW",
+      "noun": "處理器",
+      "verb": "固定於",
+      "body": "所述處理器固定於該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-01-05",
+      "jurisdiction": "TW",
+      "noun": "處理器",
+      "verb": "耦接於",
+      "body": "所述處理器耦接於該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-01-06",
+      "jurisdiction": "TW",
+      "noun": "處理器",
+      "verb": "耦接",
+      "body": "所述處理器耦接該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-01-07",
+      "jurisdiction": "TW",
+      "noun": "處理器",
+      "verb": "連接於",
+      "body": "所述處理器連接於該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-01-08",
+      "jurisdiction": "TW",
+      "noun": "處理器",
+      "verb": "穿設於",
+      "body": "所述處理器穿設於該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-01-09",
+      "jurisdiction": "TW",
+      "noun": "處理器",
+      "verb": "形成於",
+      "body": "所述處理器形成於該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-02-00",
+      "jurisdiction": "TW",
+      "noun": "基板",
+      "verb": "位於",
+      "body": "所述基板位於該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-02-01",
+      "jurisdiction": "TW",
+      "noun": "基板",
+      "verb": "位在",
+      "body": "所述基板位在該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-02-02",
+      "jurisdiction": "TW",
+      "noun": "基板",
+      "verb": "設置於",
+      "body": "所述基板設置於該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-02-03",
+      "jurisdiction": "TW",
+      "noun": "基板",
+      "verb": "設於",
+      "body": "所述基板設於該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-02-04",
+      "jurisdiction": "TW",
+      "noun": "基板",
+      "verb": "固定於",
+      "body": "所述基板固定於該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-02-05",
+      "jurisdiction": "TW",
+      "noun": "基板",
+      "verb": "耦接於",
+      "body": "所述基板耦接於該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-02-06",
+      "jurisdiction": "TW",
+      "noun": "基板",
+      "verb": "耦接",
+      "body": "所述基板耦接該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-02-07",
+      "jurisdiction": "TW",
+      "noun": "基板",
+      "verb": "連接於",
+      "body": "所述基板連接於該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-02-08",
+      "jurisdiction": "TW",
+      "noun": "基板",
+      "verb": "穿設於",
+      "body": "所述基板穿設於該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-02-09",
+      "jurisdiction": "TW",
+      "noun": "基板",
+      "verb": "形成於",
+      "body": "所述基板形成於該基板上。",
+      "findings": [],
+      "classification": "no_finding"
+    },
+    {
+      "id": "TW-03-00",
+      "jurisdiction": "TW",
+      "noun": "記憶體",
+      "verb": "位於",
+      "body": "所述記憶體位於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "記憶體",
+          "reference_form": "所述記憶體"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-03-01",
+      "jurisdiction": "TW",
+      "noun": "記憶體",
+      "verb": "位在",
+      "body": "所述記憶體位在該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "記憶體",
+          "reference_form": "所述記憶體"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-03-02",
+      "jurisdiction": "TW",
+      "noun": "記憶體",
+      "verb": "設置於",
+      "body": "所述記憶體設置於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "記憶體",
+          "reference_form": "所述記憶體"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-03-03",
+      "jurisdiction": "TW",
+      "noun": "記憶體",
+      "verb": "設於",
+      "body": "所述記憶體設於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "記憶體設",
+          "reference_form": "所述記憶體設"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "TW-03-04",
+      "jurisdiction": "TW",
+      "noun": "記憶體",
+      "verb": "固定於",
+      "body": "所述記憶體固定於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "記憶體",
+          "reference_form": "所述記憶體"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-03-05",
+      "jurisdiction": "TW",
+      "noun": "記憶體",
+      "verb": "耦接於",
+      "body": "所述記憶體耦接於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "記憶體耦接",
+          "reference_form": "所述記憶體耦接"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "TW-03-06",
+      "jurisdiction": "TW",
+      "noun": "記憶體",
+      "verb": "耦接",
+      "body": "所述記憶體耦接該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "記憶體耦接",
+          "reference_form": "所述記憶體耦接"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "TW-03-07",
+      "jurisdiction": "TW",
+      "noun": "記憶體",
+      "verb": "連接於",
+      "body": "所述記憶體連接於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "記憶體",
+          "reference_form": "所述記憶體"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-03-08",
+      "jurisdiction": "TW",
+      "noun": "記憶體",
+      "verb": "穿設於",
+      "body": "所述記憶體穿設於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "記憶體穿設",
+          "reference_form": "所述記憶體穿設"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "TW-03-09",
+      "jurisdiction": "TW",
+      "noun": "記憶體",
+      "verb": "形成於",
+      "body": "所述記憶體形成於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "記憶體",
+          "reference_form": "所述記憶體"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-04-00",
+      "jurisdiction": "TW",
+      "noun": "殼體",
+      "verb": "位於",
+      "body": "所述殼體位於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "殼體",
+          "reference_form": "所述殼體"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-04-01",
+      "jurisdiction": "TW",
+      "noun": "殼體",
+      "verb": "位在",
+      "body": "所述殼體位在該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "殼體",
+          "reference_form": "所述殼體"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-04-02",
+      "jurisdiction": "TW",
+      "noun": "殼體",
+      "verb": "設置於",
+      "body": "所述殼體設置於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "殼體",
+          "reference_form": "所述殼體"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-04-03",
+      "jurisdiction": "TW",
+      "noun": "殼體",
+      "verb": "設於",
+      "body": "所述殼體設於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "殼體設",
+          "reference_form": "所述殼體設"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "TW-04-04",
+      "jurisdiction": "TW",
+      "noun": "殼體",
+      "verb": "固定於",
+      "body": "所述殼體固定於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "殼體",
+          "reference_form": "所述殼體"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-04-05",
+      "jurisdiction": "TW",
+      "noun": "殼體",
+      "verb": "耦接於",
+      "body": "所述殼體耦接於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "殼體耦接",
+          "reference_form": "所述殼體耦接"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "TW-04-06",
+      "jurisdiction": "TW",
+      "noun": "殼體",
+      "verb": "耦接",
+      "body": "所述殼體耦接該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "殼體耦接",
+          "reference_form": "所述殼體耦接"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "TW-04-07",
+      "jurisdiction": "TW",
+      "noun": "殼體",
+      "verb": "連接於",
+      "body": "所述殼體連接於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "殼體",
+          "reference_form": "所述殼體"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-04-08",
+      "jurisdiction": "TW",
+      "noun": "殼體",
+      "verb": "穿設於",
+      "body": "所述殼體穿設於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "殼體穿設",
+          "reference_form": "所述殼體穿設"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "TW-04-09",
+      "jurisdiction": "TW",
+      "noun": "殼體",
+      "verb": "形成於",
+      "body": "所述殼體形成於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "殼體",
+          "reference_form": "所述殼體"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-05-00",
+      "jurisdiction": "TW",
+      "noun": "鏡頭模組",
+      "verb": "位於",
+      "body": "所述鏡頭模組位於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "鏡頭模組",
+          "reference_form": "所述鏡頭模組"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-05-01",
+      "jurisdiction": "TW",
+      "noun": "鏡頭模組",
+      "verb": "位在",
+      "body": "所述鏡頭模組位在該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "鏡頭模組",
+          "reference_form": "所述鏡頭模組"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-05-02",
+      "jurisdiction": "TW",
+      "noun": "鏡頭模組",
+      "verb": "設置於",
+      "body": "所述鏡頭模組設置於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "鏡頭模組",
+          "reference_form": "所述鏡頭模組"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-05-03",
+      "jurisdiction": "TW",
+      "noun": "鏡頭模組",
+      "verb": "設於",
+      "body": "所述鏡頭模組設於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "鏡頭模組設",
+          "reference_form": "所述鏡頭模組設"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "TW-05-04",
+      "jurisdiction": "TW",
+      "noun": "鏡頭模組",
+      "verb": "固定於",
+      "body": "所述鏡頭模組固定於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "鏡頭模組",
+          "reference_form": "所述鏡頭模組"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-05-05",
+      "jurisdiction": "TW",
+      "noun": "鏡頭模組",
+      "verb": "耦接於",
+      "body": "所述鏡頭模組耦接於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "鏡頭模組耦接",
+          "reference_form": "所述鏡頭模組耦接"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "TW-05-06",
+      "jurisdiction": "TW",
+      "noun": "鏡頭模組",
+      "verb": "耦接",
+      "body": "所述鏡頭模組耦接該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "鏡頭模組耦接",
+          "reference_form": "所述鏡頭模組耦接"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "TW-05-07",
+      "jurisdiction": "TW",
+      "noun": "鏡頭模組",
+      "verb": "連接於",
+      "body": "所述鏡頭模組連接於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "鏡頭模組",
+          "reference_form": "所述鏡頭模組"
+        }
+      ],
+      "classification": "clean"
+    },
+    {
+      "id": "TW-05-08",
+      "jurisdiction": "TW",
+      "noun": "鏡頭模組",
+      "verb": "穿設於",
+      "body": "所述鏡頭模組穿設於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "鏡頭模組穿設",
+          "reference_form": "所述鏡頭模組穿設"
+        }
+      ],
+      "classification": "verb_residual"
+    },
+    {
+      "id": "TW-05-09",
+      "jurisdiction": "TW",
+      "noun": "鏡頭模組",
+      "verb": "形成於",
+      "body": "所述鏡頭模組形成於該基板上。",
+      "findings": [
+        {
+          "claim_id": 2,
+          "term": "鏡頭模組",
+          "reference_form": "所述鏡頭模組"
+        }
+      ],
+      "classification": "clean"
+    }
+  ]
+}

@@ -26,6 +26,8 @@ const SHELL = [
   "/app.js",
   "/app.css",
   "/worker.js",
+  "/dualrun.js",
+  "/lib/reportdiff.js",
   "/manifest.webmanifest",
   "/icons/icon-192.png",
   "/icons/icon-512.png",

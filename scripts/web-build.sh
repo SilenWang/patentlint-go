@@ -2,15 +2,16 @@
 # Build the installable PWA: WASM core, print/PDF package, icons, release.json
 # and the generated service worker.
 #
-#   pixi run web:build                 # version = s4-<short sha>
-#   S4_VERSION=s4-rc1 pixi run web:build
+#   pixi run web:build                      # version = s4-<short sha>
+#   S5_VERSION=1.0.0-rc.1 pixi run web:build  # release-candidate version
+#   S4_VERSION=s4.0.0 pixi run web:build      # reproduce the S4 evidence numbers
 #
 # Every artifact path carries its version, so a later rollback only repoints
 # release.json at files that are still on disk and still in the SW cache.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-version="${S4_VERSION:-${1:-}}"
+version="${S5_VERSION:-${S4_VERSION:-${1:-}}}"
 if [[ -z "$version" ]]; then
   version="s4-$(git rev-parse --short HEAD 2>/dev/null || echo local)"
 fi

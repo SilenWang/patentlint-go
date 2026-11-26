@@ -1,0 +1,63 @@
+PatentLint Go/WASM — third-party notices
+========================================
+
+This repository is a private, clean-room reimplementation of the observable
+behaviour of PatentLint 1.0.0 (PolyForm-Strict-1.0.0). It is not published and
+does not redistribute the original implementation. See docs/compliance.md.
+
+Bundled in the browser package
+------------------------------
+
+Go standard library and wasm_exec.js
+  Copyright 2009 The Go Authors.
+  License: BSD 3-Clause. https://go.dev/LICENSE
+  Shipped as the compiled WASM core (build/core-<version>.wasm) and the
+  bootloader dist/wasm_exec-<version>.js.
+
+github.com/mmonterroca/docxgo/v2 v2.16.0
+  License: MIT. https://github.com/mmonterroca/docxgo/blob/main/LICENSE
+  Used to read DOCX packages; only its reader surface is used.
+
+github.com/dlclark/regexp2 v1.12.0
+  Copyright (c) Doug Clark.
+  License: MIT. https://github.com/dlclark/regexp2/blob/master/LICENSE
+  Backtracking engine that matches the reference implementation's .NET-style
+  regex semantics.
+
+github.com/kljensen/snowball v0.10.0
+  Copyright (c) The project creators and maintainers.
+  License: MIT. https://github.com/kljensen/snowball/blob/master/LICENSE
+  Snowball stemmer (English) used by the specification-support checks.
+
+Not bundled — optional, user-supplied
+-------------------------------------
+
+PatentLint 1.0.0 Python wheel (patentlint-1.0.0-py3-none-any.whl)
+  License: PolyForm-Strict-1.0.0. Not redistributable; NOT included in this
+  repository or in any package built from it. The frozen oracle in
+  oracle/expected/ is derived output used as a test fixture (see
+  docs/compliance.md). `pixi run oracle:refresh` and the optional browser
+  dual-run view require the user to supply the wheel.
+
+Pyodide (optional dual-run view)
+  License: MPL-2.0. https://github.com/pyodide/pyodide/blob/main/LICENSE
+  Loaded at runtime from a URL the user enters, in the browser only. It is not
+  vendored, not cached by the service worker and not part of the offline
+  package. Its transitive wheels (pydantic, python-docx, snowballstemmer and
+  their dependencies) keep their own licences and are installed into the
+  Pyodide environment at the user's request.
+
+Build- and test-time only (not shipped)
+---------------------------------------
+
+Pixi, conda-forge packages (Go, Python, Node.js), PyPI packages pinned in
+pixi.toml (pydantic, python-docx, snowballstemmer, click, fastapi, jinja2,
+python-multipart, weasyprint) are development/oracle tooling. Their licences
+apply when running the tasks, not to the browser package.
+
+Point-in-time statement
+-----------------------
+
+Versions above are the ones pinned on 2026-11-26. `pixi.lock` and `go.sum` are
+authoritative; `pixi run licenses:check` re-derives the Go module list and fails
+when a dependency has no entry here.

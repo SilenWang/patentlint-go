@@ -132,8 +132,65 @@
     <div class="report-extras" id="report-extras"></div>
   </section>
 
-  <section class="panel notes" aria-labelledby="notes-title">
-    <h2 id="notes-title" class="panel-title">How this works</h2>
+  <section class="panel dualrun" id="dualrun-panel" aria-labelledby="dualrun-title" hidden>
+    <h2 id="dualrun-title" class="panel-title">Compare with the Python reference (optional)</h2>
+    <p class="dualrun-lede">
+      Runs the original Python implementation in this tab and diffs its report against the
+      Go/WASM one. Neither Pyodide nor PatentLint's wheel ships with this app: point at a
+      Pyodide URL and choose your own wheel. Files stay on this device.
+    </p>
+    <label class="dualrun-toggle">
+      <input type="checkbox" id="dualrun-enable">
+      <span>Enable the dual-run view</span>
+    </label>
+    <div id="dualrun-fields" hidden>
+      <div class="form-row">
+        <div class="field">
+          <label for="dualrun-pyodide-url">Pyodide index URL</label>
+          <input type="url" id="dualrun-pyodide-url" placeholder="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/" spellcheck="false">
+          <p class="field-hint">Loaded on demand; not cached by the service worker.</p>
+        </div>
+        <div class="field">
+          <label for="dualrun-wheel">PatentLint wheel (.whl)</label>
+          <input type="file" id="dualrun-wheel" accept=".whl,application/zip" class="visually-hidden">
+          <button type="button" class="button button-secondary" id="dualrun-wheel-button">Choose wheel</button>
+          <p class="field-hint" id="dualrun-wheel-note">Not bundled: PolyForm-Strict. Read from disk, never uploaded.</p>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-actions">
+          <button type="button" class="button button-secondary" id="dualrun-run" disabled>Compare this draft</button>
+        </div>
+      </div>
+    </div>
+    <div class="status" id="dualrun-status" role="status" aria-live="polite" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="dualrun-status-text">Loading Pyodide…</span>
+    </div>
+    <div class="notice notice-error" id="dualrun-error" role="alert" hidden>
+      <div>
+        <p class="notice-title" id="dualrun-error-title">The comparison could not run</p>
+        <p class="notice-body" id="dualrun-error-body"></p>
+        <p class="notice-code" id="dualrun-error-code"></p>
+      </div>
+      <button type="button" class="button button-quiet" id="dualrun-error-dismiss">Dismiss</button>
+    </div>
+    <div id="dualrun-output" hidden>
+      <p class="dualrun-summary" id="dualrun-summary"></p>
+      <div class="dualrun-table-wrap">
+        <table class="dualrun-table" id="dualrun-table">
+          <thead><tr><th>Path</th><th>Kind</th><th>Go/WASM</th><th>Python</th><th>Whitelist</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="empty-state" id="dualrun-none" hidden>No differences: both implementations agree on every field.</p>
+      <div class="form-actions">
+        <button type="button" class="button button-quiet" id="dualrun-download">Download JSON</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel notes" aria-labelledby="notes-title">    <h2 id="notes-title" class="panel-title">How this works</h2>
     <ul class="notes-list">
       <li><strong>Local by construction.</strong> The analyzer is WebAssembly in a worker; the file bytes never enter a network request. You can reload with the network off and analyze again.</li>
       <li><strong>Advisory wording.</strong> <span class="chip chip-pass">Pass</span> means no rule fired. <span class="chip chip-review">Review</span> and <span class="chip chip-fix">Fix</span> are drafting prompts, not legal advice.</li>
@@ -150,5 +207,6 @@
 </footer>
 
 <script src="/app.js"></script>
+<script type="module" src="/dualrun.js"></script>
 </body>
 </html>

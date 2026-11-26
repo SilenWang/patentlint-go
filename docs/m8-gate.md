@@ -1,5 +1,24 @@
 # M8 performance gate — proposed, pending user confirmation
 
+> **S5 status (2026-11-26): still unconfirmed.** S5 re-checked SIL-1025, SIL-1029
+> and SIL-1027 (body and every comment thread) for a user-issued M8 number,
+> device profile or network profile. None exists: every mention is the S4
+> proposal below, and the S4 audit explicitly handed "正式 M8 数值" to the user
+> before S5 sign-off. S5 therefore records this table as the **working gate used
+> for release-candidate evidence**, not as an approved product requirement. The
+> release candidate cannot be signed as final until the user picks one of:
+>
+> 1. **accept** the table below as M8 v1 (it has headroom over every measured
+>    value and is enforced by `scripts/e2e-web.mjs`);
+> 2. **replace** it with real numbers plus a device/network profile, after which
+>    `pixi run web:test` must be re-run and the table/constant block updated;
+> 3. **defer**: record that v1.0.0-rc.1 ships under the working gate with this
+>    limitation documented in `docs/release-notes-1.0.0-rc.1.md`.
+>
+> Codes, tests and the PWA package do not depend on which option is chosen; the
+> choice governs the final acceptance statement and the support matrix, not the
+> implementation.
+
 SIL-1029 requires the browser build to "meet the M8 gate or a user-confirmed
 adjusted threshold". No numeric M8 definition exists in SIL-1025, SIL-1029, the
 squad briefs, or the repository; the only reference is the phrase "the real

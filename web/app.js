@@ -770,6 +770,24 @@
       if (env && env.meta) core.lastHeapBytes = (performance.memory && performance.memory.usedJSHeapSize) || core.lastHeapBytes;
       return env;
     },
+    lastReport: () => state.report,
+    // Optional Python reference comparison. Loads /dualrun.js on demand so the
+    // default path keeps zero third-party runtime; see docs/dual-run.md.
+    dualRun: async (options) => {
+      const opts = options || {};
+      const goReport = opts.goReport || state.report;
+      const bytes = opts.bytes || (state.fileBuffer ? state.fileBuffer.slice(0) : null);
+      if (!goReport || !bytes) {
+        return { ok: false, error: { code: "go_report_missing", message: "Analyze a document first." } };
+      }
+      const mod = await import("/dualrun.js");
+      return mod.run(Object.assign({}, opts, {
+        goReport,
+        bytes,
+        filename: opts.filename || (state.file ? state.file.name : ""),
+        jurisdiction: opts.jurisdiction || (state.meta && state.meta.jurisdiction) || state.detectedJurisdiction || "US",
+      }));
+    },
     state: () => ({
       ready: !!core && !!core.build,
       build: core ? core.build : "",

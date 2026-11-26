@@ -198,8 +198,8 @@ more complete than it is.
    longest-prefix resolution, filters, symbol-table flags, per-claim dedup,
    the formal-prefix +5 in the confidence formula, diagnostics, ancestor
    enrichment) and `tw_ante` / `tw_repeat` / `tw_loc` are byte-identical. The
-   locative/verb normalisation mirrors the wheel: `位於` → `位` residual is
-   cut, `基板上` → `基板`, `耦接` and `固定於` stay part of the name, and an
+   locative/verb normalisation strips the display `位` left by `位於`
+   (`基板上` → `基板`), keeps `耦接` and `固定於` as part of the name, and an
    interior predicate (`包含記憶體`) cuts the element before it. Not ported:
    R9 possessive, R32/R52 bridging, R61b/R61c symbol-table DYM and paren
    anchors, R66 predicate tails. Residual direction is extra `verify`
