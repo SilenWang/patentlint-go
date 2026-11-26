@@ -82,6 +82,68 @@ func TestUSFixturesMatchOracle(t *testing.T) {
 	}
 }
 
+// TestEPCFixturesMatchOracle is the S2 acceptance gate for the EPC chain.
+func TestEPCFixturesMatchOracle(t *testing.T) {
+	reg, err := report.LoadRegistry()
+	if err != nil {
+		t.Fatalf("load registry: %v", err)
+	}
+	fixturesDir := filepath.Join("..", "..", "oracle", "fixtures")
+	expectedDir := filepath.Join("..", "..", "oracle", "expected", "fixtures")
+	for _, stem := range []string{"epc_min", "epc_xref"} {
+		stem := stem
+		t.Run(stem, func(t *testing.T) {
+			raw, err := os.ReadFile(filepath.Join(fixturesDir, stem+".docx"))
+			if err != nil {
+				t.Fatalf("read fixture: %v", err)
+			}
+			result, err := RunEPC(raw)
+			if err != nil {
+				t.Fatalf("analyze: %v", err)
+			}
+			rd, err := result.ToReportData(reg)
+			if err != nil {
+				t.Fatalf("report: %v", err)
+			}
+			enc := jsonenc.New()
+			rd.AppendTo(enc)
+			got := append(enc.Bytes(), '\n')
+			want, err := os.ReadFile(filepath.Join(expectedDir, stem+".json"))
+			if err != nil {
+				t.Fatalf("read expectation: %v", err)
+			}
+			if !bytes.Equal(got, want) {
+				t.Fatalf("report differs from the oracle (%d bytes vs %d)\n%s",
+					len(got), len(want), firstDifference(got, want))
+			}
+		})
+	}
+}
+
+// TestEPCDependencyLoopIsContractError pins the epc_cycle outcome.
+func TestEPCDependencyLoopIsContractError(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join("..", "..", "oracle", "fixtures", "epc_cycle.docx"))
+	if err != nil {
+		t.Fatalf("read fixture: %v", err)
+	}
+	result, err := RunEPC(raw)
+	if err != nil {
+		if _, ok := err.(*CycleErrorWrapper); !ok {
+			t.Fatalf("unexpected error type: %T %v", err, err)
+		}
+		return
+	}
+	reg, err := report.LoadRegistry()
+	if err != nil {
+		t.Fatalf("load registry: %v", err)
+	}
+	if _, err := result.ToReportData(reg); err == nil {
+		t.Fatal("expected a claim-cycle contract error, got a report")
+	} else if _, ok := err.(*CycleErrorWrapper); !ok {
+		t.Fatalf("unexpected error type: %T %v", err, err)
+	}
+}
+
 // TestUSDependencyLoopIsContractError pins the us_cycle outcome: the oracle
 // raises RecursionError inside _build_claim_trees, frozen as a contract error.
 func TestUSDependencyLoopIsContractError(t *testing.T) {

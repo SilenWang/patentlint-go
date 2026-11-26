@@ -727,6 +727,31 @@ func CheckAntecedentBasis(claims []patent.Claim) []*contract.OrderedMap {
 				}
 			}
 
+			// Wave AI: an introduction whose capture ran into its own reduced
+			// relative clause still gives basis to the bare element.
+			if !hasBasis {
+				owners := participleClosedIntros(term, intros)
+				if len(owners) > 0 && ownersHaveBasis(owners, introsByTerm, claim.ID, patternAOffsets, nonPatternA, m.Start()) {
+					hasBasis = true
+				}
+			}
+			// Wave S: `<frame> of <term>` recital, on the same introduced frame.
+			basisTexts := []string{}
+			for _, ancestor := range chain[1:] {
+				basisTexts = append(basisTexts, pystr.Lower(ancestor.Text))
+			}
+			basisTexts = append(basisTexts, string(runes[:m.Start()]))
+			if !hasBasis && ofFrameHasBasis(term, string(runes[:m.Start()]), basisTexts) {
+				hasBasis = true
+			}
+			// R26: a referential participle names the element its chain acts on.
+			if !hasBasis {
+				if rest := referentialParticipleRest(term, basisTexts); rest != "" {
+					if headHasBasis(rest, intros, introsByTerm, claim.ID, claim.Text, chain, m.Start(), patternAOffsets, nonPatternA) {
+						hasBasis = true
+					}
+				}
+			}
 			if !hasBasis && bareNounIntroduction(claim.Text, chain, term, m.Start()) {
 				hasBasis = true
 			}
@@ -1126,6 +1151,78 @@ func freshBareHeadMention(head, claimText string, chain []patent.Claim, refOffse
 	}
 	for _, anc := range chain[1:] {
 		if hasArticleLessMention(anc.Text, h, -1, false) {
+			return true
+		}
+	}
+	return false
+}
+
+// --- additive basis tiers (only ever silence a finding) ---------------------
+
+var (
+	participleCloseRe     = rx.MustCompile(`^([a-z]{3,}ed|set|held|sent|kept|built|put|formed)(?:\s+(?:apart|away|together|out|off|back|up|down))?$`)
+	ofFrameBeforeRef      = rx.MustCompile(`\bthe\s+((?:[a-z-]+\s+){0,2}[a-z-]+)\s+of\s+$`)
+	referentialParticiple = map[string]bool{
+		"identified": true, "selected": true, "determined": true, "detected": true,
+		"obtained": true, "received": true, "retrieved": true, "acquired": true,
+		"calculated": true, "computed": true, "estimated": true, "extracted": true,
+	}
+)
+
+// participleClosedIntros lists intros that are term plus only a participle.
+func participleClosedIntros(term string, intros []string) []string {
+	t := pystr.Lower(term)
+	out := []string{}
+	for _, intro := range intros {
+		il := pystr.Lower(intro)
+		if !strings.HasPrefix(il, t+" ") {
+			continue
+		}
+		rest := il[len(t)+1:]
+		m := participleCloseRe.Search(rest)
+		if m == nil || m.Start() != 0 || m.End() != len([]rune(rest)) {
+			continue
+		}
+		if edNotParticiple[m.Group(1)] {
+			continue
+		}
+		out = append(out, intro)
+	}
+	return out
+}
+
+// referentialParticipleRest returns the element a referential participle names,
+// when the chain performs the act on it.
+func referentialParticipleRest(term string, texts []string) string {
+	words := pystr.Fields(term)
+	if len(words) < 2 || !referentialParticiple[words[0]] {
+		return ""
+	}
+	rest := strings.Join(words[1:], " ")
+	stem := stemEnglish(words[0])
+	act := rx.MustCompile(`\b([a-z]+)\s+(?:(?:a|an|the|said|one or more|at least one)\s+)?` +
+		regexpQuote(rest) + `\b`)
+	for _, text := range texts {
+		for _, m := range act.FindAll(text) {
+			if m.Group(1) != words[0] && stemEnglish(m.Group(1)) == stem {
+				return rest
+			}
+		}
+	}
+	return ""
+}
+
+// ofFrameHasBasis reports `the <frame> of the <term>` repeating an introduced
+// `a <frame> of <term>`.
+func ofFrameHasBasis(term, preceding string, texts []string) bool {
+	m := ofFrameBeforeRef.Search(preceding)
+	if m == nil {
+		return false
+	}
+	frame := m.Group(1)
+	intro := rx.MustCompile(`\b(?:a|an)\s+` + regexpQuote(frame) + `\s+of\s+` + regexpQuote(term) + `\b`)
+	for _, text := range texts {
+		if intro.Match(text) {
 			return true
 		}
 	}

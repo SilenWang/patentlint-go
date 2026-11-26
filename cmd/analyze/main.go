@@ -46,8 +46,10 @@ func main() {
 	switch strings.ToUpper(jur) {
 	case "US":
 		result, err = pipeline.RunUS(raw)
-	case "EPC", "CN", "TW":
-		fmt.Fprintf(os.Stderr, "jurisdiction %s is not implemented in this stage (S2 covers US; S3 covers CN/TW)\n", jur)
+	case "EPC":
+		result, err = pipeline.RunEPC(raw)
+	case "CN", "TW":
+		fmt.Fprintf(os.Stderr, "jurisdiction %s is not implemented in this stage (S3 covers CN/TW)\n", jur)
 		os.Exit(4)
 	default:
 		fmt.Fprintf(os.Stderr, "unknown jurisdiction %q\n", jur)

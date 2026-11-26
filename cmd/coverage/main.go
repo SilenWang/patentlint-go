@@ -39,6 +39,95 @@ type baseline struct {
 	RegistryCount int      `json:"registry_count"`
 	Emitted       []string `json:"emitted"`
 	Source        string   `json:"source"`
+	Expected      struct {
+		LiveCount         int      `json:"live_count"`
+		DeadCount         int      `json:"dead_count"`
+		UnregisteredCount int      `json:"unregistered_count"`
+		Dead              []string `json:"dead"`
+		Unregistered      []string `json:"unregistered"`
+	} `json:"expected"`
+}
+
+// statusSuffixes are the plain status words the oracle emits as the last key
+// segment. A family that emits through any OTHER segment (`...orphanedBrief
+// .amend`) is "sub-topic emitted" and its generic entries count as live.
+var statusSuffixes = map[string]bool{"pass": true, "verify": true, "amend": true}
+
+// classifyOracle returns (live, dead, unregistered) for the oracle emit sites,
+// using the same emission-family rule as tools/coverage_python.py: a registered
+// key is live when an emitted key is the same key, extends it with a status
+// suffix, or its family emits through SUB-TOPIC keys.
+func classifyOracle(reg *report.Registry, emitted []string) (live, dead, unregistered []string) {
+	emittedSet := map[string]bool{}
+	for _, k := range emitted {
+		emittedSet[k] = true
+	}
+	live, dead, unregistered = []string{}, []string{}, []string{}
+	for _, key := range sortedKeys(reg) {
+		parent := key
+		if idx := strings.LastIndex(key, "."); idx >= 0 {
+			parent = key[:idx]
+		}
+		if emittedSet[key] || anyHasPrefix(emitted, key+".") || familyEmitsSubtopic(emitted, parent) {
+			live = append(live, key)
+			continue
+		}
+		dead = append(dead, key)
+	}
+	for _, k := range emitted {
+		if _, ok := reg.Lookup(k); !ok {
+			unregistered = append(unregistered, k)
+		}
+	}
+	sort.Strings(dead)
+	sort.Strings(unregistered)
+	unregistered = dedupe(unregistered)
+	return live, dead, unregistered
+}
+
+func anyHasPrefix(values []string, prefix string) bool {
+	for _, v := range values {
+		if strings.HasPrefix(v, prefix) {
+			return true
+		}
+	}
+	return false
+}
+
+// familyEmitsSubtopic reports whether the family `parent.` emits through a
+// segment that is not a plain status word (e.g. `...orphanedBrief.amend`).
+func familyEmitsSubtopic(emitted []string, parent string) bool {
+	prefix := parent + "."
+	for _, key := range emitted {
+		if !strings.HasPrefix(key, prefix) {
+			continue
+		}
+		rest := key[len(prefix):]
+		head := rest
+		if idx := strings.Index(rest, "."); idx >= 0 {
+			head = rest[:idx]
+		}
+		if !statusSuffixes[head] {
+			return true
+		}
+	}
+	return false
+}
+
+func sortedKeys(reg *report.Registry) []string {
+	out := make([]string, 0, len(reg.Entries))
+	for k := range reg.Entries {
+		out = append(out, k)
+	}
+	sort.Strings(out)
+	return out
+}
+
+// parseBaseline decodes the committed oracle emission-site baseline.
+func parseBaseline(raw []byte) (baseline, error) {
+	var b baseline
+	err := json.Unmarshal(raw, &b)
+	return b, err
 }
 
 func main() {
@@ -70,7 +159,7 @@ func main() {
 	pyLive := []string{}
 	pyDead, pyUnregistered := []string{}, []string{}
 	if len(pyEmitted) > 0 {
-		pyLive, pyDead, pyUnregistered = split(reg, pyEmitted)
+		pyLive, pyDead, pyUnregistered = classifyOracle(reg, pyEmitted)
 	}
 
 	out := map[string]any{
@@ -102,7 +191,7 @@ func main() {
 	}
 
 	fmt.Printf("registry: %d keys\n", reg.Count)
-	fmt.Printf("Go implementation: %d emitted (%d live, %d dead, %d unregistered)\n",
+	fmt.Printf("Go implementation: %d emitted (%d live, %d registered-not-yet-ported, %d unregistered)\n",
 		len(goEmitted), len(live), len(dead), len(unregistered))
 	if len(unregistered) > 0 {
 		fmt.Println("  unregistered (emitted but not in the registry):")
@@ -110,15 +199,23 @@ func main() {
 			fmt.Println("   -", k)
 		}
 	}
-	if len(dead) > 0 {
-		fmt.Println("  dead (registered, never emitted):")
-		for _, k := range dead {
-			fmt.Println("   -", k)
-		}
-	}
 	if len(pyEmitted) > 0 {
 		fmt.Printf("oracle baseline: %d emitted (%d live, %d dead, %d unregistered)\n",
 			len(pyEmitted), len(pyLive), len(pyDead), len(pyUnregistered))
+		fmt.Printf("  dead (%d):\n", len(pyDead))
+		for _, k := range pyDead {
+			fmt.Println("   -", k)
+		}
+		fmt.Printf("  unregistered (%d):\n", len(pyUnregistered))
+		for _, k := range pyUnregistered {
+			fmt.Println("   -", k)
+		}
+		if len(pyLive) != 341 || len(pyDead) != 5 || len(pyUnregistered) != 4 {
+			fmt.Fprintf(os.Stderr,
+				"COVERAGE GATE FAILED: got %d live / %d dead / %d unregistered, want 341 / 5 / 4\n",
+				len(pyLive), len(pyDead), len(pyUnregistered))
+			os.Exit(1)
+		}
 		missing := notPorted(reg, live, pyLive)
 		fmt.Printf("registered keys the oracle emits but the Go core does not (yet): %d\n", len(missing))
 		for _, k := range missing {
@@ -126,6 +223,7 @@ func main() {
 		}
 	} else {
 		fmt.Println("oracle baseline: testdata/coverage/python_emit_sites.json missing")
+		os.Exit(1)
 	}
 }
 

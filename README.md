@@ -2,10 +2,10 @@
 
 PatentLint's analysis core, rewritten in Go and compiled to WebAssembly.
 S1 froze the Python oracle, the Pixi workspace and the contract/compatibility
-layers. **S2 adds the US analysis chain**: a DOCX reader, the text/parse layer
-and every US rule, reproducing the frozen reports byte for byte
-(`pixi run analyze:diff`). The EPC chain is the remaining S2 work — see
-`docs/s2-status.md` for the exact boundary.
+layers. **S2 adds the US and EPC analysis chains**: a DOCX reader, the
+text/parse layer and every rule for both jurisdictions, reproducing the frozen
+reports byte for byte (`pixi run analyze:diff` → 12/12). See
+`docs/s2-status.md` for the evidence and the remaining precision layers.
 
 ## Status
 
@@ -19,7 +19,8 @@ and every US rule, reproducing the frozen reports byte for byte
 | `docxgo/v2` runtime WASM spike | done | `pixi run wasm:build`, `internal/docxspike` |
 | DOCX reader (numbering, headers, revisions, ZIP/XML limits) | done (S2) | `internal/docx`, `TestParagraphParity` |
 | US chain: sections, claims, spec, §112 walkers, rubric, report | done (S2) | `pixi run analyze:diff` — 8/8 reports byte-identical + the frozen cycle error |
-| EPC chain (G1–G7) | pending | `docs/s2-status.md` |
+| EPC chain (G1–G7) | done (S2) | `pixi run analyze:diff` — `epc_min` / `epc_xref` byte-identical, `epc_cycle` frozen contract error |
+| Check-emission coverage 341 live / 5 dead / 4 unregistered | done (S2) | `pixi run coverage`, gate in `cmd/coverage/main_test.go` |
 
 ## Quick start
 

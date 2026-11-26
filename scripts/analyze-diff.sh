@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# S2 acceptance: re-analyse every US fixture and compare byte for byte with the
-# frozen oracle. Dependency-loop fixtures must fail with the contract error.
+# S2 acceptance: re-analyse every US and EPC fixture and compare byte for byte
+# with the frozen oracle. Dependency-loop fixtures must fail with the contract
+# error. CN/TW belong to S3.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -12,7 +13,7 @@ fail=0
 for fixture in oracle/fixtures/*.docx; do
   name=$(basename "$fixture" .docx)
   case "$name" in
-    cn_*|tw_*|epc_*) continue ;;
+    cn_*|tw_*) continue ;;
   esac
   if [[ "$name" == *_cycle ]]; then
     if go run ./cmd/analyze "$fixture" >"$tmp/$name.out" 2>"$tmp/$name.err"; then

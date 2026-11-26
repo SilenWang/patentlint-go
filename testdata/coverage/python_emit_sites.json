@@ -1,5 +1,5 @@
 {
- "source": "patentlint 1.0.0 message_key kwargs (AST)",
+ "source": "patentlint 1.0.0 emission sites (AST)",
  "registry_count": 346,
  "emitted": [
   "check.abstract.impliedPhrases.amend",
@@ -183,7 +183,12 @@
   "check.epc.drawings.singleFigureLabel.verify",
   "check.epc.spec.claimReferenceInSpec.amend",
   "check.epc.spec.claimReferenceInSpec.pass",
+  "check.epc.spec.figureRefConsistency.orphanedBrief.amend",
+  "check.epc.spec.figureRefConsistency.orphanedDetailed.amend",
   "check.epc.spec.figureRefConsistency.pass",
+  "check.epc.spec.numeralConsistency.amend",
+  "check.epc.spec.numeralConsistency.pass",
+  "check.epc.spec.numeralConsistency.verify",
   "check.epc.spec.paragraphEnding.pass",
   "check.epc.spec.paragraphEnding.verify",
   "check.epc.spec.paragraphNumbering.pass",
@@ -338,5 +343,23 @@
   "claims.punctuationPass",
   "claims.specialFormatsPass",
   "claims.whereinComma"
- ]
+ ],
+ "expected": {
+  "live_count": 341,
+  "dead_count": 5,
+  "unregistered_count": 4,
+  "dead": [
+   "check.cn.claims.connectionRelationships.pass",
+   "check.cn.claims.connectionRelationships.verify",
+   "check.tw.claims.connectionRelationships.pass",
+   "check.tw.claims.connectionRelationships.verify",
+   "check.tw.spec.symbolTablePresence.amend"
+  ],
+  "unregistered": [
+   "check.cn.claims.subjectConsistencyParseUnclear.verify",
+   "check.epc.spec.figureRefConsistency.orphanedBrief.amend",
+   "check.epc.spec.figureRefConsistency.orphanedDetailed.amend",
+   "check.tw.claims.subjectConsistencyParseUnclear.verify"
+  ]
+ }
 }

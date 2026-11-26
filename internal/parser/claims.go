@@ -316,3 +316,19 @@ func containsInt(xs []int, v int) bool {
 }
 
 func itoaInt(n int) string { return strconv.Itoa(n) }
+
+// FindIndefiniteWording returns the distinct matched indefinite-wording tokens
+// in text, sorted. The EPC engine reuses the US § 2173.05(b)/(d) pattern this
+// way so the US and EPC violation lists cannot drift apart.
+func FindIndefiniteWording(text string) []string {
+	seen := map[string]bool{}
+	for _, m := range indefiniteWordingClaim.FindAll(text) {
+		seen[m.Text()] = true
+	}
+	out := make([]string, 0, len(seen))
+	for tok := range seen {
+		out = append(out, tok)
+	}
+	sort.Strings(out)
+	return out
+}
