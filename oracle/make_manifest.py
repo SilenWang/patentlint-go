@@ -55,7 +55,12 @@ def main() -> int:
         raise SystemExit(f"manifest requires the oracle environment: {exc}")
 
     fixtures = []
-    for docx_path in sorted((ORACLE / "fixtures").glob("*.docx")):
+    fixture_paths = sorted(
+        list((ORACLE / "fixtures").glob("*.docx"))
+        + list((ORACLE / "fixtures").glob("*.xml"))
+        + list((ORACLE / "fixtures").glob("*.zip"))
+    )
+    for docx_path in fixture_paths:
         fixtures.append({
             "name": docx_path.name,
             "sha256": sha256(docx_path),

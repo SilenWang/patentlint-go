@@ -1,0 +1,4061 @@
+{
+ "fixtures": [
+  {
+   "fixture": "cn_cycle.docx",
+   "jurisdiction": "CN",
+   "loader": {
+    "sections": [
+     {
+      "header_text": "",
+      "paragraphs": [
+       "说明书",
+       "发明名称：一种专利草稿检查系统",
+       "技术领域",
+       "本发明涉及一种专利草稿检查系统。",
+       "背景技术",
+       "现有专利草稿容易出现错误。",
+       "发明内容",
+       "本发明提供一种专利草稿检查系统，包括处理器与存储器。",
+       "附图说明",
+       "图1为系统框图。",
+       "具体实施方式",
+       "如图1所示，系统10包括处理器20与存储器30。",
+       "权利要求书",
+       "1. 一种专利草稿检查系统，其特征在于，包括：处理器；以及存储器。",
+       "2. 如权利要求3所述的系统，其特征在于，所述处理器分析权利要求树。",
+       "3. 如权利要求2所述的系统，其特征在于，所述存储器存储评分规则。",
+       "说明书摘要",
+       "本发明公开一种专利草稿检查系统，用于检查专利草稿的缺陷。"
+      ],
+      "numpr_flags": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "has_tracked_changes": false
+   },
+   "detection": {
+    "likely_patent": true,
+    "reason": "patent_detected"
+   },
+   "document": {
+    "patent_type": "INVENTION",
+    "title": "发明名称：一种专利草稿检查系统",
+    "technical_field": [
+     "本发明涉及一种专利草稿检查系统。"
+    ],
+    "background": [
+     "现有专利草稿容易出现错误。"
+    ],
+    "summary": [
+     "本发明提供一种专利草稿检查系统，包括处理器与存储器。"
+    ],
+    "drawings_description": [
+     "图1为系统框图。"
+    ],
+    "detailed_description": [
+     "如图1所示，系统10包括处理器20与存储器30。"
+    ],
+    "claims": [
+     {
+      "id": 1,
+      "text": "1. 一种专利草稿检查系统，其特征在于，包括：处理器；以及存储器。",
+      "independent": true,
+      "multiple_dependent": false,
+      "method_claim": false,
+      "dependencies": [],
+      "quoted_references": []
+     },
+     {
+      "id": 2,
+      "text": "2. 如权利要求3所述的系统，其特征在于，所述处理器分析权利要求树。",
+      "independent": false,
+      "multiple_dependent": false,
+      "method_claim": false,
+      "dependencies": [
+       3
+      ],
+      "quoted_references": [
+       3
+      ]
+     },
+     {
+      "id": 3,
+      "text": "3. 如权利要求2所述的系统，其特征在于，所述存储器存储评分规则。",
+      "independent": false,
+      "multiple_dependent": false,
+      "method_claim": false,
+      "dependencies": [
+       2
+      ],
+      "quoted_references": [
+       2
+      ]
+     }
+    ],
+    "abstract_text": "本发明公开一种专利草稿检查系统，用于检查专利草稿的缺陷。",
+    "abstract_char_count": 28,
+    "paragraph_numbers": [],
+    "figure_count": 1,
+    "figure_refs": [
+     "图1",
+     "图1"
+    ],
+    "has_paragraph_numbering": false,
+    "input_format": "docx",
+    "has_doc_page_fallback": false,
+    "section_source_strategies": {
+     "claims": "body_anchor",
+     "specification": "body_anchor",
+     "abstract": "body_anchor"
+    },
+    "section_order": [
+     "technical_field",
+     "background",
+     "summary",
+     "drawings_description",
+     "detailed_description"
+    ]
+   },
+   "checks": {
+    "specification": {
+     "required_sections": [
+      {
+       "status": "pass",
+       "message": "All required sections are present.",
+       "message_key": "check.cn.spec.requiredSections.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法 §26 第1款、专利法实施细则 §20",
+       "diagnostics": null
+      }
+     ],
+     "section_ordering": [
+      {
+       "status": "pass",
+       "message": "Specification sections are in the correct order.",
+       "message_key": "check.cn.spec.sectionOrdering.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法实施细则 §20",
+       "diagnostics": null
+      }
+     ],
+     "paragraph_numbering": [
+      {
+       "status": "pass",
+       "message": "Paragraph numbering is correct.",
+       "message_key": "check.cn.spec.paragraphNumbering.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "paragraph_ending": [
+      {
+       "status": "pass",
+       "message": "All paragraphs have valid ending punctuation.",
+       "message_key": "check.cn.spec.paragraphEnding.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "figure_ref_consistency": [
+      {
+       "status": "pass",
+       "message": "Figure references are consistent across sections.",
+       "message_key": "check.cn.spec.figureRefConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "numeral_consistency": [
+      {
+       "status": "pass",
+       "message": "附图标记与所指代构件名称一致。",
+       "message_key": "check.cn.spec.numeralConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法实施细则 §21 第2款",
+       "diagnostics": null
+      }
+     ],
+     "patent_type_terminology": [
+      {
+       "status": "pass",
+       "message": "Patent type terminology is consistent.",
+       "message_key": "check.cn.spec.patentTypeTerminology.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "title": [
+      {
+       "status": "pass",
+       "message": "Title is acceptable.",
+       "message_key": "check.cn.spec.title.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第一部分第一章",
+       "diagnostics": null
+      }
+     ],
+     "claim_reference": [
+      {
+       "status": "pass",
+       "message": "No claim references found in specification.",
+       "message_key": "check.cn.spec.claimReference.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法实施细则 §20",
+       "diagnostics": null
+      }
+     ]
+    },
+    "claims": {
+     "sequential": [
+      {
+       "status": "pass",
+       "message": "Claim numbers are sequential.",
+       "message_key": "check.cn.claims.sequential.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "dependency_format": [
+      {
+       "status": "pass",
+       "message": "All dependent claims use proper dependency format.",
+       "message_key": "check.cn.claims.dependencyFormat.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法实施细则 §25",
+       "diagnostics": null
+      }
+     ],
+     "independent_preamble": [
+      {
+       "status": "pass",
+       "message": "All independent claims open with 「一种」.",
+       "message_key": "check.cn.claims.independentPreamble.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章 §3.1.1 (canonical example form)",
+       "diagnostics": null
+      }
+     ],
+     "self_dependent": [
+      {
+       "status": "pass",
+       "message": "No self-dependent claims.",
+       "message_key": "check.cn.claims.selfDependent.pass",
+       "details": null,
+       "details_key": "details.cn.pass.selfDependent",
+       "details_params": null,
+       "reference": "专利法实施细则 §25",
+       "diagnostics": null
+      }
+     ],
+     "forward_dependency": [
+      {
+       "status": "amend",
+       "message": "Forward-referencing claims found: 2.",
+       "message_key": "check.cn.claims.forwardDependency.amend",
+       "details": "2",
+       "details_key": "details.cn.forwardDependency",
+       "details_params": {
+        "claims": [
+         2
+        ]
+       },
+       "reference": "专利法实施细则 §25",
+       "diagnostics": {
+        "flagged_count": 1,
+        "total_claims": 3,
+        "flagged_claim_id": 2,
+        "findings": [
+         {
+          "claim_id": 2,
+          "preamble": "2. 如权利要求3所述的系统，其特征在于，所述处理器分析权利要求树。"
+         }
+        ]
+       }
+      }
+     ],
+     "single_sentence": [
+      {
+       "status": "pass",
+       "message": "All claims are single sentences ending with 。.",
+       "message_key": "check.cn.claims.singleSentence.pass",
+       "details": null,
+       "details_key": "details.cn.pass.singleSentence",
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章",
+       "diagnostics": null
+      }
+     ],
+     "ref_numeral_parens": [
+      {
+       "status": "pass",
+       "message": "All reference numerals in claims are parenthesized.",
+       "message_key": "check.cn.claims.refNumeralParens.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "subject_consistency": [
+      {
+       "status": "pass",
+       "message": "Dependent claim subject matter is consistent.",
+       "message_key": "check.cn.claims.subjectConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章",
+       "diagnostics": null
+      }
+     ],
+     "transition_phrase": [
+      {
+       "status": "pass",
+       "message": "All independent claims contain a transition phrase.",
+       "message_key": "check.cn.claims.transitionPhrase.pass",
+       "details": null,
+       "details_key": "details.cn.pass.transitionPhrase",
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "dependent_ordering": [
+      {
+       "status": "pass",
+       "message": "Dependent claim ordering is correct.",
+       "message_key": "check.cn.claims.dependentOrdering.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章",
+       "diagnostics": null
+      }
+     ],
+     "tw_terminology": [
+      {
+       "status": "pass",
+       "message": "No Taiwan-specific terminology found.",
+       "message_key": "check.cn.claims.twTerminology.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "",
+       "diagnostics": null
+      }
+     ],
+     "spec_reference": [
+      {
+       "status": "pass",
+       "message": "No claims reference the specification or drawings.",
+       "message_key": "check.cn.claims.specReference.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章",
+       "diagnostics": null
+      }
+     ],
+     "multi_multi_dep": [
+      {
+       "status": "pass",
+       "message": "No chained multiple dependencies.",
+       "message_key": "check.cn.claims.multiMultiDep.pass",
+       "details": null,
+       "details_key": "details.cn.pass.multiMultiDep",
+       "details_params": null,
+       "reference": "专利法实施细则 §25",
+       "diagnostics": null
+      }
+     ],
+     "connection_relationships": [
+      {
+       "status": "verify",
+       "message": "Independent claim 1 lists 处理器, 存储器 without a structural connection verb.",
+       "message_key": "check.cn.claims.connectionRelationships.verify",
+       "details": null,
+       "details_key": "details.cn.connectionRelationships",
+       "details_params": {
+        "claim_id": 1,
+        "component_count": 2,
+        "sample_components": [
+         "处理器",
+         "存储器"
+        ],
+        "sample_names": [
+         "处理器",
+         "存储器"
+        ]
+       },
+       "reference": "审查指南 第二部分 第二章 §3.2.1",
+       "diagnostics": {
+        "flagged_count": 1,
+        "total_claims": 3,
+        "findings": [
+         {
+          "claim_id": 1,
+          "component_count": 2,
+          "sample_count": 2,
+          "sample_names": [
+           "处理器",
+           "存储器"
+          ],
+          "sample_name_charlens": [
+           3,
+           3
+          ],
+          "claim_text_charlen": 33
+         }
+        ]
+       }
+      }
+     ],
+     "excess_claims": [
+      {
+       "status": "pass",
+       "message": "未检测到 CNIPA 超项费触发条件（权利要求总数 3 项，实施细则 §93 免费阈值为 10 项以内）。",
+       "message_key": "check.cn.claims.excessClaims.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法实施细则 §93; CNIPA 收费办法",
+       "diagnostics": {
+        "total_count": 3
+       }
+      }
+     ],
+     "indefinite_wording": [
+      {
+       "status": "pass",
+       "message": "未检测到不确定或例示性用语。",
+       "message_key": "check.cn.claims.indefiniteWording.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章 §3.2.2",
+       "diagnostics": null
+      }
+     ],
+     "omnibus": [
+      {
+       "status": "pass",
+       "message": "No omnibus claims found.",
+       "message_key": "check.cn.claims.omnibus.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章 §3.3",
+       "diagnostics": null
+      }
+     ],
+     "markush_open_transition": [
+      {
+       "status": "pass",
+       "message": "Markush groups use closed transition 组成的.",
+       "message_key": "check.cn.claims.markushOpenTransition.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第十章 §9.3",
+       "diagnostics": null
+      }
+     ],
+     "crm_non_transitory": [
+      {
+       "status": "pass",
+       "message": "No CRM claims missing 非暂态.",
+       "message_key": "check.cn.claims.crmNonTransitory.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法 §25",
+       "diagnostics": null
+      }
+     ],
+     "antecedent_basis": []
+    },
+    "abstract": {
+     "char_count": [
+      {
+       "status": "pass",
+       "message": "Abstract has 28 characters (within 300 limit).",
+       "message_key": "check.cn.abstract.charCount.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": {
+        "count": "28"
+       },
+       "reference": "专利法实施细则 §26",
+       "diagnostics": null
+      }
+     ],
+     "title_match": [
+      {
+       "status": "verify",
+       "message": "Title does not appear in the abstract.",
+       "message_key": "check.cn.abstract.titleMatch.verify",
+       "details": null,
+       "details_key": "details.cn.abstractTitleMatch",
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": {
+        "title_charlen": 15,
+        "abstract_charlen": 28,
+        "compound_halves": 1,
+        "title_first_30": "发明名称：一种专利草稿检查系统",
+        "abstract_first_30": "本发明公开一种专利草稿检查系统，用于检查专利草稿的缺陷。",
+        "halves_charlens": [
+         15
+        ]
+       }
+      }
+     ],
+     "commercial_language": [
+      {
+       "status": "pass",
+       "message": "No commercial language found in abstract.",
+       "message_key": "check.cn.abstract.commercialLanguage.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法实施细则 §26",
+       "diagnostics": null
+      }
+     ]
+    },
+    "drawings": {
+     "figure_count": [
+      {
+       "status": "pass",
+       "message": "1 figure(s) found.",
+       "message_key": "check.cn.drawings.figureCount.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": {
+        "count": "1"
+       },
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "prior_art": [
+      {
+       "status": "pass",
+       "message": "No prior-art references found in 附图说明.",
+       "message_key": "check.cn.drawings.priorArt.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第一部分第一章 §4.2",
+       "diagnostics": null
+      }
+     ],
+     "figures_sequential": [
+      {
+       "status": "pass",
+       "message": "Figures 1-1 are numbered sequentially.",
+       "message_key": "check.cn.drawings.figuresSequential.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": {
+        "found_max": "1"
+       },
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ]
+    }
+   },
+   "spec_support_terms": [
+    {
+     "claim_number": 3,
+     "phrase": "评分规则",
+     "tiers_checked": [
+      "normalized_exact",
+      "raw_exact",
+      "char_window",
+      "numeral_stripped"
+     ],
+     "cross_ref": null
+    }
+   ],
+   "antecedent_issues": []
+  },
+  {
+   "fixture": "cn_ok.docx",
+   "jurisdiction": "CN",
+   "loader": {
+    "sections": [
+     {
+      "header_text": "",
+      "paragraphs": [
+       "说明书",
+       "发明名称：一种专利草稿检查系统",
+       "技术领域",
+       "本发明涉及一种专利草稿检查系统。",
+       "背景技术",
+       "现有专利草稿容易出现错误。",
+       "发明内容",
+       "本发明提供一种专利草稿检查系统，包括处理器与存储器。",
+       "附图说明",
+       "图1为系统框图。",
+       "具体实施方式",
+       "如图1所示，系统10包括处理器20与存储器30。",
+       "权利要求书",
+       "1. 一种专利草稿检查系统，其特征在于，包括：处理器；以及存储器。",
+       "2. 如权利要求1所述的系统，其特征在于，所述处理器分析权利要求树。",
+       "说明书摘要",
+       "本发明公开一种专利草稿检查系统，用于检查专利草稿的缺陷。"
+      ],
+      "numpr_flags": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "has_tracked_changes": false
+   },
+   "detection": {
+    "likely_patent": true,
+    "reason": "patent_detected"
+   },
+   "document": {
+    "patent_type": "INVENTION",
+    "title": "发明名称：一种专利草稿检查系统",
+    "technical_field": [
+     "本发明涉及一种专利草稿检查系统。"
+    ],
+    "background": [
+     "现有专利草稿容易出现错误。"
+    ],
+    "summary": [
+     "本发明提供一种专利草稿检查系统，包括处理器与存储器。"
+    ],
+    "drawings_description": [
+     "图1为系统框图。"
+    ],
+    "detailed_description": [
+     "如图1所示，系统10包括处理器20与存储器30。"
+    ],
+    "claims": [
+     {
+      "id": 1,
+      "text": "1. 一种专利草稿检查系统，其特征在于，包括：处理器；以及存储器。",
+      "independent": true,
+      "multiple_dependent": false,
+      "method_claim": false,
+      "dependencies": [],
+      "quoted_references": []
+     },
+     {
+      "id": 2,
+      "text": "2. 如权利要求1所述的系统，其特征在于，所述处理器分析权利要求树。",
+      "independent": false,
+      "multiple_dependent": false,
+      "method_claim": false,
+      "dependencies": [
+       1
+      ],
+      "quoted_references": [
+       1
+      ]
+     }
+    ],
+    "abstract_text": "本发明公开一种专利草稿检查系统，用于检查专利草稿的缺陷。",
+    "abstract_char_count": 28,
+    "paragraph_numbers": [],
+    "figure_count": 1,
+    "figure_refs": [
+     "图1",
+     "图1"
+    ],
+    "has_paragraph_numbering": false,
+    "input_format": "docx",
+    "has_doc_page_fallback": false,
+    "section_source_strategies": {
+     "claims": "body_anchor",
+     "specification": "body_anchor",
+     "abstract": "body_anchor"
+    },
+    "section_order": [
+     "technical_field",
+     "background",
+     "summary",
+     "drawings_description",
+     "detailed_description"
+    ]
+   },
+   "checks": {
+    "specification": {
+     "required_sections": [
+      {
+       "status": "pass",
+       "message": "All required sections are present.",
+       "message_key": "check.cn.spec.requiredSections.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法 §26 第1款、专利法实施细则 §20",
+       "diagnostics": null
+      }
+     ],
+     "section_ordering": [
+      {
+       "status": "pass",
+       "message": "Specification sections are in the correct order.",
+       "message_key": "check.cn.spec.sectionOrdering.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法实施细则 §20",
+       "diagnostics": null
+      }
+     ],
+     "paragraph_numbering": [
+      {
+       "status": "pass",
+       "message": "Paragraph numbering is correct.",
+       "message_key": "check.cn.spec.paragraphNumbering.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "paragraph_ending": [
+      {
+       "status": "pass",
+       "message": "All paragraphs have valid ending punctuation.",
+       "message_key": "check.cn.spec.paragraphEnding.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "figure_ref_consistency": [
+      {
+       "status": "pass",
+       "message": "Figure references are consistent across sections.",
+       "message_key": "check.cn.spec.figureRefConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "numeral_consistency": [
+      {
+       "status": "pass",
+       "message": "附图标记与所指代构件名称一致。",
+       "message_key": "check.cn.spec.numeralConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法实施细则 §21 第2款",
+       "diagnostics": null
+      }
+     ],
+     "patent_type_terminology": [
+      {
+       "status": "pass",
+       "message": "Patent type terminology is consistent.",
+       "message_key": "check.cn.spec.patentTypeTerminology.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "title": [
+      {
+       "status": "pass",
+       "message": "Title is acceptable.",
+       "message_key": "check.cn.spec.title.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第一部分第一章",
+       "diagnostics": null
+      }
+     ],
+     "claim_reference": [
+      {
+       "status": "pass",
+       "message": "No claim references found in specification.",
+       "message_key": "check.cn.spec.claimReference.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法实施细则 §20",
+       "diagnostics": null
+      }
+     ]
+    },
+    "claims": {
+     "sequential": [
+      {
+       "status": "pass",
+       "message": "Claim numbers are sequential.",
+       "message_key": "check.cn.claims.sequential.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "dependency_format": [
+      {
+       "status": "pass",
+       "message": "All dependent claims use proper dependency format.",
+       "message_key": "check.cn.claims.dependencyFormat.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法实施细则 §25",
+       "diagnostics": null
+      }
+     ],
+     "independent_preamble": [
+      {
+       "status": "pass",
+       "message": "All independent claims open with 「一种」.",
+       "message_key": "check.cn.claims.independentPreamble.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章 §3.1.1 (canonical example form)",
+       "diagnostics": null
+      }
+     ],
+     "self_dependent": [
+      {
+       "status": "pass",
+       "message": "No self-dependent claims.",
+       "message_key": "check.cn.claims.selfDependent.pass",
+       "details": null,
+       "details_key": "details.cn.pass.selfDependent",
+       "details_params": null,
+       "reference": "专利法实施细则 §25",
+       "diagnostics": null
+      }
+     ],
+     "forward_dependency": [
+      {
+       "status": "pass",
+       "message": "No forward-referencing dependencies.",
+       "message_key": "check.cn.claims.forwardDependency.pass",
+       "details": null,
+       "details_key": "details.cn.pass.forwardDependency",
+       "details_params": null,
+       "reference": "专利法实施细则 §25",
+       "diagnostics": null
+      }
+     ],
+     "single_sentence": [
+      {
+       "status": "pass",
+       "message": "All claims are single sentences ending with 。.",
+       "message_key": "check.cn.claims.singleSentence.pass",
+       "details": null,
+       "details_key": "details.cn.pass.singleSentence",
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章",
+       "diagnostics": null
+      }
+     ],
+     "ref_numeral_parens": [
+      {
+       "status": "pass",
+       "message": "All reference numerals in claims are parenthesized.",
+       "message_key": "check.cn.claims.refNumeralParens.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "subject_consistency": [
+      {
+       "status": "pass",
+       "message": "Dependent claim subject matter is consistent.",
+       "message_key": "check.cn.claims.subjectConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章",
+       "diagnostics": null
+      }
+     ],
+     "transition_phrase": [
+      {
+       "status": "pass",
+       "message": "All independent claims contain a transition phrase.",
+       "message_key": "check.cn.claims.transitionPhrase.pass",
+       "details": null,
+       "details_key": "details.cn.pass.transitionPhrase",
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "dependent_ordering": [
+      {
+       "status": "pass",
+       "message": "Dependent claim ordering is correct.",
+       "message_key": "check.cn.claims.dependentOrdering.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章",
+       "diagnostics": null
+      }
+     ],
+     "tw_terminology": [
+      {
+       "status": "pass",
+       "message": "No Taiwan-specific terminology found.",
+       "message_key": "check.cn.claims.twTerminology.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "",
+       "diagnostics": null
+      }
+     ],
+     "spec_reference": [
+      {
+       "status": "pass",
+       "message": "No claims reference the specification or drawings.",
+       "message_key": "check.cn.claims.specReference.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章",
+       "diagnostics": null
+      }
+     ],
+     "multi_multi_dep": [
+      {
+       "status": "pass",
+       "message": "No chained multiple dependencies.",
+       "message_key": "check.cn.claims.multiMultiDep.pass",
+       "details": null,
+       "details_key": "details.cn.pass.multiMultiDep",
+       "details_params": null,
+       "reference": "专利法实施细则 §25",
+       "diagnostics": null
+      }
+     ],
+     "connection_relationships": [
+      {
+       "status": "verify",
+       "message": "Independent claim 1 lists 处理器, 存储器 without a structural connection verb.",
+       "message_key": "check.cn.claims.connectionRelationships.verify",
+       "details": null,
+       "details_key": "details.cn.connectionRelationships",
+       "details_params": {
+        "claim_id": 1,
+        "component_count": 2,
+        "sample_components": [
+         "处理器",
+         "存储器"
+        ],
+        "sample_names": [
+         "处理器",
+         "存储器"
+        ]
+       },
+       "reference": "审查指南 第二部分 第二章 §3.2.1",
+       "diagnostics": {
+        "flagged_count": 1,
+        "total_claims": 2,
+        "findings": [
+         {
+          "claim_id": 1,
+          "component_count": 2,
+          "sample_count": 2,
+          "sample_names": [
+           "处理器",
+           "存储器"
+          ],
+          "sample_name_charlens": [
+           3,
+           3
+          ],
+          "claim_text_charlen": 33
+         }
+        ]
+       }
+      }
+     ],
+     "excess_claims": [
+      {
+       "status": "pass",
+       "message": "未检测到 CNIPA 超项费触发条件（权利要求总数 2 项，实施细则 §93 免费阈值为 10 项以内）。",
+       "message_key": "check.cn.claims.excessClaims.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法实施细则 §93; CNIPA 收费办法",
+       "diagnostics": {
+        "total_count": 2
+       }
+      }
+     ],
+     "indefinite_wording": [
+      {
+       "status": "pass",
+       "message": "未检测到不确定或例示性用语。",
+       "message_key": "check.cn.claims.indefiniteWording.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章 §3.2.2",
+       "diagnostics": null
+      }
+     ],
+     "omnibus": [
+      {
+       "status": "pass",
+       "message": "No omnibus claims found.",
+       "message_key": "check.cn.claims.omnibus.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章 §3.3",
+       "diagnostics": null
+      }
+     ],
+     "markush_open_transition": [
+      {
+       "status": "pass",
+       "message": "Markush groups use closed transition 组成的.",
+       "message_key": "check.cn.claims.markushOpenTransition.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第十章 §9.3",
+       "diagnostics": null
+      }
+     ],
+     "crm_non_transitory": [
+      {
+       "status": "pass",
+       "message": "No CRM claims missing 非暂态.",
+       "message_key": "check.cn.claims.crmNonTransitory.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法 §25",
+       "diagnostics": null
+      }
+     ],
+     "antecedent_basis": []
+    },
+    "abstract": {
+     "char_count": [
+      {
+       "status": "pass",
+       "message": "Abstract has 28 characters (within 300 limit).",
+       "message_key": "check.cn.abstract.charCount.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": {
+        "count": "28"
+       },
+       "reference": "专利法实施细则 §26",
+       "diagnostics": null
+      }
+     ],
+     "title_match": [
+      {
+       "status": "verify",
+       "message": "Title does not appear in the abstract.",
+       "message_key": "check.cn.abstract.titleMatch.verify",
+       "details": null,
+       "details_key": "details.cn.abstractTitleMatch",
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": {
+        "title_charlen": 15,
+        "abstract_charlen": 28,
+        "compound_halves": 1,
+        "title_first_30": "发明名称：一种专利草稿检查系统",
+        "abstract_first_30": "本发明公开一种专利草稿检查系统，用于检查专利草稿的缺陷。",
+        "halves_charlens": [
+         15
+        ]
+       }
+      }
+     ],
+     "commercial_language": [
+      {
+       "status": "pass",
+       "message": "No commercial language found in abstract.",
+       "message_key": "check.cn.abstract.commercialLanguage.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法实施细则 §26",
+       "diagnostics": null
+      }
+     ]
+    },
+    "drawings": {
+     "figure_count": [
+      {
+       "status": "pass",
+       "message": "1 figure(s) found.",
+       "message_key": "check.cn.drawings.figureCount.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": {
+        "count": "1"
+       },
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "prior_art": [
+      {
+       "status": "pass",
+       "message": "No prior-art references found in 附图说明.",
+       "message_key": "check.cn.drawings.priorArt.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第一部分第一章 §4.2",
+       "diagnostics": null
+      }
+     ],
+     "figures_sequential": [
+      {
+       "status": "pass",
+       "message": "Figures 1-1 are numbered sequentially.",
+       "message_key": "check.cn.drawings.figuresSequential.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": {
+        "found_max": "1"
+       },
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ]
+    }
+   },
+   "spec_support_terms": [],
+   "antecedent_issues": []
+  },
+  {
+   "fixture": "cn_unclear.docx",
+   "jurisdiction": "CN",
+   "loader": {
+    "sections": [
+     {
+      "header_text": "",
+      "paragraphs": [
+       "一种专利草稿检查系统",
+       "【技术领域】本发明涉及一种专利草稿检查系统。",
+       "【背景技术】现有专利草稿容易出错。",
+       "【发明内容】本发明提供一种专利草稿检查系统，包含处理器与存储器。",
+       "【附图说明】图1为系统方块图。",
+       "【具体实施方式】如图1所示，系统10包含处理器20与存储器30。",
+       "【权利要求】",
+       "1. 一种专利草稿检查系统，包含：一处理器；以及一存储器。",
+       "2. 如请求项1所述的zzz装置，其中该处理器分析申请专利范围树。",
+       "3. 如请求项2所述的系统，其中该存储器储存评分规则。",
+       "【摘要】一种专利草稿检查系统，用于检查专利草稿的缺失。"
+      ],
+      "numpr_flags": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "has_tracked_changes": false
+   },
+   "detection": {
+    "likely_patent": false,
+    "reason": "content_missing"
+   },
+   "document": {
+    "patent_type": "INVENTION",
+    "title": "",
+    "technical_field": [],
+    "background": [],
+    "summary": [],
+    "drawings_description": [],
+    "detailed_description": [],
+    "claims": [
+     {
+      "id": 1,
+      "text": "1. 一种专利草稿检查系统，包含：一处理器；以及一存储器。",
+      "independent": true,
+      "multiple_dependent": false,
+      "method_claim": false,
+      "dependencies": [],
+      "quoted_references": []
+     },
+     {
+      "id": 2,
+      "text": "2. 如请求项1所述的zzz装置，其中该处理器分析申请专利范围树。",
+      "independent": true,
+      "multiple_dependent": false,
+      "method_claim": false,
+      "dependencies": [],
+      "quoted_references": []
+     },
+     {
+      "id": 3,
+      "text": "3. 如请求项2所述的系统，其中该存储器储存评分规则。",
+      "independent": true,
+      "multiple_dependent": false,
+      "method_claim": false,
+      "dependencies": [],
+      "quoted_references": []
+     }
+    ],
+    "abstract_text": "",
+    "abstract_char_count": 0,
+    "paragraph_numbers": [],
+    "figure_count": 0,
+    "figure_refs": [],
+    "has_paragraph_numbering": false,
+    "input_format": "docx",
+    "has_doc_page_fallback": false,
+    "section_source_strategies": {
+     "claims": "claim_density",
+     "specification": "none",
+     "abstract": "none"
+    },
+    "section_order": []
+   },
+   "checks": {
+    "specification": {
+     "required_sections": [
+      {
+       "status": "amend",
+       "message": "Missing required sections: 摘要, 技术领域, 背景技术, 发明内容, 具体实施方式, 权利要求书",
+       "message_key": "check.cn.spec.requiredSections.amend",
+       "details": "摘要, 技术领域, 背景技术, 发明内容, 具体实施方式, 权利要求书",
+       "details_key": "details.cn.requiredSections",
+       "details_params": {
+        "sections": "摘要, 技术领域, 背景技术, 发明内容, 具体实施方式, 权利要求书",
+        "flagged_phrases": {
+         "items": [
+          {
+           "kind": "section",
+           "token": "摘要"
+          },
+          {
+           "kind": "section",
+           "token": "技术领域"
+          },
+          {
+           "kind": "section",
+           "token": "背景技术"
+          },
+          {
+           "kind": "section",
+           "token": "发明内容"
+          },
+          {
+           "kind": "section",
+           "token": "具体实施方式"
+          },
+          {
+           "kind": "section",
+           "token": "权利要求书"
+          }
+         ]
+        }
+       },
+       "reference": "专利法 §26 第1款、专利法实施细则 §20",
+       "diagnostics": {
+        "missing_count": 6,
+        "first_missing": "摘要",
+        "missing_sections": [
+         "摘要",
+         "技术领域",
+         "背景技术",
+         "发明内容",
+         "具体实施方式",
+         "权利要求书"
+        ],
+        "input_format": "docx",
+        "claims_strategy": "claim_density",
+        "claims_count": 3
+       }
+      }
+     ],
+     "section_ordering": [
+      {
+       "status": "pass",
+       "message": "Specification sections are in the correct order.",
+       "message_key": "check.cn.spec.sectionOrdering.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法实施细则 §20",
+       "diagnostics": null
+      }
+     ],
+     "paragraph_numbering": [
+      {
+       "status": "pass",
+       "message": "Paragraph numbering is correct.",
+       "message_key": "check.cn.spec.paragraphNumbering.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "paragraph_ending": [
+      {
+       "status": "pass",
+       "message": "All paragraphs have valid ending punctuation.",
+       "message_key": "check.cn.spec.paragraphEnding.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "figure_ref_consistency": [
+      {
+       "status": "pass",
+       "message": "No drawings sections to check.",
+       "message_key": "check.cn.spec.figureRefConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "numeral_consistency": [
+      {
+       "status": "pass",
+       "message": "无附图标记一致性问题（说明书为空）。",
+       "message_key": "check.cn.spec.numeralConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法实施细则 §21 第2款",
+       "diagnostics": null
+      }
+     ],
+     "patent_type_terminology": [
+      {
+       "status": "pass",
+       "message": "Patent type terminology is consistent.",
+       "message_key": "check.cn.spec.patentTypeTerminology.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "title": [
+      {
+       "status": "amend",
+       "message": "Title is missing.",
+       "message_key": "check.cn.spec.title.amendMissing",
+       "details": "",
+       "details_key": "details.cn.titleMissing",
+       "details_params": null,
+       "reference": "审查指南 第一部分第一章",
+       "diagnostics": {
+        "reason_code": "missing",
+        "title_charlen": 0,
+        "title_raw_charlen": 0,
+        "title_is_whitespace": false
+       }
+      }
+     ],
+     "claim_reference": [
+      {
+       "status": "pass",
+       "message": "No claim references found in specification.",
+       "message_key": "check.cn.spec.claimReference.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法实施细则 §20",
+       "diagnostics": null
+      }
+     ]
+    },
+    "claims": {
+     "sequential": [
+      {
+       "status": "pass",
+       "message": "Claim numbers are sequential.",
+       "message_key": "check.cn.claims.sequential.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "dependency_format": [
+      {
+       "status": "pass",
+       "message": "No dependent claims to check.",
+       "message_key": "check.cn.claims.dependencyFormat.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法实施细则 §25",
+       "diagnostics": null
+      }
+     ],
+     "independent_preamble": [
+      {
+       "status": "verify",
+       "message": "Independent claim(s) not opening with 「一种」: 2, 3.",
+       "message_key": "check.cn.claims.independentPreamble.verify",
+       "details": "2, 3",
+       "details_key": "details.cn.independentPreamble",
+       "details_params": {
+        "count": 2,
+        "claims": [
+         2,
+         3
+        ]
+       },
+       "reference": "审查指南 第二部分第二章 §3.1.1 (canonical example form)",
+       "diagnostics": {
+        "flagged_count": 2,
+        "total_claims": 3,
+        "flagged_claim_id": 2
+       }
+      }
+     ],
+     "self_dependent": [
+      {
+       "status": "pass",
+       "message": "No self-dependent claims.",
+       "message_key": "check.cn.claims.selfDependent.pass",
+       "details": null,
+       "details_key": "details.cn.pass.selfDependent",
+       "details_params": null,
+       "reference": "专利法实施细则 §25",
+       "diagnostics": null
+      }
+     ],
+     "forward_dependency": [
+      {
+       "status": "pass",
+       "message": "No forward-referencing dependencies.",
+       "message_key": "check.cn.claims.forwardDependency.pass",
+       "details": null,
+       "details_key": "details.cn.pass.forwardDependency",
+       "details_params": null,
+       "reference": "专利法实施细则 §25",
+       "diagnostics": null
+      }
+     ],
+     "single_sentence": [
+      {
+       "status": "pass",
+       "message": "All claims are single sentences ending with 。.",
+       "message_key": "check.cn.claims.singleSentence.pass",
+       "details": null,
+       "details_key": "details.cn.pass.singleSentence",
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章",
+       "diagnostics": null
+      }
+     ],
+     "ref_numeral_parens": [
+      {
+       "status": "pass",
+       "message": "All reference numerals in claims are parenthesized.",
+       "message_key": "check.cn.claims.refNumeralParens.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "subject_consistency": [
+      {
+       "status": "pass",
+       "message": "No dependent claims to check.",
+       "message_key": "check.cn.claims.subjectConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章",
+       "diagnostics": null
+      }
+     ],
+     "transition_phrase": [
+      {
+       "status": "verify",
+       "message": "3 independent claim(s) lack a transition phrase (claims: 1, 2, 3).",
+       "message_key": "check.cn.claims.transitionPhrase.verify",
+       "details": "3 claims",
+       "details_key": "details.cn.transitionPhrase",
+       "details_params": {
+        "count": 3,
+        "claims": [
+         1,
+         2,
+         3
+        ]
+       },
+       "reference": "审查指南",
+       "diagnostics": {
+        "flagged_count": 3,
+        "total_independent": 3,
+        "total_claims": 3,
+        "flagged_claim_id": 1,
+        "findings": [
+         {
+          "claim_id": 1,
+          "preamble": "1. 一种专利草稿检查系统，包含：一处理器；以及一存储器。"
+         },
+         {
+          "claim_id": 2,
+          "preamble": "2. 如请求项1所述的zzz装置，其中该处理器分析申请专利范围树。"
+         },
+         {
+          "claim_id": 3,
+          "preamble": "3. 如请求项2所述的系统，其中该存储器储存评分规则。"
+         }
+        ]
+       }
+      }
+     ],
+     "dependent_ordering": [
+      {
+       "status": "pass",
+       "message": "Dependent claim ordering is correct.",
+       "message_key": "check.cn.claims.dependentOrdering.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章",
+       "diagnostics": null
+      }
+     ],
+     "tw_terminology": [
+      {
+       "status": "amend",
+       "message": "Taiwan-specific terminology found in claims.",
+       "message_key": "check.cn.claims.twTerminology.amend",
+       "details": null,
+       "details_key": "details.cn.twTerminology",
+       "details_params": {
+        "flagged_phrases": {
+         "items": [
+          {
+           "kind": "term",
+           "token": "请求项",
+           "location": 2
+          },
+          {
+           "kind": "term",
+           "token": "请求项",
+           "location": 3
+          }
+         ]
+        }
+       },
+       "reference": "",
+       "diagnostics": {
+        "flagged_claim_id": 2,
+        "hit_count": 2,
+        "total_claims": 3,
+        "findings": [
+         {
+          "claim_id": 2,
+          "token": "请求项"
+         },
+         {
+          "claim_id": 3,
+          "token": "请求项"
+         }
+        ]
+       }
+      }
+     ],
+     "spec_reference": [
+      {
+       "status": "pass",
+       "message": "No claims reference the specification or drawings.",
+       "message_key": "check.cn.claims.specReference.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章",
+       "diagnostics": null
+      }
+     ],
+     "multi_multi_dep": [
+      {
+       "status": "pass",
+       "message": "No chained multiple dependencies.",
+       "message_key": "check.cn.claims.multiMultiDep.pass",
+       "details": null,
+       "details_key": "details.cn.pass.multiMultiDep",
+       "details_params": null,
+       "reference": "专利法实施细则 §25",
+       "diagnostics": null
+      }
+     ],
+     "connection_relationships": [
+      {
+       "status": "verify",
+       "message": "Independent claim 1 lists 一处理器, 一存储器 without a structural connection verb.",
+       "message_key": "check.cn.claims.connectionRelationships.verify",
+       "details": null,
+       "details_key": "details.cn.connectionRelationships",
+       "details_params": {
+        "claim_id": 1,
+        "component_count": 2,
+        "sample_components": [
+         "一处理器",
+         "一存储器"
+        ],
+        "sample_names": [
+         "一处理器",
+         "一存储器"
+        ]
+       },
+       "reference": "审查指南 第二部分 第二章 §3.2.1",
+       "diagnostics": {
+        "flagged_count": 1,
+        "total_claims": 3,
+        "findings": [
+         {
+          "claim_id": 1,
+          "component_count": 2,
+          "sample_count": 2,
+          "sample_names": [
+           "一处理器",
+           "一存储器"
+          ],
+          "sample_name_charlens": [
+           4,
+           4
+          ],
+          "claim_text_charlen": 29
+         }
+        ]
+       }
+      }
+     ],
+     "excess_claims": [
+      {
+       "status": "pass",
+       "message": "未检测到 CNIPA 超项费触发条件（权利要求总数 3 项，实施细则 §93 免费阈值为 10 项以内）。",
+       "message_key": "check.cn.claims.excessClaims.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法实施细则 §93; CNIPA 收费办法",
+       "diagnostics": {
+        "total_count": 3
+       }
+      }
+     ],
+     "indefinite_wording": [
+      {
+       "status": "pass",
+       "message": "未检测到不确定或例示性用语。",
+       "message_key": "check.cn.claims.indefiniteWording.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章 §3.2.2",
+       "diagnostics": null
+      }
+     ],
+     "omnibus": [
+      {
+       "status": "pass",
+       "message": "No omnibus claims found.",
+       "message_key": "check.cn.claims.omnibus.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第二章 §3.3",
+       "diagnostics": null
+      }
+     ],
+     "markush_open_transition": [
+      {
+       "status": "pass",
+       "message": "Markush groups use closed transition 组成的.",
+       "message_key": "check.cn.claims.markushOpenTransition.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第二部分第十章 §9.3",
+       "diagnostics": null
+      }
+     ],
+     "crm_non_transitory": [
+      {
+       "status": "pass",
+       "message": "No CRM claims missing 非暂态.",
+       "message_key": "check.cn.claims.crmNonTransitory.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法 §25",
+       "diagnostics": null
+      }
+     ],
+     "antecedent_basis": [
+      {
+       "claim_id": 3,
+       "term": "存储器储存评分规则",
+       "reference_form": "该存储器储存评分规则",
+       "reference_offset": 16,
+       "claim_text": "3. 如请求项2所述的系统，其中该存储器储存评分规则。",
+       "suggested_match": null,
+       "cross_ref": null,
+       "diagnostics": {
+        "prefix_charlen": 1,
+        "term_charlen": 9,
+        "intros_pool_size": 1,
+        "has_suggested_match": false,
+        "suggested_cross_branch": false
+       },
+       "document_dedup_key": "存储器储存评分规则|该存储器储存评分规则",
+       "confidence_score": 55,
+       "ancestor_claim_ids": [],
+       "ancestor_match_claim_id": null,
+       "ancestor_match_text": null
+      }
+     ]
+    },
+    "abstract": {
+     "char_count": [
+      {
+       "status": "pass",
+       "message": "Abstract has 0 characters (within 300 limit).",
+       "message_key": "check.cn.abstract.charCount.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": {
+        "count": "0"
+       },
+       "reference": "专利法实施细则 §26",
+       "diagnostics": null
+      }
+     ],
+     "title_match": [
+      {
+       "status": "verify",
+       "message": "Abstract is empty - cannot verify title match.",
+       "message_key": "check.cn.abstract.titleMatch.verify",
+       "details": null,
+       "details_key": "details.cn.abstractTitleMatch",
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": {
+        "reason_code": "empty_abstract",
+        "title_charlen": 0,
+        "abstract_raw_charlen": 0,
+        "abstract_is_whitespace": false
+       }
+      }
+     ],
+     "commercial_language": [
+      {
+       "status": "pass",
+       "message": "No commercial language found in abstract.",
+       "message_key": "check.cn.abstract.commercialLanguage.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "专利法实施细则 §26",
+       "diagnostics": null
+      }
+     ]
+    },
+    "drawings": {
+     "figure_count": [
+      {
+       "status": "pass",
+       "message": "0 figure(s) found.",
+       "message_key": "check.cn.drawings.figureCount.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": {
+        "count": "0"
+       },
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ],
+     "prior_art": [
+      {
+       "status": "pass",
+       "message": "No prior-art references found in 附图说明.",
+       "message_key": "check.cn.drawings.priorArt.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南 第一部分第一章 §4.2",
+       "diagnostics": null
+      }
+     ],
+     "figures_sequential": [
+      {
+       "status": "pass",
+       "message": "No figures found.",
+       "message_key": "check.cn.drawings.figuresSequential.passNone",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "审查指南",
+       "diagnostics": null
+      }
+     ]
+    }
+   },
+   "spec_support_terms": [
+    {
+     "claim_number": 1,
+     "phrase": "专利草稿",
+     "tiers_checked": [
+      "normalized_exact",
+      "raw_exact",
+      "char_window",
+      "numeral_stripped"
+     ],
+     "cross_ref": null
+    },
+    {
+     "claim_number": 1,
+     "phrase": "处理器",
+     "tiers_checked": [
+      "normalized_exact",
+      "raw_exact",
+      "char_window",
+      "numeral_stripped"
+     ],
+     "cross_ref": null
+    },
+    {
+     "claim_number": 1,
+     "phrase": "存储器",
+     "tiers_checked": [
+      "normalized_exact",
+      "raw_exact",
+      "char_window",
+      "numeral_stripped"
+     ],
+     "cross_ref": null
+    },
+    {
+     "claim_number": 2,
+     "phrase": "zzz装置",
+     "tiers_checked": [
+      "normalized_exact",
+      "raw_exact",
+      "char_window",
+      "numeral_stripped"
+     ],
+     "cross_ref": null
+    }
+   ],
+   "antecedent_issues": [
+    {
+     "claim_id": 3,
+     "term": "存储器储存评分规则",
+     "reference_form": "该存储器储存评分规则",
+     "reference_offset": 16,
+     "claim_text": "3. 如请求项2所述的系统，其中该存储器储存评分规则。",
+     "suggested_match": null,
+     "cross_ref": null,
+     "diagnostics": {
+      "prefix_charlen": 1,
+      "term_charlen": 9,
+      "intros_pool_size": 1,
+      "has_suggested_match": false,
+      "suggested_cross_branch": false
+     },
+     "document_dedup_key": "存储器储存评分规则|该存储器储存评分规则",
+     "confidence_score": 55,
+     "ancestor_claim_ids": [],
+     "ancestor_match_claim_id": null,
+     "ancestor_match_text": null
+    }
+   ]
+  },
+  {
+   "fixture": "tw_cycle.docx",
+   "jurisdiction": "TW",
+   "loader": {
+    "paragraphs": [
+     "【發明名稱】一種專利草稿檢查系統",
+     "【技術領域】本發明係關於一種專利草稿檢查系統。",
+     "【先前技術】習知專利草稿容易出現錯誤。",
+     "【發明內容】本發明提供一種專利草稿檢查系統，包含處理器與記憶體。",
+     "【圖式簡單說明】圖1為系統方塊圖。",
+     "【實施方式】如圖1所示，系統10包含處理器20與記憶體30。",
+     "【符號說明】10:系統；20:處理器；30:記憶體",
+     "【申請專利範圍】1. 一種專利草稿檢查系統，包含：一處理器；以及一記憶體。2. 如請求項3所述之系統，其中該處理器分析申請專利範圍樹。3. 如請求項2所述之系統，其中該記憶體儲存評分規則。",
+     "【摘要】一種專利草稿檢查系統，用於檢查專利草稿之缺失。"
+    ],
+    "paragraph_word_numbers": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "has_tracked_changes": false
+   },
+   "detection": {
+    "likely_patent": true,
+    "reason": "patent_detected"
+   },
+   "document": {
+    "patent_type": "INVENTION",
+    "title": "一種專利草稿檢查系統",
+    "technical_field": [
+     "本發明係關於一種專利草稿檢查系統。"
+    ],
+    "prior_art": [
+     "習知專利草稿容易出現錯誤。"
+    ],
+    "disclosure": [
+     "本發明提供一種專利草稿檢查系統，包含處理器與記憶體。"
+    ],
+    "drawings_description": [
+     "圖1為系統方塊圖。"
+    ],
+    "embodiment": [
+     "如圖1所示，系統10包含處理器20與記憶體30。"
+    ],
+    "symbol_table": [
+     {
+      "numeral": "10",
+      "name": "系統；20:處理器；30:記憶體"
+     }
+    ],
+    "claims": [
+     {
+      "id": 1,
+      "text": "1. 一種專利草稿檢查系統，包含：一處理器；以及一記憶體。2. 如請求項3所述之系統，其中該處理器分析申請專利範圍樹。3. 如請求項2所述之系統，其中該記憶體儲存評分規則。",
+      "independent": true,
+      "multiple_dependent": false,
+      "method_claim": false,
+      "dependencies": [],
+      "quoted_references": [
+       2,
+       3
+      ]
+     }
+    ],
+    "abstract_text": "一種專利草稿檢查系統，用於檢查專利草稿之缺失。",
+    "abstract_char_count": 22,
+    "representative_drawing": null,
+    "representative_drawing_symbols": [],
+    "figure_refs": [
+     "1"
+    ],
+    "paragraph_numbers": [],
+    "has_paragraph_numbering": false,
+    "body_paragraph_word_numbers": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "section_order": [
+     "technical_field",
+     "prior_art",
+     "disclosure",
+     "drawings_description",
+     "embodiment",
+     "symbol_table"
+    ],
+    "bracketless_section_headers": [],
+    "abstract_header_seen": true,
+    "claims_header_seen": true,
+    "claims_section_paragraph_count": 1,
+    "claims_first_paragraph_starts_with_bracket": false,
+    "unknown_bracket_headers_in_claims": 0,
+    "input_format": "docx"
+   },
+   "checks": {
+    "specification": {
+     "required_sections": [
+      {
+       "status": "pass",
+       "message": "All required sections are present.",
+       "message_key": "check.tw.spec.requiredSections.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法 §25 第1項、專利法施行細則 §17",
+       "diagnostics": null
+      }
+     ],
+     "section_ordering": [
+      {
+       "status": "pass",
+       "message": "Specification sections are in the correct order.",
+       "message_key": "check.tw.spec.sectionOrdering.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §17",
+       "diagnostics": null
+      }
+     ],
+     "paragraph_numbering": [
+      {
+       "status": "pass",
+       "message": "Paragraph numbering is absent (optional per 施行細則 §17).",
+       "message_key": "check.tw.spec.paragraphNumbering.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §17",
+       "diagnostics": null
+      }
+     ],
+     "paragraph_ending": [
+      {
+       "status": "pass",
+       "message": "All paragraphs have valid ending punctuation.",
+       "message_key": "check.tw.spec.paragraphEnding.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "bracket_format": [
+      {
+       "status": "pass",
+       "message": "All section headers use the required 【】 bracket format.",
+       "message_key": "check.tw.crossRef.bracketFormat.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §17",
+       "diagnostics": null
+      }
+     ],
+     "figure_ref_consistency": [
+      {
+       "status": "pass",
+       "message": "Figure references are consistent across sections.",
+       "message_key": "check.tw.spec.figureRefConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "numeral_consistency": [
+      {
+       "status": "pass",
+       "message": "附圖標記與所指稱元件名稱一致。",
+       "message_key": "check.tw.spec.numeralConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §19 第2款",
+       "diagnostics": null
+      }
+     ],
+     "patent_type_terminology": [
+      {
+       "status": "pass",
+       "message": "Patent type terminology is consistent.",
+       "message_key": "check.tw.spec.patentTypeTerminology.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "title": [
+      {
+       "status": "pass",
+       "message": "Title meets requirements.",
+       "message_key": "check.tw.spec.title.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "claim_reference": [
+      {
+       "status": "pass",
+       "message": "No claim references found in specification.",
+       "message_key": "check.tw.spec.claimReference.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §17",
+       "diagnostics": null
+      }
+     ],
+     "symbol_table_presence": [
+      {
+       "status": "pass",
+       "message": "符號說明 section present.",
+       "message_key": "check.tw.spec.symbolTablePresence.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §17",
+       "diagnostics": null
+      }
+     ],
+     "symbol_table_coverage": [
+      {
+       "status": "pass",
+       "message": "符號說明 coverage complete.",
+       "message_key": "check.tw.spec.symbolTableCoverage.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §19 第2款",
+       "diagnostics": null
+      }
+     ],
+     "symbol_table_consistency": [
+      {
+       "status": "pass",
+       "message": "符號說明 entries consistent with specification.",
+       "message_key": "check.tw.spec.symbolTableConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "indigenous_terms": [
+      {
+       "status": "pass",
+       "message": "No indigenous terminology references found.",
+       "message_key": "check.tw.spec.indigenousTerms.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "原住民族傳統智慧創作保護條例",
+       "diagnostics": null
+      }
+     ],
+     "symbol_vs_rep_drawing": []
+    },
+    "claims": {
+     "sequential": [
+      {
+       "status": "pass",
+       "message": "Claim numbers are sequential.",
+       "message_key": "check.tw.claims.sequential.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "dependency_format": [
+      {
+       "status": "pass",
+       "message": "No dependent claims to check.",
+       "message_key": "check.tw.claims.dependencyFormat.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §18",
+       "diagnostics": null
+      }
+     ],
+     "independent_preamble": [
+      {
+       "status": "pass",
+       "message": "All independent claims open with 「一種」.",
+       "message_key": "check.tw.claims.independentPreamble.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準 + TIPO 偵錯系統 Table 1 #20",
+       "diagnostics": null
+      }
+     ],
+     "self_dependent": [
+      {
+       "status": "pass",
+       "message": "No self-dependent claims.",
+       "message_key": "check.tw.claims.selfDependent.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §18",
+       "diagnostics": null
+      }
+     ],
+     "circular_dependency": [
+      {
+       "status": "pass",
+       "message": "No circular dependencies.",
+       "message_key": "check.tw.claims.circularDependency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §18",
+       "diagnostics": null
+      }
+     ],
+     "forward_dependency": [
+      {
+       "status": "pass",
+       "message": "No forward dependencies.",
+       "message_key": "check.tw.claims.forwardDependency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §18",
+       "diagnostics": null
+      }
+     ],
+     "single_sentence": [
+      {
+       "status": "amend",
+       "message": "1 claim(s) not written as a single sentence (claims: 1).",
+       "message_key": "check.tw.claims.singleSentence.amendMultiSentence",
+       "details": "1 claims",
+       "details_key": "details.tw.singleSentenceMultiSentence",
+       "details_params": {
+        "count": 1,
+        "claims": [
+         1
+        ]
+       },
+       "reference": "專利法施行細則 §18",
+       "diagnostics": {
+        "flagged_count": 1,
+        "total_claims": 1,
+        "sample_last_codepoint": 12290
+       }
+      }
+     ],
+     "ref_numeral_parens": [
+      {
+       "status": "pass",
+       "message": "All reference numerals in claims are in parentheses.",
+       "message_key": "check.tw.claims.refNumeralParens.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §19",
+       "diagnostics": null
+      }
+     ],
+     "subject_consistency": [
+      {
+       "status": "pass",
+       "message": "No dependent claims to check.",
+       "message_key": "check.tw.claims.subjectConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "transition_phrase": [
+      {
+       "status": "pass",
+       "message": "All independent claims contain a transitional phrase.",
+       "message_key": "check.tw.claims.transitionPhrase.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §20",
+       "diagnostics": null
+      }
+     ],
+     "cn_terminology": [
+      {
+       "status": "pass",
+       "message": "Claims use correct TIPO terminology.",
+       "message_key": "check.tw.claims.cnTerminology.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": null,
+       "diagnostics": null
+      }
+     ],
+     "spec_drawing_ref": [
+      {
+       "status": "pass",
+       "message": "No specification or drawing references in claims.",
+       "message_key": "check.tw.claims.specDrawingRef.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §19",
+       "diagnostics": null
+      }
+     ],
+     "multi_dep_on_multi_dep": [
+      {
+       "status": "pass",
+       "message": "No multi-dependent-on-multi-dependent claims.",
+       "message_key": "check.tw.claims.multiDepOnMultiDep.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §18",
+       "diagnostics": null
+      }
+     ],
+     "multi_dep_alternative": [
+      {
+       "status": "pass",
+       "message": "All multi-dependent claims use alternative form.",
+       "message_key": "check.tw.claims.multiDepAlternative.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §18",
+       "diagnostics": null
+      }
+     ],
+     "title_subject_match": [
+      {
+       "status": "pass",
+       "message": "Title consistent with independent claim subjects.",
+       "message_key": "check.tw.claims.titleSubjectMatch.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "claims_symbol_table_consistency": [
+      {
+       "status": "pass",
+       "message": "Claims contain no reference numerals; consistency check not applicable.",
+       "message_key": "check.tw.claims.symbolTableConsistency.noClaimNumerals",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §19",
+       "diagnostics": null
+      }
+     ],
+     "connection_relationships": [
+      {
+       "status": "verify",
+       "message": "Independent claim 1 lists 一處理器, 一記憶體 without a structural connection verb.",
+       "message_key": "check.tw.claims.connectionRelationships.verify",
+       "details": null,
+       "details_key": "details.tw.connectionRelationships",
+       "details_params": {
+        "claim_id": 1,
+        "component_count": 2,
+        "sample_components": [
+         "一處理器",
+         "一記憶體"
+        ],
+        "sample_names": [
+         "一處理器",
+         "一記憶體"
+        ]
+       },
+       "reference": "專利審查基準 第二篇第一章 §2.4",
+       "diagnostics": {
+        "flagged_count": 1,
+        "total_claims": 1,
+        "findings": [
+         {
+          "claim_id": 1,
+          "component_count": 2,
+          "sample_count": 2,
+          "sample_names": [
+           "一處理器",
+           "一記憶體"
+          ],
+          "sample_name_charlens": [
+           4,
+           4
+          ],
+          "claim_text_charlen": 86
+         }
+        ]
+       }
+      }
+     ],
+     "excess_claims": [
+      {
+       "status": "pass",
+       "message": "未偵測到 TIPO 超項費觸發條件（請求項總數 1 項，專利規費收取準則 §5 免費門檻為 10 項以內）。",
+       "message_key": "check.tw.claims.excessClaims.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利規費收取準則 §5",
+       "diagnostics": {
+        "total_count": 1
+       }
+      }
+     ],
+     "indefinite_wording": [
+      {
+       "status": "pass",
+       "message": "未偵測到不明確或例示性用語。",
+       "message_key": "check.tw.claims.indefiniteWording.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準 第二篇第一章",
+       "diagnostics": null
+      }
+     ],
+     "markush_open_transition": [
+      {
+       "status": "pass",
+       "message": "Markush groups use the closed transition 組成.",
+       "message_key": "check.tw.claims.markushOpenTransition.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準 第二篇第十章",
+       "diagnostics": null
+      }
+     ],
+     "omnibus": [
+      {
+       "status": "pass",
+       "message": "No omnibus claims found.",
+       "message_key": "check.tw.claims.omnibus.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法 §26 第2項",
+       "diagnostics": null
+      }
+     ],
+     "crm_non_transitory": [
+      {
+       "status": "pass",
+       "message": "No CRM claims missing 非暫態.",
+       "message_key": "check.tw.claims.crmNonTransitory.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法 §21",
+       "diagnostics": null
+      }
+     ],
+     "antecedent_basis": []
+    },
+    "abstract": {
+     "char_count": [
+      {
+       "status": "pass",
+       "message": "Abstract has 22 characters (within 250 limit).",
+       "message_key": "check.tw.abstract.charCount.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": {
+        "count": "22"
+       },
+       "reference": "專利法施行細則 §21",
+       "diagnostics": null
+      }
+     ],
+     "title_match": [
+      {
+       "status": "pass",
+       "message": "Title appears in the abstract.",
+       "message_key": "check.tw.abstract.titleMatch.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "commercial_language": [
+      {
+       "status": "pass",
+       "message": "No commercial language found in abstract.",
+       "message_key": "check.tw.abstract.commercialLanguage.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §21",
+       "diagnostics": null
+      }
+     ],
+     "representative_drawing": [
+      {
+       "status": "verify",
+       "message": "No representative drawing designation found.",
+       "message_key": "check.tw.abstract.representativeDrawing.verify",
+       "details": null,
+       "details_key": "details.tw.representativeDrawing",
+       "details_params": null,
+       "reference": "專利法施行細則 §21",
+       "diagnostics": {
+        "reason_code": "missing_designation",
+        "has_drawings": true,
+        "figure_ref_count": 1,
+        "abstract_charlen": 23
+       }
+      }
+     ]
+    },
+    "drawings": {
+     "figure_count": [
+      {
+       "status": "pass",
+       "message": "1 figure(s) found.",
+       "message_key": "check.tw.drawings.figureCount.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": {
+        "count": "1"
+       },
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "figures_sequential": [
+      {
+       "status": "pass",
+       "message": "Figures 1-1 are numbered sequentially.",
+       "message_key": "check.tw.drawings.figuresSequential.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": {
+        "found_max": "1"
+       },
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ]
+    }
+   },
+   "spec_support_terms": [],
+   "antecedent_issues": []
+  },
+  {
+   "fixture": "tw_cycle2.docx",
+   "jurisdiction": "TW",
+   "loader": {
+    "paragraphs": [
+     "【發明名稱】一種專利草稿檢查系統",
+     "【技術領域】本發明係關於一種專利草稿檢查系統。",
+     "【先前技術】習知專利草稿容易出現錯誤。",
+     "【發明內容】本發明提供一種專利草稿檢查系統，包含處理器與記憶體。",
+     "【圖式簡單說明】圖1為系統方塊圖。",
+     "【實施方式】如圖1所示，系統10包含處理器20與記憶體30。",
+     "【符號說明】10:系統；20:處理器；30:記憶體",
+     "【申請專利範圍】",
+     "1. 一種專利草稿檢查系統，包含：一處理器；以及一記憶體。",
+     "2. 如請求項3所述之系統，其中該處理器分析申請專利範圍樹。",
+     "3. 如請求項2所述之系統，其中該記憶體儲存評分規則。",
+     "【摘要】一種專利草稿檢查系統，用於檢查專利草稿之缺失。"
+    ],
+    "paragraph_word_numbers": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "has_tracked_changes": false
+   },
+   "detection": {
+    "likely_patent": true,
+    "reason": "patent_detected"
+   },
+   "document": {
+    "patent_type": "INVENTION",
+    "title": "一種專利草稿檢查系統",
+    "technical_field": [
+     "本發明係關於一種專利草稿檢查系統。"
+    ],
+    "prior_art": [
+     "習知專利草稿容易出現錯誤。"
+    ],
+    "disclosure": [
+     "本發明提供一種專利草稿檢查系統，包含處理器與記憶體。"
+    ],
+    "drawings_description": [
+     "圖1為系統方塊圖。"
+    ],
+    "embodiment": [
+     "如圖1所示，系統10包含處理器20與記憶體30。"
+    ],
+    "symbol_table": [
+     {
+      "numeral": "10",
+      "name": "系統；20:處理器；30:記憶體"
+     }
+    ],
+    "claims": [
+     {
+      "id": 1,
+      "text": "1. 一種專利草稿檢查系統，包含：一處理器；以及一記憶體。",
+      "independent": true,
+      "multiple_dependent": false,
+      "method_claim": false,
+      "dependencies": [],
+      "quoted_references": []
+     },
+     {
+      "id": 2,
+      "text": "2. 如請求項3所述之系統，其中該處理器分析申請專利範圍樹。",
+      "independent": false,
+      "multiple_dependent": false,
+      "method_claim": false,
+      "dependencies": [
+       3
+      ],
+      "quoted_references": []
+     },
+     {
+      "id": 3,
+      "text": "3. 如請求項2所述之系統，其中該記憶體儲存評分規則。",
+      "independent": false,
+      "multiple_dependent": false,
+      "method_claim": false,
+      "dependencies": [
+       2
+      ],
+      "quoted_references": []
+     }
+    ],
+    "abstract_text": "一種專利草稿檢查系統，用於檢查專利草稿之缺失。",
+    "abstract_char_count": 22,
+    "representative_drawing": null,
+    "representative_drawing_symbols": [],
+    "figure_refs": [
+     "1"
+    ],
+    "paragraph_numbers": [],
+    "has_paragraph_numbering": false,
+    "body_paragraph_word_numbers": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "section_order": [
+     "technical_field",
+     "prior_art",
+     "disclosure",
+     "drawings_description",
+     "embodiment",
+     "symbol_table"
+    ],
+    "bracketless_section_headers": [],
+    "abstract_header_seen": true,
+    "claims_header_seen": true,
+    "claims_section_paragraph_count": 3,
+    "claims_first_paragraph_starts_with_bracket": false,
+    "unknown_bracket_headers_in_claims": 0,
+    "input_format": "docx"
+   },
+   "checks": {
+    "specification": {
+     "required_sections": [
+      {
+       "status": "pass",
+       "message": "All required sections are present.",
+       "message_key": "check.tw.spec.requiredSections.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法 §25 第1項、專利法施行細則 §17",
+       "diagnostics": null
+      }
+     ],
+     "section_ordering": [
+      {
+       "status": "pass",
+       "message": "Specification sections are in the correct order.",
+       "message_key": "check.tw.spec.sectionOrdering.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §17",
+       "diagnostics": null
+      }
+     ],
+     "paragraph_numbering": [
+      {
+       "status": "pass",
+       "message": "Paragraph numbering is absent (optional per 施行細則 §17).",
+       "message_key": "check.tw.spec.paragraphNumbering.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §17",
+       "diagnostics": null
+      }
+     ],
+     "paragraph_ending": [
+      {
+       "status": "pass",
+       "message": "All paragraphs have valid ending punctuation.",
+       "message_key": "check.tw.spec.paragraphEnding.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "bracket_format": [
+      {
+       "status": "pass",
+       "message": "All section headers use the required 【】 bracket format.",
+       "message_key": "check.tw.crossRef.bracketFormat.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §17",
+       "diagnostics": null
+      }
+     ],
+     "figure_ref_consistency": [
+      {
+       "status": "pass",
+       "message": "Figure references are consistent across sections.",
+       "message_key": "check.tw.spec.figureRefConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "numeral_consistency": [
+      {
+       "status": "pass",
+       "message": "附圖標記與所指稱元件名稱一致。",
+       "message_key": "check.tw.spec.numeralConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §19 第2款",
+       "diagnostics": null
+      }
+     ],
+     "patent_type_terminology": [
+      {
+       "status": "pass",
+       "message": "Patent type terminology is consistent.",
+       "message_key": "check.tw.spec.patentTypeTerminology.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "title": [
+      {
+       "status": "pass",
+       "message": "Title meets requirements.",
+       "message_key": "check.tw.spec.title.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "claim_reference": [
+      {
+       "status": "pass",
+       "message": "No claim references found in specification.",
+       "message_key": "check.tw.spec.claimReference.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §17",
+       "diagnostics": null
+      }
+     ],
+     "symbol_table_presence": [
+      {
+       "status": "pass",
+       "message": "符號說明 section present.",
+       "message_key": "check.tw.spec.symbolTablePresence.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §17",
+       "diagnostics": null
+      }
+     ],
+     "symbol_table_coverage": [
+      {
+       "status": "pass",
+       "message": "符號說明 coverage complete.",
+       "message_key": "check.tw.spec.symbolTableCoverage.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §19 第2款",
+       "diagnostics": null
+      }
+     ],
+     "symbol_table_consistency": [
+      {
+       "status": "pass",
+       "message": "符號說明 entries consistent with specification.",
+       "message_key": "check.tw.spec.symbolTableConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "indigenous_terms": [
+      {
+       "status": "pass",
+       "message": "No indigenous terminology references found.",
+       "message_key": "check.tw.spec.indigenousTerms.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "原住民族傳統智慧創作保護條例",
+       "diagnostics": null
+      }
+     ],
+     "symbol_vs_rep_drawing": []
+    },
+    "claims": {
+     "sequential": [
+      {
+       "status": "pass",
+       "message": "Claim numbers are sequential.",
+       "message_key": "check.tw.claims.sequential.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "dependency_format": [
+      {
+       "status": "pass",
+       "message": "All dependency references use recognized format.",
+       "message_key": "check.tw.claims.dependencyFormat.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §18",
+       "diagnostics": null
+      }
+     ],
+     "independent_preamble": [
+      {
+       "status": "pass",
+       "message": "All independent claims open with 「一種」.",
+       "message_key": "check.tw.claims.independentPreamble.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準 + TIPO 偵錯系統 Table 1 #20",
+       "diagnostics": null
+      }
+     ],
+     "self_dependent": [
+      {
+       "status": "pass",
+       "message": "No self-dependent claims.",
+       "message_key": "check.tw.claims.selfDependent.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §18",
+       "diagnostics": null
+      }
+     ],
+     "circular_dependency": [
+      {
+       "status": "amend",
+       "message": "Circular dependency chain found: 2 → 3.",
+       "message_key": "check.tw.claims.circularDependency.amend",
+       "details": "2 → 3",
+       "details_key": "details.tw.circularDependency",
+       "details_params": {
+        "claims": "2 → 3"
+       },
+       "reference": "專利法施行細則 §18",
+       "diagnostics": {
+        "cycle_length": 2,
+        "total_claims": 3,
+        "flagged_claim_id": 2,
+        "cycle_claim_ids": [
+         2,
+         3
+        ],
+        "findings": [
+         {
+          "claim_id": 2,
+          "preamble": "2. 如請求項3所述之系統，其中該處理器分析申請專利範圍樹。"
+         },
+         {
+          "claim_id": 3,
+          "preamble": "3. 如請求項2所述之系統，其中該記憶體儲存評分規則。"
+         }
+        ]
+       }
+      }
+     ],
+     "forward_dependency": [
+      {
+       "status": "pass",
+       "message": "No forward dependencies.",
+       "message_key": "check.tw.claims.forwardDependency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §18",
+       "diagnostics": null
+      }
+     ],
+     "single_sentence": [
+      {
+       "status": "pass",
+       "message": "All claims are single sentences.",
+       "message_key": "check.tw.claims.singleSentence.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §18",
+       "diagnostics": null
+      }
+     ],
+     "ref_numeral_parens": [
+      {
+       "status": "pass",
+       "message": "All reference numerals in claims are in parentheses.",
+       "message_key": "check.tw.claims.refNumeralParens.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §19",
+       "diagnostics": null
+      }
+     ],
+     "subject_consistency": [
+      {
+       "status": "pass",
+       "message": "All dependent claim subject matter matches parent.",
+       "message_key": "check.tw.claims.subjectConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "transition_phrase": [
+      {
+       "status": "pass",
+       "message": "All independent claims contain a transitional phrase.",
+       "message_key": "check.tw.claims.transitionPhrase.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §20",
+       "diagnostics": null
+      }
+     ],
+     "cn_terminology": [
+      {
+       "status": "pass",
+       "message": "Claims use correct TIPO terminology.",
+       "message_key": "check.tw.claims.cnTerminology.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": null,
+       "diagnostics": null
+      }
+     ],
+     "spec_drawing_ref": [
+      {
+       "status": "pass",
+       "message": "No specification or drawing references in claims.",
+       "message_key": "check.tw.claims.specDrawingRef.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §19",
+       "diagnostics": null
+      }
+     ],
+     "multi_dep_on_multi_dep": [
+      {
+       "status": "pass",
+       "message": "No multi-dependent-on-multi-dependent claims.",
+       "message_key": "check.tw.claims.multiDepOnMultiDep.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §18",
+       "diagnostics": null
+      }
+     ],
+     "multi_dep_alternative": [
+      {
+       "status": "pass",
+       "message": "All multi-dependent claims use alternative form.",
+       "message_key": "check.tw.claims.multiDepAlternative.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §18",
+       "diagnostics": null
+      }
+     ],
+     "title_subject_match": [
+      {
+       "status": "pass",
+       "message": "Title consistent with independent claim subjects.",
+       "message_key": "check.tw.claims.titleSubjectMatch.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "claims_symbol_table_consistency": [
+      {
+       "status": "pass",
+       "message": "Claims contain no reference numerals; consistency check not applicable.",
+       "message_key": "check.tw.claims.symbolTableConsistency.noClaimNumerals",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §19",
+       "diagnostics": null
+      }
+     ],
+     "connection_relationships": [
+      {
+       "status": "verify",
+       "message": "Independent claim 1 lists 一處理器, 一記憶體 without a structural connection verb.",
+       "message_key": "check.tw.claims.connectionRelationships.verify",
+       "details": null,
+       "details_key": "details.tw.connectionRelationships",
+       "details_params": {
+        "claim_id": 1,
+        "component_count": 2,
+        "sample_components": [
+         "一處理器",
+         "一記憶體"
+        ],
+        "sample_names": [
+         "一處理器",
+         "一記憶體"
+        ]
+       },
+       "reference": "專利審查基準 第二篇第一章 §2.4",
+       "diagnostics": {
+        "flagged_count": 1,
+        "total_claims": 3,
+        "findings": [
+         {
+          "claim_id": 1,
+          "component_count": 2,
+          "sample_count": 2,
+          "sample_names": [
+           "一處理器",
+           "一記憶體"
+          ],
+          "sample_name_charlens": [
+           4,
+           4
+          ],
+          "claim_text_charlen": 29
+         }
+        ]
+       }
+      }
+     ],
+     "excess_claims": [
+      {
+       "status": "pass",
+       "message": "未偵測到 TIPO 超項費觸發條件（請求項總數 3 項，專利規費收取準則 §5 免費門檻為 10 項以內）。",
+       "message_key": "check.tw.claims.excessClaims.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利規費收取準則 §5",
+       "diagnostics": {
+        "total_count": 3
+       }
+      }
+     ],
+     "indefinite_wording": [
+      {
+       "status": "pass",
+       "message": "未偵測到不明確或例示性用語。",
+       "message_key": "check.tw.claims.indefiniteWording.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準 第二篇第一章",
+       "diagnostics": null
+      }
+     ],
+     "markush_open_transition": [
+      {
+       "status": "pass",
+       "message": "Markush groups use the closed transition 組成.",
+       "message_key": "check.tw.claims.markushOpenTransition.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準 第二篇第十章",
+       "diagnostics": null
+      }
+     ],
+     "omnibus": [
+      {
+       "status": "pass",
+       "message": "No omnibus claims found.",
+       "message_key": "check.tw.claims.omnibus.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法 §26 第2項",
+       "diagnostics": null
+      }
+     ],
+     "crm_non_transitory": [
+      {
+       "status": "pass",
+       "message": "No CRM claims missing 非暫態.",
+       "message_key": "check.tw.claims.crmNonTransitory.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法 §21",
+       "diagnostics": null
+      }
+     ],
+     "antecedent_basis": []
+    },
+    "abstract": {
+     "char_count": [
+      {
+       "status": "pass",
+       "message": "Abstract has 22 characters (within 250 limit).",
+       "message_key": "check.tw.abstract.charCount.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": {
+        "count": "22"
+       },
+       "reference": "專利法施行細則 §21",
+       "diagnostics": null
+      }
+     ],
+     "title_match": [
+      {
+       "status": "pass",
+       "message": "Title appears in the abstract.",
+       "message_key": "check.tw.abstract.titleMatch.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "commercial_language": [
+      {
+       "status": "pass",
+       "message": "No commercial language found in abstract.",
+       "message_key": "check.tw.abstract.commercialLanguage.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §21",
+       "diagnostics": null
+      }
+     ],
+     "representative_drawing": [
+      {
+       "status": "verify",
+       "message": "No representative drawing designation found.",
+       "message_key": "check.tw.abstract.representativeDrawing.verify",
+       "details": null,
+       "details_key": "details.tw.representativeDrawing",
+       "details_params": null,
+       "reference": "專利法施行細則 §21",
+       "diagnostics": {
+        "reason_code": "missing_designation",
+        "has_drawings": true,
+        "figure_ref_count": 1,
+        "abstract_charlen": 23
+       }
+      }
+     ]
+    },
+    "drawings": {
+     "figure_count": [
+      {
+       "status": "pass",
+       "message": "1 figure(s) found.",
+       "message_key": "check.tw.drawings.figureCount.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": {
+        "count": "1"
+       },
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "figures_sequential": [
+      {
+       "status": "pass",
+       "message": "Figures 1-1 are numbered sequentially.",
+       "message_key": "check.tw.drawings.figuresSequential.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": {
+        "found_max": "1"
+       },
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ]
+    }
+   },
+   "spec_support_terms": [],
+   "antecedent_issues": []
+  },
+  {
+   "fixture": "tw_ok.docx",
+   "jurisdiction": "TW",
+   "loader": {
+    "paragraphs": [
+     "【發明名稱】一種專利草稿檢查系統",
+     "【技術領域】本發明係關於一種專利草稿檢查系統。",
+     "【先前技術】習知專利草稿容易出現錯誤。",
+     "【發明內容】本發明提供一種專利草稿檢查系統，包含處理器與記憶體。",
+     "【圖式簡單說明】圖1為系統方塊圖。",
+     "【實施方式】如圖1所示，系統10包含處理器20與記憶體30。",
+     "【符號說明】10:系統；20:處理器；30:記憶體",
+     "【申請專利範圍】",
+     "1. 一種專利草稿檢查系統，包含：一處理器；以及一記憶體。",
+     "2. 如請求項1所述之系統，其中該處理器分析申請專利範圍樹。",
+     "3. 如請求項2所述之系統，其中該記憶體儲存評分規則。",
+     "【摘要】一種專利草稿檢查系統，用於檢查專利草稿之缺失。"
+    ],
+    "paragraph_word_numbers": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "has_tracked_changes": false
+   },
+   "detection": {
+    "likely_patent": true,
+    "reason": "patent_detected"
+   },
+   "document": {
+    "patent_type": "INVENTION",
+    "title": "一種專利草稿檢查系統",
+    "technical_field": [
+     "本發明係關於一種專利草稿檢查系統。"
+    ],
+    "prior_art": [
+     "習知專利草稿容易出現錯誤。"
+    ],
+    "disclosure": [
+     "本發明提供一種專利草稿檢查系統，包含處理器與記憶體。"
+    ],
+    "drawings_description": [
+     "圖1為系統方塊圖。"
+    ],
+    "embodiment": [
+     "如圖1所示，系統10包含處理器20與記憶體30。"
+    ],
+    "symbol_table": [
+     {
+      "numeral": "10",
+      "name": "系統；20:處理器；30:記憶體"
+     }
+    ],
+    "claims": [
+     {
+      "id": 1,
+      "text": "1. 一種專利草稿檢查系統，包含：一處理器；以及一記憶體。",
+      "independent": true,
+      "multiple_dependent": false,
+      "method_claim": false,
+      "dependencies": [],
+      "quoted_references": []
+     },
+     {
+      "id": 2,
+      "text": "2. 如請求項1所述之系統，其中該處理器分析申請專利範圍樹。",
+      "independent": false,
+      "multiple_dependent": false,
+      "method_claim": false,
+      "dependencies": [
+       1
+      ],
+      "quoted_references": []
+     },
+     {
+      "id": 3,
+      "text": "3. 如請求項2所述之系統，其中該記憶體儲存評分規則。",
+      "independent": false,
+      "multiple_dependent": false,
+      "method_claim": false,
+      "dependencies": [
+       2
+      ],
+      "quoted_references": []
+     }
+    ],
+    "abstract_text": "一種專利草稿檢查系統，用於檢查專利草稿之缺失。",
+    "abstract_char_count": 22,
+    "representative_drawing": null,
+    "representative_drawing_symbols": [],
+    "figure_refs": [
+     "1"
+    ],
+    "paragraph_numbers": [],
+    "has_paragraph_numbering": false,
+    "body_paragraph_word_numbers": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "section_order": [
+     "technical_field",
+     "prior_art",
+     "disclosure",
+     "drawings_description",
+     "embodiment",
+     "symbol_table"
+    ],
+    "bracketless_section_headers": [],
+    "abstract_header_seen": true,
+    "claims_header_seen": true,
+    "claims_section_paragraph_count": 3,
+    "claims_first_paragraph_starts_with_bracket": false,
+    "unknown_bracket_headers_in_claims": 0,
+    "input_format": "docx"
+   },
+   "checks": {
+    "specification": {
+     "required_sections": [
+      {
+       "status": "pass",
+       "message": "All required sections are present.",
+       "message_key": "check.tw.spec.requiredSections.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法 §25 第1項、專利法施行細則 §17",
+       "diagnostics": null
+      }
+     ],
+     "section_ordering": [
+      {
+       "status": "pass",
+       "message": "Specification sections are in the correct order.",
+       "message_key": "check.tw.spec.sectionOrdering.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §17",
+       "diagnostics": null
+      }
+     ],
+     "paragraph_numbering": [
+      {
+       "status": "pass",
+       "message": "Paragraph numbering is absent (optional per 施行細則 §17).",
+       "message_key": "check.tw.spec.paragraphNumbering.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §17",
+       "diagnostics": null
+      }
+     ],
+     "paragraph_ending": [
+      {
+       "status": "pass",
+       "message": "All paragraphs have valid ending punctuation.",
+       "message_key": "check.tw.spec.paragraphEnding.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "bracket_format": [
+      {
+       "status": "pass",
+       "message": "All section headers use the required 【】 bracket format.",
+       "message_key": "check.tw.crossRef.bracketFormat.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §17",
+       "diagnostics": null
+      }
+     ],
+     "figure_ref_consistency": [
+      {
+       "status": "pass",
+       "message": "Figure references are consistent across sections.",
+       "message_key": "check.tw.spec.figureRefConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "numeral_consistency": [
+      {
+       "status": "pass",
+       "message": "附圖標記與所指稱元件名稱一致。",
+       "message_key": "check.tw.spec.numeralConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §19 第2款",
+       "diagnostics": null
+      }
+     ],
+     "patent_type_terminology": [
+      {
+       "status": "pass",
+       "message": "Patent type terminology is consistent.",
+       "message_key": "check.tw.spec.patentTypeTerminology.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "title": [
+      {
+       "status": "pass",
+       "message": "Title meets requirements.",
+       "message_key": "check.tw.spec.title.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "claim_reference": [
+      {
+       "status": "pass",
+       "message": "No claim references found in specification.",
+       "message_key": "check.tw.spec.claimReference.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §17",
+       "diagnostics": null
+      }
+     ],
+     "symbol_table_presence": [
+      {
+       "status": "pass",
+       "message": "符號說明 section present.",
+       "message_key": "check.tw.spec.symbolTablePresence.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §17",
+       "diagnostics": null
+      }
+     ],
+     "symbol_table_coverage": [
+      {
+       "status": "pass",
+       "message": "符號說明 coverage complete.",
+       "message_key": "check.tw.spec.symbolTableCoverage.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §19 第2款",
+       "diagnostics": null
+      }
+     ],
+     "symbol_table_consistency": [
+      {
+       "status": "pass",
+       "message": "符號說明 entries consistent with specification.",
+       "message_key": "check.tw.spec.symbolTableConsistency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "indigenous_terms": [
+      {
+       "status": "pass",
+       "message": "No indigenous terminology references found.",
+       "message_key": "check.tw.spec.indigenousTerms.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "原住民族傳統智慧創作保護條例",
+       "diagnostics": null
+      }
+     ],
+     "symbol_vs_rep_drawing": []
+    },
+    "claims": {
+     "sequential": [
+      {
+       "status": "pass",
+       "message": "Claim numbers are sequential.",
+       "message_key": "check.tw.claims.sequential.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "dependency_format": [
+      {
+       "status": "pass",
+       "message": "All dependency references use recognized format.",
+       "message_key": "check.tw.claims.dependencyFormat.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §18",
+       "diagnostics": null
+      }
+     ],
+     "independent_preamble": [
+      {
+       "status": "pass",
+       "message": "All independent claims open with 「一種」.",
+       "message_key": "check.tw.claims.independentPreamble.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準 + TIPO 偵錯系統 Table 1 #20",
+       "diagnostics": null
+      }
+     ],
+     "self_dependent": [
+      {
+       "status": "pass",
+       "message": "No self-dependent claims.",
+       "message_key": "check.tw.claims.selfDependent.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §18",
+       "diagnostics": null
+      }
+     ],
+     "circular_dependency": [
+      {
+       "status": "pass",
+       "message": "No circular dependencies.",
+       "message_key": "check.tw.claims.circularDependency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §18",
+       "diagnostics": null
+      }
+     ],
+     "forward_dependency": [
+      {
+       "status": "pass",
+       "message": "No forward dependencies.",
+       "message_key": "check.tw.claims.forwardDependency.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §18",
+       "diagnostics": null
+      }
+     ],
+     "single_sentence": [
+      {
+       "status": "pass",
+       "message": "All claims are single sentences.",
+       "message_key": "check.tw.claims.singleSentence.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §18",
+       "diagnostics": null
+      }
+     ],
+     "ref_numeral_parens": [
+      {
+       "status": "pass",
+       "message": "All reference numerals in claims are in parentheses.",
+       "message_key": "check.tw.claims.refNumeralParens.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §19",
+       "diagnostics": null
+      }
+     ],
+     "subject_consistency": [
+      {
+       "status": "verify",
+       "message": "1 dependent claim(s) with inconsistent subject matter (claims: 2).",
+       "message_key": "check.tw.claims.subjectConsistency.verify",
+       "details": "1 claims",
+       "details_key": "details.tw.subjectConsistency",
+       "details_params": {
+        "count": 1,
+        "claims": [
+         2
+        ]
+       },
+       "reference": "專利審查基準",
+       "diagnostics": {
+        "dep_path": "dep_prefix",
+        "parent_path": "indep_prefix",
+        "dep_subject_charlen": 2,
+        "parent_subject_charlen": 8
+       }
+      }
+     ],
+     "transition_phrase": [
+      {
+       "status": "pass",
+       "message": "All independent claims contain a transitional phrase.",
+       "message_key": "check.tw.claims.transitionPhrase.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §20",
+       "diagnostics": null
+      }
+     ],
+     "cn_terminology": [
+      {
+       "status": "pass",
+       "message": "Claims use correct TIPO terminology.",
+       "message_key": "check.tw.claims.cnTerminology.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": null,
+       "diagnostics": null
+      }
+     ],
+     "spec_drawing_ref": [
+      {
+       "status": "pass",
+       "message": "No specification or drawing references in claims.",
+       "message_key": "check.tw.claims.specDrawingRef.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §19",
+       "diagnostics": null
+      }
+     ],
+     "multi_dep_on_multi_dep": [
+      {
+       "status": "pass",
+       "message": "No multi-dependent-on-multi-dependent claims.",
+       "message_key": "check.tw.claims.multiDepOnMultiDep.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §18",
+       "diagnostics": null
+      }
+     ],
+     "multi_dep_alternative": [
+      {
+       "status": "pass",
+       "message": "All multi-dependent claims use alternative form.",
+       "message_key": "check.tw.claims.multiDepAlternative.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §18",
+       "diagnostics": null
+      }
+     ],
+     "title_subject_match": [
+      {
+       "status": "pass",
+       "message": "Title consistent with independent claim subjects.",
+       "message_key": "check.tw.claims.titleSubjectMatch.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "claims_symbol_table_consistency": [
+      {
+       "status": "pass",
+       "message": "Claims contain no reference numerals; consistency check not applicable.",
+       "message_key": "check.tw.claims.symbolTableConsistency.noClaimNumerals",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §19",
+       "diagnostics": null
+      }
+     ],
+     "connection_relationships": [
+      {
+       "status": "verify",
+       "message": "Independent claim 1 lists 一處理器, 一記憶體 without a structural connection verb.",
+       "message_key": "check.tw.claims.connectionRelationships.verify",
+       "details": null,
+       "details_key": "details.tw.connectionRelationships",
+       "details_params": {
+        "claim_id": 1,
+        "component_count": 2,
+        "sample_components": [
+         "一處理器",
+         "一記憶體"
+        ],
+        "sample_names": [
+         "一處理器",
+         "一記憶體"
+        ]
+       },
+       "reference": "專利審查基準 第二篇第一章 §2.4",
+       "diagnostics": {
+        "flagged_count": 1,
+        "total_claims": 3,
+        "findings": [
+         {
+          "claim_id": 1,
+          "component_count": 2,
+          "sample_count": 2,
+          "sample_names": [
+           "一處理器",
+           "一記憶體"
+          ],
+          "sample_name_charlens": [
+           4,
+           4
+          ],
+          "claim_text_charlen": 29
+         }
+        ]
+       }
+      }
+     ],
+     "excess_claims": [
+      {
+       "status": "pass",
+       "message": "未偵測到 TIPO 超項費觸發條件（請求項總數 3 項，專利規費收取準則 §5 免費門檻為 10 項以內）。",
+       "message_key": "check.tw.claims.excessClaims.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利規費收取準則 §5",
+       "diagnostics": {
+        "total_count": 3
+       }
+      }
+     ],
+     "indefinite_wording": [
+      {
+       "status": "pass",
+       "message": "未偵測到不明確或例示性用語。",
+       "message_key": "check.tw.claims.indefiniteWording.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準 第二篇第一章",
+       "diagnostics": null
+      }
+     ],
+     "markush_open_transition": [
+      {
+       "status": "pass",
+       "message": "Markush groups use the closed transition 組成.",
+       "message_key": "check.tw.claims.markushOpenTransition.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準 第二篇第十章",
+       "diagnostics": null
+      }
+     ],
+     "omnibus": [
+      {
+       "status": "pass",
+       "message": "No omnibus claims found.",
+       "message_key": "check.tw.claims.omnibus.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法 §26 第2項",
+       "diagnostics": null
+      }
+     ],
+     "crm_non_transitory": [
+      {
+       "status": "pass",
+       "message": "No CRM claims missing 非暫態.",
+       "message_key": "check.tw.claims.crmNonTransitory.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法 §21",
+       "diagnostics": null
+      }
+     ],
+     "antecedent_basis": []
+    },
+    "abstract": {
+     "char_count": [
+      {
+       "status": "pass",
+       "message": "Abstract has 22 characters (within 250 limit).",
+       "message_key": "check.tw.abstract.charCount.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": {
+        "count": "22"
+       },
+       "reference": "專利法施行細則 §21",
+       "diagnostics": null
+      }
+     ],
+     "title_match": [
+      {
+       "status": "pass",
+       "message": "Title appears in the abstract.",
+       "message_key": "check.tw.abstract.titleMatch.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "commercial_language": [
+      {
+       "status": "pass",
+       "message": "No commercial language found in abstract.",
+       "message_key": "check.tw.abstract.commercialLanguage.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": null,
+       "reference": "專利法施行細則 §21",
+       "diagnostics": null
+      }
+     ],
+     "representative_drawing": [
+      {
+       "status": "verify",
+       "message": "No representative drawing designation found.",
+       "message_key": "check.tw.abstract.representativeDrawing.verify",
+       "details": null,
+       "details_key": "details.tw.representativeDrawing",
+       "details_params": null,
+       "reference": "專利法施行細則 §21",
+       "diagnostics": {
+        "reason_code": "missing_designation",
+        "has_drawings": true,
+        "figure_ref_count": 1,
+        "abstract_charlen": 23
+       }
+      }
+     ]
+    },
+    "drawings": {
+     "figure_count": [
+      {
+       "status": "pass",
+       "message": "1 figure(s) found.",
+       "message_key": "check.tw.drawings.figureCount.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": {
+        "count": "1"
+       },
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ],
+     "figures_sequential": [
+      {
+       "status": "pass",
+       "message": "Figures 1-1 are numbered sequentially.",
+       "message_key": "check.tw.drawings.figuresSequential.pass",
+       "details": null,
+       "details_key": null,
+       "details_params": {
+        "found_max": "1"
+       },
+       "reference": "專利審查基準",
+       "diagnostics": null
+      }
+     ]
+    }
+   },
+   "spec_support_terms": [],
+   "antecedent_issues": []
+  }
+ ]
+}

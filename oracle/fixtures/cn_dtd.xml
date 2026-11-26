@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE cn-application-body [
+  <!ENTITY boom "aaaaaaaaaa">
+]>
+<cn-application-body>
+  <description>
+    <invention-title>&boom;</invention-title>
+    <technical-field><p num="1">本发明涉及一种专利草稿检查系统。</p></technical-field>
+  </description>
+</cn-application-body>

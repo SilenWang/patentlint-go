@@ -21,14 +21,39 @@
    "bytes": 37008
   },
   {
+   "name": "cn_dtd.xml",
+   "sha256": "319fc98de12e07c049cc6d6d8760938da4642a6be2fde5d4857e491f5e8bb872",
+   "bytes": 331
+  },
+  {
+   "name": "cn_loc.docx",
+   "sha256": "14fe1ec55752fc69ea6a3aab6f00a4c19d07ef070549827806f0b973e11f78c6",
+   "bytes": 37008
+  },
+  {
    "name": "cn_ok.docx",
    "sha256": "1630d903526657536da228a1a5b905099c5ab798eeddbaac5d24170fe6031944",
    "bytes": 36985
   },
   {
+   "name": "cn_rejects.docx",
+   "sha256": "b1ae653b520c6a2e867676c7c5af32aa915e50e802cc7e8be655519ec9b5c609",
+   "bytes": 37012
+  },
+  {
    "name": "cn_unclear.docx",
    "sha256": "113e207e697af9ca60d27be461a4ee2bb276fee4cf2df2c828ba7bb6ab2112c5",
    "bytes": 37003
+  },
+  {
+   "name": "cn_xml.xml",
+   "sha256": "0bab6f2a4f12b6a1e9d6a5e442f1f62235ee31a5ff500ca200e9424e0033ddee",
+   "bytes": 1256
+  },
+  {
+   "name": "cn_zip.zip",
+   "sha256": "b225f85e0600e325e94c5260e1029604bb823998755d902be57f4ebd015fd54e",
+   "bytes": 813
   },
   {
    "name": "empty.docx",
@@ -51,6 +76,11 @@
    "bytes": 36908
   },
   {
+   "name": "tw_ante.docx",
+   "sha256": "a0173ad2cf5701719936b0af3b7998b684e6f0acd619167cd98d235c667e18a5",
+   "bytes": 37033
+  },
+  {
    "name": "tw_cycle.docx",
    "sha256": "fbed25deecc22d682e43c0d0fb2ef2e2d51197108503ce257ad969648fc546d3",
    "bytes": 37025
@@ -61,9 +91,24 @@
    "bytes": 37032
   },
   {
+   "name": "tw_loc.docx",
+   "sha256": "4c52407e9ee69607309b9f9ed343b591fad71fb4728d59460aa16c3aed7ed323",
+   "bytes": 37034
+  },
+  {
    "name": "tw_ok.docx",
    "sha256": "1bef963f187634b21bcd76ac68c3bd53584db710025aaee9e66a041aabd61e32",
    "bytes": 37031
+  },
+  {
+   "name": "tw_rejects.docx",
+   "sha256": "92bbaf0aafd9887fc1f1fc93ed0dd889c12141afb62cffb62ca52728eab37adb",
+   "bytes": 37010
+  },
+  {
+   "name": "tw_repeat.docx",
+   "sha256": "1b73b639411c22213b8f35c3a83cdc31f5a1f925cb4153a73f79537e23aae3dc",
+   "bytes": 37021
   },
   {
    "name": "us_ab.docx",
@@ -109,8 +154,23 @@
  "expected": [
   {
    "path": "oracle/expected/case_index.json",
-   "sha256": "aaac40adfa561d0dcd10d75e85c9b368f63ec6e9221fae9257c6f25614ce59eb",
-   "bytes": 5673
+   "sha256": "41e035bbc84add246ac755a3dde40b35b1806264ca493f0cd13a94b844a16969",
+   "bytes": 8457
+  },
+  {
+   "path": "oracle/expected/check_order.json",
+   "sha256": "dd0914bb15cb56b89a3c15afd1b93a64a505b29946f6a55f2c7c9fa0d8760293",
+   "bytes": 54327
+  },
+  {
+   "path": "oracle/expected/fixtures/cn_dtd.json",
+   "sha256": "edfc85abad9248a3fb383b6867889ef1811c4c7749b9f4a06a9b3f1f9d5f6f9c",
+   "bytes": 10247
+  },
+  {
+   "path": "oracle/expected/fixtures/cn_loc.json",
+   "sha256": "8035391688b7bc92ece6a0859a2bfb122d65747ffafb81e968bce8dcd0a0be62",
+   "bytes": 18286
   },
   {
    "path": "oracle/expected/fixtures/cn_ok.json",
@@ -118,9 +178,24 @@
    "bytes": 11514
   },
   {
+   "path": "oracle/expected/fixtures/cn_rejects.json",
+   "sha256": "8bc589449b973d0abdb29c7a24b964f9a7cd175cfd5874b1c411bdc25a0cb0d2",
+   "bytes": 12233
+  },
+  {
    "path": "oracle/expected/fixtures/cn_unclear.json",
    "sha256": "d9b1aff8ffb1afd533013231dab26310b19d1d08156cd2eb95ec42fa1d4cbd1a",
    "bytes": 15637
+  },
+  {
+   "path": "oracle/expected/fixtures/cn_xml.json",
+   "sha256": "a19f4b192675a5f40dee8c2a090ebc375e9fbc2923b68705038f8db671235161",
+   "bytes": 11659
+  },
+  {
+   "path": "oracle/expected/fixtures/cn_zip.json",
+   "sha256": "a19f4b192675a5f40dee8c2a090ebc375e9fbc2923b68705038f8db671235161",
+   "bytes": 11659
   },
   {
    "path": "oracle/expected/fixtures/empty.json",
@@ -138,14 +213,34 @@
    "bytes": 12488
   },
   {
+   "path": "oracle/expected/fixtures/tw_ante.json",
+   "sha256": "bb0123becbec277e84e196902002ca802355c7e298537c5069312513968831a6",
+   "bytes": 15337
+  },
+  {
    "path": "oracle/expected/fixtures/tw_cycle.json",
    "sha256": "32b3fd0b04e5d86320c281bf5fb6881bd4742cffff8ac75c0bc26a61029fd946",
    "bytes": 13483
   },
   {
+   "path": "oracle/expected/fixtures/tw_loc.json",
+   "sha256": "69ab34cb294cfcd889b1d8df13192b7f1a6022e5e80620b65f47b72ac009b717",
+   "bytes": 15349
+  },
+  {
    "path": "oracle/expected/fixtures/tw_ok.json",
    "sha256": "da9c92395d5d61e0b0cde7853a688aabc3da9e0f9d11b5a86a4096c7f1dde3f4",
    "bytes": 13680
+  },
+  {
+   "path": "oracle/expected/fixtures/tw_rejects.json",
+   "sha256": "453d4871707a3446e4c1c8aab14f39e6c231bd66159602afabc389470e29a6eb",
+   "bytes": 12928
+  },
+  {
+   "path": "oracle/expected/fixtures/tw_repeat.json",
+   "sha256": "1d3d4cbcab40c826ebfb3226a09555b800fd314e73b4dee4319ee58ff570f746",
+   "bytes": 16913
   },
   {
    "path": "oracle/expected/fixtures/us_ab.json",

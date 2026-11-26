@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cn-application-body>
+  <application-reference appl-type="invention"/>
+  <description>
+    <invention-title>一种专利草稿检查系统</invention-title>
+    <technical-field><p num="1">本发明涉及一种专利草稿检查系统。</p></technical-field>
+    <background-art><p num="2">现有专利草稿容易出现错误。</p></background-art>
+    <disclosure><p num="3">本发明提供一种专利草稿检查系统，包括处理器与存储器。</p></disclosure>
+    <description-of-drawings><p num="4">图1为系统框图。</p></description-of-drawings>
+    <mode-for-invention><p num="5">如图1所示，系统10包括处理器20与存储器30。</p></mode-for-invention>
+  </description>
+  <cn-claims>
+    <claim num="1"><claim-text>1. 一种专利草稿检查系统，其特征在于，包括：处理器；以及存储器。</claim-text></claim>
+    <claim num="2"><claim-text>2. 如权利要求1所述的系统，其特征在于，所述处理器分析权利要求树。</claim-text></claim>
+  </cn-claims>
+  <cn-abstract><p>本发明公开一种专利草稿检查系统，用于检查专利草稿的缺陷。</p></cn-abstract>
+  <cn-drawings><figure num="1"/></cn-drawings>
+</cn-application-body>

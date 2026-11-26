@@ -275,7 +275,10 @@ def main() -> int:
         },
         "fixtures": [],
     }
-    for docx in sorted(FIXTURES.glob("*.docx")):
+    fixture_paths = sorted(
+        list(FIXTURES.glob("*.docx")) + list(FIXTURES.glob("*.xml")) + list(FIXTURES.glob("*.zip"))
+    )
+    for docx in fixture_paths:
         jur = jurisdiction_for(docx.name)
         raw = docx.read_bytes()
         entry = {
