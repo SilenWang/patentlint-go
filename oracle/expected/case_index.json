@@ -104,6 +104,15 @@
    "rubric_letter": "A-"
   },
   {
+   "fixture": "tw_ante.docx",
+   "jurisdiction": "TW",
+   "input_sha256": "a0173ad2cf5701719936b0af3b7998b684e6f0acd619167cd98d235c667e18a5",
+   "outcome": "report",
+   "output_sha256": "bb0123becbec277e84e196902002ca802355c7e298537c5069312513968831a6",
+   "check_items": 44,
+   "rubric_letter": "A"
+  },
+  {
    "fixture": "tw_cycle.docx",
    "jurisdiction": "TW",
    "input_sha256": "fbed25deecc22d682e43c0d0fb2ef2e2d51197108503ce257ad969648fc546d3",

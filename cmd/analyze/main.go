@@ -42,30 +42,7 @@ func main() {
 		jur = inferJurisdiction(path)
 	}
 
-	var result *pipeline.Result
-	switch strings.ToUpper(jur) {
-	case "US":
-		result, err = pipeline.RunUS(raw)
-	case "EPC":
-		result, err = pipeline.RunEPC(raw)
-	case "CN":
-		switch {
-		case strings.HasSuffix(strings.ToLower(path), ".xml"):
-			result, err = pipeline.RunCNXML(raw)
-		case strings.HasSuffix(strings.ToLower(path), ".zip"):
-			result, err = pipeline.RunCNZip(raw)
-		case strings.HasSuffix(strings.ToLower(path), ".docx"):
-			result, err = pipeline.RunCN(raw)
-		default:
-			fmt.Fprintf(os.Stderr, "Unsupported file type for CN jurisdiction: %s\n", path)
-			os.Exit(1)
-		}
-	case "TW":
-		result, err = pipeline.RunTW(raw)
-	default:
-		fmt.Fprintf(os.Stderr, "unknown jurisdiction %q\n", jur)
-		os.Exit(2)
-	}
+	result, err := analyse(path, jur, raw)
 	if err != nil {
 		if ce, ok := err.(*pipeline.CycleErrorWrapper); ok {
 			fmt.Printf("PL_ERR:claim_cycle|%s\n", ce.Error())
@@ -103,6 +80,43 @@ func main() {
 	}
 	os.Stdout.Write(body)
 }
+
+// analyse routes a document to its jurisdiction pipeline. CN additionally
+// routes by container: the CNIPA parser reads .xml and converter .zip
+// packages, while .docx goes through the 五书 loader.
+func analyse(path, jur string, raw []byte) (*pipeline.Result, error) {
+	switch strings.ToUpper(jur) {
+	case "US":
+		return pipeline.RunUS(raw)
+	case "EPC":
+		return pipeline.RunEPC(raw)
+	case "CN":
+		lower := strings.ToLower(path)
+		switch {
+		case strings.HasSuffix(lower, ".xml"):
+			return pipeline.RunCNXML(raw)
+		case strings.HasSuffix(lower, ".zip"):
+			return pipeline.RunCNZip(raw)
+		case strings.HasSuffix(lower, ".docx"):
+			return pipeline.RunCN(raw)
+		default:
+			return nil, &unsupportedTypeError{path: path}
+		}
+	case "TW":
+		return pipeline.RunTW(raw)
+	}
+	return nil, &unknownJurisdictionError{jur: jur}
+}
+
+type unsupportedTypeError struct{ path string }
+
+func (e *unsupportedTypeError) Error() string {
+	return "Unsupported file type for CN jurisdiction: " + e.path
+}
+
+type unknownJurisdictionError struct{ jur string }
+
+func (e *unknownJurisdictionError) Error() string { return "unknown jurisdiction " + e.jur }
 
 func inferJurisdiction(path string) string {
 	base := path

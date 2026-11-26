@@ -34,6 +34,7 @@ const (
 
 var (
 	bodyCrossRefDigits = rx.MustCompile(`\bclaims?\s+(\d+)\b`)
+	bodyCrossRefCJK    = rx.MustCompile(`(?:請求項|权利要求|權利要求)\s*(\d+)`)
 	nextWordAfterTerm  = rx.MustCompile(`\s*([A-Za-z一-鿿]{1,20})`)
 )
 
@@ -238,6 +239,10 @@ func ExtractAntecedentBasis(findings []*contract.OrderedMap, totalClaims int) *c
 			n := atoiStr(m.Group(1))
 			refs[n] = true
 		}
+		for _, m := range bodyCrossRefCJK.FindAll(ct) {
+			n := atoiStr(m.Group(1))
+			refs[n] = true
+		}
 		list := []int{}
 		for r := range refs {
 			if int64(r) != cid {
@@ -396,6 +401,9 @@ func ExtractAntecedentBasis(findings []*contract.OrderedMap, totalClaims int) *c
 			V("context_after", after),
 			I("claim_text_charlen", len([]rune(claimText))),
 		)
+		if v, ok := findingMap(f, "term_in_symbol_table"); ok {
+			out.Set("term_in_symbol_table", v)
+		}
 
 		if anc, ok := findingMap(f, "ancestor_claim_ids"); ok {
 			ancText := findingString(f, "ancestor_match_text")
@@ -414,9 +422,6 @@ func ExtractAntecedentBasis(findings []*contract.OrderedMap, totalClaims int) *c
 			out.Set("ancestor_char_offset", ancOffset)
 			out.Set("ancestor_context_before", ancBefore)
 			out.Set("ancestor_context_after", ancAfter)
-		}
-		if v, ok := findingMap(f, "term_in_symbol_table"); ok {
-			out.Set("term_in_symbol_table", v)
 		}
 		outFindings = append(outFindings, out)
 	}

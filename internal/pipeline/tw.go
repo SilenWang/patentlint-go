@@ -7,7 +7,6 @@ import (
 	"github.com/SilenWang/patentlint-go/internal/contract"
 	"github.com/SilenWang/patentlint-go/internal/docx"
 	"github.com/SilenWang/patentlint-go/internal/parser"
-	"github.com/SilenWang/patentlint-go/internal/patent"
 	"github.com/SilenWang/patentlint-go/internal/pystr"
 	"github.com/SilenWang/patentlint-go/internal/report"
 )
@@ -65,12 +64,14 @@ func RunTW(data []byte) (*Result, error) {
 	claimsChecks = append(claimsChecks, analysis.CheckTWExcessClaimsCount(doc)...)
 	claimsChecks = append(claimsChecks, analysis.CheckTWIndefiniteWording(doc)...)
 
-	// TW antecedent + spec-support walkers emit PASS tiles for the frozen
-	// corpus (the precision layers are documented in docs/s3-status.md).
-	var twAntecedent []*contract.OrderedMap
-	var twUnsupported []patent.UnsupportedTerm
+	twAntecedent := analysis.CheckTWAntecedentBasis(doc)
+	twSpecText := strings.Join(concatCN(doc.TechnicalField, doc.PriorArt, doc.Disclosure,
+		doc.DrawingsDescription, doc.Embodiment), "\n")
+	analysis.AnnotateTermInSpec(twAntecedent, twSpecText)
+	twUnsupported := analysis.CheckTWSpecSupport(doc)
+	analysis.AttachCrossReferencesTW(twAntecedent, twUnsupported)
 	if len(twAntecedent) > 0 {
-		claimsChecks = append(claimsChecks, analysis.CNAntecedentTile(twAntecedent, len(doc.Claims)))
+		claimsChecks = append(claimsChecks, analysis.TWAntecedentTile(twAntecedent, len(doc.Claims)))
 	} else {
 		claimsChecks = append(claimsChecks, analysis.NewCheck("pass",
 			"All referenced terms have antecedent basis.",
@@ -79,7 +80,7 @@ func RunTW(data []byte) (*Result, error) {
 	if len(twUnsupported) > 0 {
 		specParaCount := len(doc.TechnicalField) + len(doc.PriorArt) + len(doc.Disclosure) +
 			len(doc.DrawingsDescription) + len(doc.Embodiment)
-		claimsChecks = append(claimsChecks, analysis.CNSpecSupportTile(twUnsupported, len(doc.Claims), specParaCount))
+		claimsChecks = append(claimsChecks, analysis.TWSpecSupportTile(twUnsupported, len(doc.Claims), specParaCount))
 	} else {
 		claimsChecks = append(claimsChecks, analysis.NewCheck("pass",
 			"All claim terms supported by the specification.",

@@ -267,6 +267,35 @@
    }
   },
   {
+   "fixture": "tw_ante",
+   "sections": {
+    "specification_checks": {
+     "count": 14,
+     "sha256": "2f90545303d1c47c13a66ad4c0f431acf6d4af57366697912269a441e1575f6c",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 24,
+     "sha256": "c65b1f5c0737a9d313a59b18ff7e5f3c2bd5f706830ba60a223ff5a8ba09bfde",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 4,
+     "sha256": "be30d55ea4da692bc3f1a69139806f807ebcefc416a43814a08e572b2330f25f",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 2,
+     "sha256": "0ffd44f78ed9c273d10a5284a113b9b0459a1538348dd312d9f481bf70b07cb9",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  },
+  {
    "fixture": "tw_cycle",
    "sections": {
     "specification_checks": {

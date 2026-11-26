@@ -71,6 +71,11 @@
    "bytes": 36908
   },
   {
+   "name": "tw_ante.docx",
+   "sha256": "a0173ad2cf5701719936b0af3b7998b684e6f0acd619167cd98d235c667e18a5",
+   "bytes": 37033
+  },
+  {
    "name": "tw_cycle.docx",
    "sha256": "fbed25deecc22d682e43c0d0fb2ef2e2d51197108503ce257ad969648fc546d3",
    "bytes": 37025
@@ -134,8 +139,8 @@
  "expected": [
   {
    "path": "oracle/expected/case_index.json",
-   "sha256": "7a211f9c3138ba4c2c462d927285f0385e4d22eced45dfa2c6c4df5d29daaa3a",
-   "bytes": 7221
+   "sha256": "4a0b68a4aacec0a931f8c23957e01df9f69df2b4fee1acd50de8e649c0336640",
+   "bytes": 7530
   },
   {
    "path": "oracle/expected/check_order.json",
@@ -186,6 +191,11 @@
    "path": "oracle/expected/fixtures/epc_xref.json",
    "sha256": "6de703f2bfeb09f2fa18c619dc488aad86b6391e37d3c4d6b1f4005b50e4b472",
    "bytes": 12488
+  },
+  {
+   "path": "oracle/expected/fixtures/tw_ante.json",
+   "sha256": "bb0123becbec277e84e196902002ca802355c7e298537c5069312513968831a6",
+   "bytes": 15337
   },
   {
    "path": "oracle/expected/fixtures/tw_cycle.json",

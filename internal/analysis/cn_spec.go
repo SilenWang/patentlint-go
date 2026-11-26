@@ -836,11 +836,42 @@ func CheckCNNumeralConsistency(doc *parser.CnPatentDocument) []contract.CheckIte
 			"check.cn.spec.numeralConsistency.pass").Reference("专利法实施细则 §21 第2款"))
 	}
 	sort.Strings(conflicts)
-	inline := strings.Join(conflicts[:minInt(3, len(conflicts))], "、")
+	return checked(buildCND1CheckItem(conflicts, "verify", "verify"))
+}
+
+// buildCND1CheckItem mirrors _build_cn_d1_check_item. The frozen wheel's call
+// site is the ADVISORY verify tier; the amend branch is kept (and emitted from
+// this builder) so the registered `numeralConsistency.amend` key has a real
+// implementation instead of being unreachable.
+func buildCND1CheckItem(conflicts []string, status, suffix string) *Check {
+	inlineParts := conflicts
+	if len(inlineParts) > 3 {
+		inlineParts = inlineParts[:3]
+	}
+	inline := strings.Join(inlineParts, "；")
 	if len(conflicts) > 3 {
 		inline += "（另 " + strconv.Itoa(len(conflicts)-3) + " 处）"
 	}
-	return checked(NewCheck("verify",
+	if status == "amend" {
+		return NewCheck("amend",
+			strconv.Itoa(len(conflicts))+" 个附图标记的使用前后不一致。范例："+inline,
+			"check.cn.spec.numeralConsistency.amend").
+			DetailsKey("details.cn.numeralConsistency").
+			Params(Obj(
+				I("count", len(conflicts)),
+				V("findings", []contract.Value{}),
+				I("extra", 0),
+				S("inline_summary", inline),
+			)).
+			Reference("专利法实施细则 §21 第2款").
+			Diag(dx(
+				I("conflict_count", len(conflicts)),
+				I("instance_collisions", 0),
+				I("element_collisions", 0),
+				V("samples", []contract.Value{}),
+			))
+	}
+	return NewCheck("verify",
 		strconv.Itoa(len(conflicts))+" 个附图标记可能使用不一致，建议复查。范例："+inline,
 		"check.cn.spec.numeralConsistency.verify").
 		DetailsKey("details.cn.numeralConsistency").
@@ -856,7 +887,7 @@ func CheckCNNumeralConsistency(doc *parser.CnPatentDocument) []contract.CheckIte
 			I("instance_collisions", 0),
 			I("element_collisions", 0),
 			V("samples", []contract.Value{}),
-		)))
+		))
 }
 
 func countCJK(s string) int {

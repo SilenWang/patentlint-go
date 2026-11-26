@@ -22,10 +22,11 @@ evidence and the documented precision layers.
 | US chain: sections, claims, spec, §112 walkers, rubric, report | done (S2) | `pixi run analyze:diff` — 8/8 reports byte-identical + the frozen cycle error |
 | EPC chain (G1–G7) | done (S2) | `pixi run analyze:diff` — `epc_min` / `epc_xref` byte-identical, `epc_cycle` frozen contract error |
 | Check-emission coverage 341 live / 5 dead / 4 unregistered | done (S2) | `pixi run coverage`, gate in `cmd/coverage/main_test.go` |
-| CN DOCX chain: 五书 grouping, claim parser, 24+9+3+3 checks | done (S3) | `pixi run analyze:diff` — `cn_ok` / `cn_unclear` / `cn_rejects` byte-identical |
-| TW DOCX chain: `【】` grouping, symbol table, 23+14+4+2 checks | done (S3) | `pixi run analyze:diff` — `tw_ok` / `tw_rejects` byte-identical |
+| CN DOCX chain: 五书 grouping, claim parser, 9+21+3+3 checks (36) | done (S3) | `pixi run analyze:diff` — `cn_ok` / `cn_unclear` / `cn_rejects` byte-identical |
+| TW DOCX chain: `【】` grouping, symbol table, 14+24+4+2 checks (44) | done (S3) | `pixi run analyze:diff` — `tw_ok` / `tw_rejects` / `tw_ante` byte-identical |
+| TW antecedent walker + §26 第2項 spec support | done (S3) | `tw_ante` — `antecedentBasis.verify` tile + one finding |
 | CNIPA XML / ZIP (ST.36) + unified input errors | done (S3) | `cn_xml`, `cn_zip`, `cn_dtd` byte-identical; `TestParseCNIPAXML*` |
-| Coverage reconciled with the runtime union (Go 331 emitted) | done (S3) | `pixi run coverage`, `docs/s3-status.md` |
+| Coverage reconciled with the runtime union (Go 335 emitted; per-key table) | done (S3) | `pixi run coverage`, `docs/s3-status.md` |
 
 ## Quick start
 
