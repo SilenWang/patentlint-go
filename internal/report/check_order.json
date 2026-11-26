@@ -1,0 +1,2427 @@
+{
+ "count": 346,
+ "entries": {
+  "check.spec.trackedChanges.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 10
+  },
+  "check.cn.spec.trackedChanges.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 10
+  },
+  "checks.required_sections_missing": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 20
+  },
+  "checks.required_sections_pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 20
+  },
+  "checks.optional_section_missing": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 20
+  },
+  "check.cn.spec.requiredSections.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 20
+  },
+  "check.cn.spec.requiredSections.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 20
+  },
+  "check.tw.spec.requiredSections.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 20
+  },
+  "check.tw.spec.requiredSections.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 20
+  },
+  "check.cn.spec.sectionOrdering.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 30
+  },
+  "check.cn.spec.sectionOrdering.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 30
+  },
+  "check.tw.spec.sectionOrdering.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 30
+  },
+  "check.tw.spec.sectionOrdering.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 30
+  },
+  "check.spec.paragraphSequential.missing": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 40
+  },
+  "check.spec.paragraphSequential.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 40
+  },
+  "check.spec.paragraphSequential.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 40
+  },
+  "check.cn.spec.paragraphNumbering.amendDocx": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 40
+  },
+  "check.cn.spec.paragraphNumbering.amendXmlDuplicate": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 40
+  },
+  "check.cn.spec.paragraphNumbering.amendXmlGap": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 40
+  },
+  "check.cn.spec.paragraphNumbering.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 40
+  },
+  "check.tw.spec.paragraphNumbering.amendFormat": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 40
+  },
+  "check.tw.spec.paragraphNumbering.amendGap": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 40
+  },
+  "check.tw.spec.paragraphNumbering.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 40
+  },
+  "check.spec.paragraphEnding.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 50
+  },
+  "check.spec.paragraphEnding.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 50
+  },
+  "check.cn.spec.paragraphEnding.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 50
+  },
+  "check.cn.spec.paragraphEnding.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 50
+  },
+  "check.tw.spec.paragraphEnding.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 50
+  },
+  "check.tw.spec.paragraphEnding.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 50
+  },
+  "check.tw.crossRef.bracketFormat.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 60
+  },
+  "check.tw.crossRef.bracketFormat.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 60
+  },
+  "check.cn.spec.figureRefConsistency.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 10
+  },
+  "check.cn.spec.figureRefConsistency.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 10
+  },
+  "check.tw.spec.figureRefConsistency.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 10
+  },
+  "check.tw.spec.figureRefConsistency.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 10
+  },
+  "check.cn.spec.patentTypeTerminology.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 20
+  },
+  "check.cn.spec.patentTypeTerminology.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 20
+  },
+  "check.tw.spec.patentTypeTerminology.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 20
+  },
+  "check.tw.spec.patentTypeTerminology.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 20
+  },
+  "check.spec.title.amendContent": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 30
+  },
+  "check.spec.title.amendLength": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 30
+  },
+  "check.spec.title.amendMissing": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 30
+  },
+  "check.spec.title.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 30
+  },
+  "check.spec.title.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 30
+  },
+  "check.cn.spec.title.amendContent": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 30
+  },
+  "check.cn.spec.title.amendLength": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 30
+  },
+  "check.cn.spec.title.amendMissing": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 30
+  },
+  "check.cn.spec.title.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 30
+  },
+  "check.tw.spec.title.amendContent": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 30
+  },
+  "check.tw.spec.title.amendMissing": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 30
+  },
+  "check.tw.spec.title.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 30
+  },
+  "check.cn.spec.claimReference.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 40
+  },
+  "check.cn.spec.claimReference.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 40
+  },
+  "check.tw.spec.claimReference.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 40
+  },
+  "check.tw.spec.claimReference.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 40
+  },
+  "check.cn.spec.numeralConsistency.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 15
+  },
+  "check.cn.spec.numeralConsistency.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 15
+  },
+  "check.cn.spec.numeralConsistency.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 15
+  },
+  "check.tw.spec.numeralConsistency.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 15
+  },
+  "check.tw.spec.numeralConsistency.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 15
+  },
+  "check.tw.spec.numeralConsistency.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 15
+  },
+  "check.tw.spec.symbolTableCoverage.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 55
+  },
+  "check.tw.spec.symbolTableCoverage.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 55
+  },
+  "check.tw.spec.symbolTablePresence.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 50
+  },
+  "check.tw.spec.symbolTablePresence.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 50
+  },
+  "check.tw.spec.symbolTableConsistency.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 60
+  },
+  "check.tw.spec.symbolTableConsistency.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 60
+  },
+  "check.tw.spec.indigenousTerms.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 65
+  },
+  "check.tw.spec.indigenousTerms.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 65
+  },
+  "check.spec.sequenceListing.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 70
+  },
+  "check.spec.sequenceListing.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 70
+  },
+  "check.spec.crossReference.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 80
+  },
+  "check.spec.crossReference.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 80
+  },
+  "check.spec.priorArt.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 90
+  },
+  "check.spec.priorArt.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 90
+  },
+  "check.spec.restrictiveWording.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 100
+  },
+  "check.spec.restrictiveWording.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 100
+  },
+  "check.spec.scopeLimitWording.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 105
+  },
+  "check.spec.scopeLimitWording.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 105
+  },
+  "check.spec.numeralConsistency.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 15
+  },
+  "check.spec.numeralConsistency.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 15
+  },
+  "check.spec.numeralConsistency.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 15
+  },
+  "check.spec.drawings": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 110
+  },
+  "check.tw.crossRef.symbolVsRepDrawing.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 120
+  },
+  "check.tw.crossRef.symbolVsRepDrawing.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 120
+  },
+  "check.drawings.count": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 10
+  },
+  "check.cn.drawings.figureCount.pass": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 10
+  },
+  "check.tw.drawings.figureCount.pass": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 10
+  },
+  "check.drawings.singleFigure.amend": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 20
+  },
+  "check.drawings.singleFigure.pass": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 20
+  },
+  "check.drawings.priorArt.verify": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 30
+  },
+  "check.drawings.priorArt.pass": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 30
+  },
+  "check.cn.drawings.priorArt.verify": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 30
+  },
+  "check.cn.drawings.priorArt.pass": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 30
+  },
+  "check.drawings.sequential.amend": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 40
+  },
+  "check.drawings.sequential.pass": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 40
+  },
+  "check.cn.drawings.figuresSequential.amend": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 40
+  },
+  "check.cn.drawings.figuresSequential.pass": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 40
+  },
+  "check.cn.drawings.figuresSequential.passNone": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 40
+  },
+  "check.tw.drawings.figuresSequential.amend": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 40
+  },
+  "check.tw.drawings.figuresSequential.pass": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 40
+  },
+  "check.tw.drawings.figuresSequential.passNone": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 40
+  },
+  "checks.figure_xref_orphaned_brief": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 50
+  },
+  "checks.figure_xref_orphaned_detailed": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 50
+  },
+  "checks.figure_xref_pass": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 50
+  },
+  "check.claims.sequential.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 10
+  },
+  "check.claims.sequential.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 10
+  },
+  "check.claims.dependencyFormat.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 20
+  },
+  "check.claims.dependencyFormat.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 20
+  },
+  "check.cn.claims.sequential.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 10
+  },
+  "check.cn.claims.sequential.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 10
+  },
+  "check.tw.claims.sequential.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 10
+  },
+  "check.tw.claims.sequential.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 10
+  },
+  "check.cn.claims.dependencyFormat.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 20
+  },
+  "check.cn.claims.dependencyFormat.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 20
+  },
+  "check.tw.claims.dependencyFormat.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 20
+  },
+  "check.tw.claims.dependencyFormat.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 20
+  },
+  "check.cn.claims.independentPreamble.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 22
+  },
+  "check.cn.claims.independentPreamble.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 22
+  },
+  "check.tw.claims.independentPreamble.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 22
+  },
+  "check.tw.claims.independentPreamble.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 22
+  },
+  "check.claims.multipleDependent.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 25
+  },
+  "check.claims.multipleDependent.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 25
+  },
+  "check.claims.chainedMultiDep.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 27
+  },
+  "check.claims.chainedMultiDep.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 27
+  },
+  "check.claims.selfDependent.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 30
+  },
+  "check.claims.selfDependent.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 30
+  },
+  "check.cn.claims.selfDependent.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 30
+  },
+  "check.cn.claims.selfDependent.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 30
+  },
+  "check.tw.claims.selfDependent.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 30
+  },
+  "check.tw.claims.selfDependent.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 30
+  },
+  "check.tw.claims.circularDependency.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 40
+  },
+  "check.tw.claims.circularDependency.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 40
+  },
+  "check.cn.claims.forwardDependency.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 50
+  },
+  "check.cn.claims.forwardDependency.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 50
+  },
+  "check.tw.claims.forwardDependency.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 50
+  },
+  "check.tw.claims.forwardDependency.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 50
+  },
+  "check.cn.claims.singleSentence.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 60
+  },
+  "check.cn.claims.singleSentence.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 60
+  },
+  "check.tw.claims.singleSentence.amendMissingPeriod": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 60
+  },
+  "check.tw.claims.singleSentence.amendMultiSentence": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 60
+  },
+  "check.tw.claims.singleSentence.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 60
+  },
+  "check.cn.claims.refNumeralParens.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 70
+  },
+  "check.cn.claims.refNumeralParens.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 70
+  },
+  "check.tw.claims.refNumeralParens.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 70
+  },
+  "check.tw.claims.refNumeralParens.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 70
+  },
+  "check.cn.claims.subjectConsistency.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 80
+  },
+  "check.cn.claims.subjectConsistency.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 80
+  },
+  "check.cn.claims.subjectConsistencyParseUnclear": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 80
+  },
+  "check.tw.claims.subjectConsistency.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 80
+  },
+  "check.tw.claims.subjectConsistency.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 80
+  },
+  "check.tw.claims.subjectConsistencyParseUnclear": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 80
+  },
+  "check.claims.missingTransition": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 90
+  },
+  "check.claims.transitionsPresent": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 90
+  },
+  "check.cn.claims.transitionPhrase.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 90
+  },
+  "check.cn.claims.transitionPhrase.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 90
+  },
+  "check.tw.claims.transitionPhrase.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 90
+  },
+  "check.tw.claims.transitionPhrase.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 90
+  },
+  "check.cn.claims.dependentOrdering.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 100
+  },
+  "check.cn.claims.dependentOrdering.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 100
+  },
+  "check.cn.claims.twTerminology.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 10
+  },
+  "check.cn.claims.twTerminology.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 10
+  },
+  "check.tw.claims.cnTerminology.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 10
+  },
+  "check.tw.claims.cnTerminology.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 10
+  },
+  "check.cn.claims.specReference.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 20
+  },
+  "check.cn.claims.specReference.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 20
+  },
+  "check.tw.claims.specDrawingRef.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 20
+  },
+  "check.tw.claims.specDrawingRef.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 20
+  },
+  "check.cn.claims.multiMultiDep.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 30
+  },
+  "check.cn.claims.multiMultiDep.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 30
+  },
+  "check.tw.claims.multiDepOnMultiDep.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 30
+  },
+  "check.tw.claims.multiDepOnMultiDep.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 30
+  },
+  "check.tw.claims.multiDepAlternative.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 40
+  },
+  "check.tw.claims.multiDepAlternative.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 40
+  },
+  "check.tw.claims.titleSubjectMatch.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 50
+  },
+  "check.tw.claims.titleSubjectMatch.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 50
+  },
+  "check.tw.claims.symbolTableConsistency.noClaimNumerals": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 60
+  },
+  "check.tw.claims.symbolTableConsistency.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 60
+  },
+  "check.tw.claims.symbolTableConsistency.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 60
+  },
+  "check.cn.claims.connectionRelationships.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 70
+  },
+  "check.cn.claims.connectionRelationships.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 70
+  },
+  "check.tw.claims.connectionRelationships.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 70
+  },
+  "check.tw.claims.connectionRelationships.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 70
+  },
+  "check.cn.claims.excessClaims.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 75
+  },
+  "check.cn.claims.excessClaims.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 75
+  },
+  "check.tw.claims.excessClaims.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 75
+  },
+  "check.tw.claims.excessClaims.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 75
+  },
+  "check.claims.restrictiveAbsolutes.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 80
+  },
+  "check.claims.restrictiveAbsolutes.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 80
+  },
+  "check.claims.indefiniteWording.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 82
+  },
+  "check.claims.indefiniteWording.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 82
+  },
+  "check.cn.claims.indefiniteWording.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 82
+  },
+  "check.cn.claims.indefiniteWording.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 82
+  },
+  "check.tw.claims.indefiniteWording.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 82
+  },
+  "check.tw.claims.indefiniteWording.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 82
+  },
+  "check.claims.excessClaims.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 85
+  },
+  "check.claims.excessClaims.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 85
+  },
+  "check.claims.meansFunction.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 10
+  },
+  "check.claims.meansFunction.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 10
+  },
+  "check.claims.antecedentBasis.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 20
+  },
+  "check.claims.antecedentBasis.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 20
+  },
+  "check.cn.claims.antecedentBasis.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 20
+  },
+  "check.cn.claims.antecedentBasis.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 20
+  },
+  "check.tw.claims.antecedentBasis.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 20
+  },
+  "check.tw.claims.antecedentBasis.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 20
+  },
+  "checks.spec_support_pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 30
+  },
+  "checks.spec_support_unsupported_terms": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 30
+  },
+  "check.cn.claims.specSupport.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 30
+  },
+  "check.cn.claims.specSupport.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 30
+  },
+  "check.tw.claims.specSupport.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 30
+  },
+  "check.tw.claims.specSupport.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 30
+  },
+  "checks.preamble_cross_category_mismatch": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 40
+  },
+  "checks.preamble_cross_category_pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 40
+  },
+  "checks.preamble_indefinite_article": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 40
+  },
+  "checks.preamble_noun_mismatch": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 40
+  },
+  "checks.preamble_parse_unclear": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 40
+  },
+  "claims.jepsonPriorArt": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 50
+  },
+  "claims.crmNonTransitory": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 50
+  },
+  "claims.markushOpenTransition": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 50
+  },
+  "claims.omnibusClaim": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 50
+  },
+  "claims.specialFormatsPass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 50
+  },
+  "check.cn.claims.omnibus.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 50
+  },
+  "check.cn.claims.omnibus.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 50
+  },
+  "check.cn.claims.markushOpenTransition.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 50
+  },
+  "check.cn.claims.markushOpenTransition.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 50
+  },
+  "check.cn.claims.crmNonTransitory.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 50
+  },
+  "check.cn.claims.crmNonTransitory.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 50
+  },
+  "check.tw.claims.markushOpenTransition.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 50
+  },
+  "check.tw.claims.markushOpenTransition.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 50
+  },
+  "check.tw.claims.omnibus.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 50
+  },
+  "check.tw.claims.omnibus.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 50
+  },
+  "check.tw.claims.crmNonTransitory.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 50
+  },
+  "check.tw.claims.crmNonTransitory.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 50
+  },
+  "claims.extraPeriod": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 60
+  },
+  "claims.missingPeriod": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 60
+  },
+  "claims.whereinComma": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 60
+  },
+  "claims.punctuationPass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 60
+  },
+  "check.claims.overview": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 99
+  },
+  "check.abstract.wordCount.amend": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 10
+  },
+  "check.abstract.wordCount.pass": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 10
+  },
+  "check.cn.abstract.charCount.amend": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 10
+  },
+  "check.cn.abstract.charCount.pass": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 10
+  },
+  "check.tw.abstract.charCount.pass": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 10
+  },
+  "check.tw.abstract.charCount.amend": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 10
+  },
+  "check.cn.abstract.titleMatch.pass": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 20
+  },
+  "check.cn.abstract.titleMatch.passCompound": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 20
+  },
+  "check.cn.abstract.titleMatch.verify": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 20
+  },
+  "check.tw.abstract.titleMatch.pass": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 20
+  },
+  "check.tw.abstract.titleMatch.passCompound": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 20
+  },
+  "check.tw.abstract.titleMatch.verify": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 20
+  },
+  "check.cn.abstract.commercialLanguage.amend": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 30
+  },
+  "check.cn.abstract.commercialLanguage.pass": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 30
+  },
+  "check.tw.abstract.commercialLanguage.amend": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 30
+  },
+  "check.tw.abstract.commercialLanguage.pass": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 30
+  },
+  "check.abstract.legalPhraseology.verify": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 40
+  },
+  "check.abstract.legalPhraseology.pass": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 40
+  },
+  "check.abstract.meritLanguage.verify": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 42
+  },
+  "check.abstract.meritLanguage.pass": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 42
+  },
+  "check.abstract.impliedPhrases.amend": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 50
+  },
+  "check.abstract.impliedPhrases.pass": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 50
+  },
+  "check.abstract.structure.amend": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 60
+  },
+  "check.abstract.structure.pass": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 60
+  },
+  "check.tw.abstract.representativeDrawing.pass": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 70
+  },
+  "check.tw.abstract.representativeDrawing.verify": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 70
+  },
+  "check.epc.spec.requiredSections.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 20
+  },
+  "check.epc.spec.requiredSections.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 20
+  },
+  "check.epc.spec.sectionOrdering.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 30
+  },
+  "check.epc.spec.sectionOrdering.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 30
+  },
+  "check.epc.spec.paragraphNumbering.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 40
+  },
+  "check.epc.spec.paragraphNumbering.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 40
+  },
+  "check.epc.spec.paragraphEnding.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 50
+  },
+  "check.epc.spec.paragraphEnding.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 1,
+   "group_name": "SPEC_STRUCTURE",
+   "idx": 50
+  },
+  "check.epc.spec.figureRefConsistency.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 10
+  },
+  "check.epc.spec.figureRefConsistency.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 10
+  },
+  "check.epc.spec.figureRefConsistency.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 10
+  },
+  "check.epc.spec.numeralConsistency.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 15
+  },
+  "check.epc.spec.numeralConsistency.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 15
+  },
+  "check.epc.spec.numeralConsistency.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 15
+  },
+  "check.epc.spec.titleRequired.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 30
+  },
+  "check.epc.spec.titleRequired.verify": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 30
+  },
+  "check.epc.spec.titleRequired.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 30
+  },
+  "check.epc.spec.titleContent.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 35
+  },
+  "check.epc.spec.titleContent.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 35
+  },
+  "check.epc.spec.claimReferenceInSpec.amend": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 40
+  },
+  "check.epc.spec.claimReferenceInSpec.pass": {
+   "bucket": 1,
+   "bucket_name": "SPEC",
+   "group": 2,
+   "group_name": "SPEC_CONTENT",
+   "idx": 40
+  },
+  "check.epc.drawings.figureCount.pass": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 10
+  },
+  "check.epc.drawings.singleFigureLabel.verify": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 20
+  },
+  "check.epc.drawings.singleFigureLabel.pass": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 20
+  },
+  "check.epc.drawings.priorArtLabeling.verify": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 30
+  },
+  "check.epc.drawings.priorArtLabeling.pass": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 30
+  },
+  "check.epc.drawings.figuresSequential.amend": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 40
+  },
+  "check.epc.drawings.figuresSequential.pass": {
+   "bucket": 4,
+   "bucket_name": "DRAWINGS",
+   "group": 3,
+   "group_name": "DRAWINGS",
+   "idx": 40
+  },
+  "check.epc.claims.sequential.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 10
+  },
+  "check.epc.claims.sequential.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 10
+  },
+  "check.epc.claims.dependencyFormat.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 20
+  },
+  "check.epc.claims.dependencyFormat.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 20
+  },
+  "check.epc.claims.selfDependent.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 30
+  },
+  "check.epc.claims.selfDependent.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 30
+  },
+  "check.epc.claims.forwardDependency.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 50
+  },
+  "check.epc.claims.forwardDependency.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 50
+  },
+  "check.epc.claims.singleSentence.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 60
+  },
+  "check.epc.claims.singleSentence.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 60
+  },
+  "check.epc.claims.refSignsInParens.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 70
+  },
+  "check.epc.claims.refSignsInParens.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 70
+  },
+  "check.epc.claims.subjectConsistency.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 80
+  },
+  "check.epc.claims.subjectConsistency.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 80
+  },
+  "check.epc.claims.transitionPhrase.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 90
+  },
+  "check.epc.claims.transitionPhrase.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 4,
+   "group_name": "CLAIMS_STRUCTURE",
+   "idx": 90
+  },
+  "check.epc.claims.specReference.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 20
+  },
+  "check.epc.claims.specReference.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 20
+  },
+  "check.epc.claims.multiDepOnMultiDep.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 30
+  },
+  "check.epc.claims.multiDepOnMultiDep.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 30
+  },
+  "check.epc.claims.markushFormat.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 35
+  },
+  "check.epc.claims.markushFormat.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 35
+  },
+  "check.epc.claims.meansPlusFunction.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 40
+  },
+  "check.epc.claims.meansPlusFunction.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 40
+  },
+  "check.epc.claims.crmNonTransitory.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 45
+  },
+  "check.epc.claims.crmNonTransitory.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 45
+  },
+  "check.epc.claims.omnibus.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 50
+  },
+  "check.epc.claims.omnibus.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 50
+  },
+  "check.epc.claims.independentClaimCount.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 75
+  },
+  "check.epc.claims.independentClaimCount.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 75
+  },
+  "check.epc.claims.twoPartForm.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 95
+  },
+  "check.epc.claims.twoPartForm.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 95
+  },
+  "check.epc.claims.excessClaims.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 97
+  },
+  "check.epc.claims.excessClaims.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 5,
+   "group_name": "CLAIMS_CROSS_JURISDICTION",
+   "idx": 97
+  },
+  "check.epc.claims.punctuation.missingPeriod.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 5
+  },
+  "check.epc.claims.punctuation.extraPeriod.amend": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 5
+  },
+  "check.epc.claims.punctuation.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 5
+  },
+  "check.epc.claims.restrictiveAbsolutes.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 10
+  },
+  "check.epc.claims.restrictiveAbsolutes.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 10
+  },
+  "check.epc.claims.indefiniteWording.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 15
+  },
+  "check.epc.claims.indefiniteWording.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 15
+  },
+  "check.epc.claims.antecedentBasis.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 20
+  },
+  "check.epc.claims.antecedentBasis.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 20
+  },
+  "check.epc.claims.specSupport.verify": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 30
+  },
+  "check.epc.claims.specSupport.pass": {
+   "bucket": 2,
+   "bucket_name": "CLAIMS",
+   "group": 6,
+   "group_name": "CLAIMS_SECTION_112",
+   "idx": 30
+  },
+  "check.epc.abstract.wordCount.amend": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 10
+  },
+  "check.epc.abstract.wordCount.verify": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 10
+  },
+  "check.epc.abstract.wordCount.pass": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 10
+  },
+  "check.epc.abstract.titleMatch.verify": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 20
+  },
+  "check.epc.abstract.titleMatch.pass": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 20
+  },
+  "check.epc.abstract.claimReference.amend": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 30
+  },
+  "check.epc.abstract.claimReference.pass": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 30
+  },
+  "check.epc.abstract.structure.amend": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 60
+  },
+  "check.epc.abstract.structure.pass": {
+   "bucket": 3,
+   "bucket_name": "ABSTRACT",
+   "group": 7,
+   "group_name": "ABSTRACT",
+   "idx": 60
+  }
+ }
+}

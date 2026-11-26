@@ -17,10 +17,10 @@ import (
 )
 
 type report struct {
-	GoVersion      string           `json:"go_version"`
-	UnicodeVersion string           `json:"unicode_version"`
-	GoRuntime      string           `json:"go_runtime"`
-	Counts         map[string]int   `json:"counts"`
+	GoVersion      string            `json:"go_version"`
+	UnicodeVersion string            `json:"unicode_version"`
+	GoRuntime      string            `json:"go_runtime"`
+	Counts         map[string]int    `json:"counts"`
 	Hashes         map[string]string `json:"hashes"`
 }
 
@@ -81,11 +81,11 @@ func main() {
 		UnicodeVersion: unicode.Version,
 		GoRuntime:      runtime.GOOS + "/" + runtime.GOARCH,
 		Counts: map[string]int{
-			"word":   len(word),
-			"digit":  len(digit),
-			"letter": len(letter),
-			"number": len(number),
-			"space":  len(space),
+			"word":     len(word),
+			"digit":    len(digit),
+			"letter":   len(letter),
+			"number":   len(number),
+			"space":    len(space),
 			"rune_max": unicode.MaxRune,
 		},
 		Hashes: map[string]string{

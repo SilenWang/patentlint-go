@@ -4,7 +4,8 @@
 //
 // Native:  go run ./cmd/wasmspike
 // Wasm:    GOOS=js GOARCH=wasm CGO_ENABLED=0 go build -o dist/wasmspike.wasm ./cmd/wasmspike
-//          node "$(go env GOROOT)/lib/wasm/wasm_exec.js" dist/wasmspike.wasm
+//
+//	node "$(go env GOROOT)/lib/wasm/wasm_exec.js" dist/wasmspike.wasm
 package main
 
 import (

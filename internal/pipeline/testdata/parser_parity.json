@@ -1,0 +1,719 @@
+{
+ "fixtures": [
+  {
+   "fixture": "cn_cycle.docx",
+   "full_text_sha256": "be9c5781467c0fea31b9ed815abf35ed5d68ac0f871dd6c741e79996133bedac",
+   "paragraph_numberings": [],
+   "claim_numberings": [],
+   "missing_ending_paragraphs": [],
+   "improper_spec_paragraphs": [],
+   "improper_spec_phrases": "",
+   "has_tracked_changes": false,
+   "likely_patent": false,
+   "patent_detection_reason": "content_missing",
+   "title": "本发明公开一种专利草稿检查系统，用于检查专利草稿的缺陷。",
+   "claims_section": "",
+   "abstract_section": "",
+   "drawings_section": "",
+   "cross_reference_section": "",
+   "background_section": "",
+   "detailed_description_section": "",
+   "summary_section": "",
+   "support_text_sha256": "be9c5781467c0fea31b9ed815abf35ed5d68ac0f871dd6c741e79996133bedac",
+   "claims": [],
+   "us_mismatch": "CN",
+   "epc_mismatch": "CN",
+   "epc_unsupported_language": null
+  },
+  {
+   "fixture": "cn_ok.docx",
+   "full_text_sha256": "2768024e0c6fc0a09a0acbdee98765235d049f31831e05eb1e6c85dc85f75f6c",
+   "paragraph_numberings": [],
+   "claim_numberings": [],
+   "missing_ending_paragraphs": [],
+   "improper_spec_paragraphs": [],
+   "improper_spec_phrases": "",
+   "has_tracked_changes": false,
+   "likely_patent": false,
+   "patent_detection_reason": "content_missing",
+   "title": "本发明公开一种专利草稿检查系统，用于检查专利草稿的缺陷。",
+   "claims_section": "",
+   "abstract_section": "",
+   "drawings_section": "",
+   "cross_reference_section": "",
+   "background_section": "",
+   "detailed_description_section": "",
+   "summary_section": "",
+   "support_text_sha256": "2768024e0c6fc0a09a0acbdee98765235d049f31831e05eb1e6c85dc85f75f6c",
+   "claims": [],
+   "us_mismatch": "CN",
+   "epc_mismatch": "CN",
+   "epc_unsupported_language": null
+  },
+  {
+   "fixture": "cn_unclear.docx",
+   "full_text_sha256": "907cbd9ec2263b8633839b0a9fceaca0f4f8bd2b733bdda4c18ef8c793e93da4",
+   "paragraph_numberings": [],
+   "claim_numberings": [],
+   "missing_ending_paragraphs": [],
+   "improper_spec_paragraphs": [],
+   "improper_spec_phrases": "",
+   "has_tracked_changes": false,
+   "likely_patent": false,
+   "patent_detection_reason": "content_missing",
+   "title": "【摘要】一种专利草稿检查系统，用于检查专利草稿的缺失。",
+   "claims_section": "",
+   "abstract_section": "",
+   "drawings_section": "",
+   "cross_reference_section": "",
+   "background_section": "",
+   "detailed_description_section": "",
+   "summary_section": "",
+   "support_text_sha256": "907cbd9ec2263b8633839b0a9fceaca0f4f8bd2b733bdda4c18ef8c793e93da4",
+   "claims": [],
+   "us_mismatch": "CN",
+   "epc_mismatch": "CN",
+   "epc_unsupported_language": null
+  },
+  {
+   "fixture": "empty.docx",
+   "full_text_sha256": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9",
+   "paragraph_numberings": [],
+   "claim_numberings": [],
+   "missing_ending_paragraphs": [],
+   "improper_spec_paragraphs": [],
+   "improper_spec_phrases": "",
+   "has_tracked_changes": false,
+   "likely_patent": false,
+   "patent_detection_reason": "content_missing",
+   "title": "hello world",
+   "claims_section": "",
+   "abstract_section": "",
+   "drawings_section": "",
+   "cross_reference_section": "",
+   "background_section": "",
+   "detailed_description_section": "",
+   "summary_section": "",
+   "support_text_sha256": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9",
+   "claims": [],
+   "us_mismatch": null,
+   "epc_mismatch": null,
+   "epc_unsupported_language": null
+  },
+  {
+   "fixture": "epc_cycle.docx",
+   "full_text_sha256": "7f9480d0caf21616e684ad09cbbadd4a31cf54cf36b53530dcd3c6e277a36eaa",
+   "paragraph_numberings": [],
+   "claim_numberings": [],
+   "missing_ending_paragraphs": [],
+   "improper_spec_paragraphs": [],
+   "improper_spec_phrases": "",
+   "has_tracked_changes": false,
+   "likely_patent": true,
+   "patent_detection_reason": "patent_detected",
+   "title": "Method and apparatus for testing patent drafts",
+   "claims_section": "Claims\n1. A system comprising a processor and a memory.\n2. The system according to claim 3, wherein the processor analyses a claim tree.\n3. The system according to claim 2, wherein the memory stores a rubric.",
+   "abstract_section": "Abstract\nA system analyses a patent draft and reports drafting defects to a user for review.",
+   "drawings_section": "",
+   "cross_reference_section": "",
+   "background_section": "Background Art\nPatent drafts contain errors.",
+   "detailed_description_section": "Detailed Description of the Invention\nAs shown, system 10 comprises a processor 20 and a memory 30.",
+   "summary_section": "Summary of the Invention\nThe invention provides a system comprising a processor and a memory.",
+   "support_text_sha256": "f92990c96c098aebd19350cb809bcea81667ac5a2949aa72b7cd285274080947",
+   "claims": [
+    {
+     "id": 1,
+     "text": "A system comprising a processor and a memory.",
+     "independent": true,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [],
+     "quoted_references": []
+    },
+    {
+     "id": 2,
+     "text": "The system according to claim 3, wherein the processor analyses a claim tree.",
+     "independent": false,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [
+      3
+     ],
+     "quoted_references": [
+      3
+     ]
+    },
+    {
+     "id": 3,
+     "text": "The system according to claim 2, wherein the memory stores a rubric.",
+     "independent": false,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [
+      2
+     ],
+     "quoted_references": [
+      2
+     ]
+    }
+   ],
+   "us_mismatch": null,
+   "epc_mismatch": null,
+   "epc_unsupported_language": null
+  },
+  {
+   "fixture": "epc_min.docx",
+   "full_text_sha256": "1a68924f2190ecd9f04eba98e1831d22b2c6b2c3f4fa885f3a9e734c1683c26f",
+   "paragraph_numberings": [],
+   "claim_numberings": [],
+   "missing_ending_paragraphs": [],
+   "improper_spec_paragraphs": [],
+   "improper_spec_phrases": "",
+   "has_tracked_changes": false,
+   "likely_patent": true,
+   "patent_detection_reason": "patent_detected",
+   "title": "Method and apparatus for testing patent drafts",
+   "claims_section": "Claims\n1. A system comprising a processor and a memory.\n2. The system according to claim 1, wherein the processor analyses a claim tree.",
+   "abstract_section": "Abstract\nA system analyses a patent draft and reports drafting defects to a user for review.",
+   "drawings_section": "Brief Description of the Drawings\nFig. 1 is a block diagram of the system.",
+   "cross_reference_section": "",
+   "background_section": "Background Art\nPatent drafts contain errors.",
+   "detailed_description_section": "Detailed Description of the Invention\nAs shown in Fig. 1, system 10 comprises a processor 20 and a memory 30.",
+   "summary_section": "Summary of the Invention\nThe invention provides a system comprising a processor and a memory.",
+   "support_text_sha256": "6e17de3e332be5d67d40f7dcec888fb729bf9e0799f0f8f1514a08551bd0230d",
+   "claims": [
+    {
+     "id": 1,
+     "text": "A system comprising a processor and a memory.",
+     "independent": true,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [],
+     "quoted_references": []
+    },
+    {
+     "id": 2,
+     "text": "The system according to claim 1, wherein the processor analyses a claim tree.",
+     "independent": false,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [
+      1
+     ],
+     "quoted_references": [
+      1
+     ]
+    }
+   ],
+   "us_mismatch": null,
+   "epc_mismatch": null,
+   "epc_unsupported_language": null
+  },
+  {
+   "fixture": "epc_xref.docx",
+   "full_text_sha256": "5f4da960858902bb91bb444f121238389695c9a08ead4727bd9f9cf2808c93d4",
+   "paragraph_numberings": [],
+   "claim_numberings": [],
+   "missing_ending_paragraphs": [],
+   "improper_spec_paragraphs": [],
+   "improper_spec_phrases": "",
+   "has_tracked_changes": false,
+   "likely_patent": true,
+   "patent_detection_reason": "patent_detected",
+   "title": "METHOD AND APPARATUS FOR TESTING PATENT DRAFTS",
+   "claims_section": "CLAIMS\n1. A system comprising: a processor; and a memory storing instructions.\n2. The system of claim 1, wherein the processor analyzes a claim tree.",
+   "abstract_section": "ABSTRACT\nA system analyzes a patent draft and reports drafting defects for a user.",
+   "drawings_section": "DESCRIPTION OF THE DRAWINGS\nFIG. 1 shows the system. FIG. 2 shows a processor. FIG. 9 shows a memory.",
+   "cross_reference_section": "",
+   "background_section": "BACKGROUND OF THE INVENTION\nPatent drafting is error prone.",
+   "detailed_description_section": "DETAILED DESCRIPTION OF THE INVENTION\nAs shown in FIG. 1, a system 10 includes a processor 20.",
+   "summary_section": "SUMMARY OF THE INVENTION\nA system receives a patent draft.",
+   "support_text_sha256": "f47d12c6896434b46f8527bde421c2e2b98875ad9e3edce52201774154060a97",
+   "claims": [
+    {
+     "id": 1,
+     "text": "A system comprising: a processor; and a memory storing instructions.",
+     "independent": true,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [],
+     "quoted_references": []
+    },
+    {
+     "id": 2,
+     "text": "The system of claim 1, wherein the processor analyzes a claim tree.",
+     "independent": false,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [
+      1
+     ],
+     "quoted_references": [
+      1
+     ]
+    }
+   ],
+   "us_mismatch": null,
+   "epc_mismatch": null,
+   "epc_unsupported_language": null
+  },
+  {
+   "fixture": "tw_cycle.docx",
+   "full_text_sha256": "7b5d840c6cdb7ef771f0b71801be701497198cdbff4184e937704bf663cb994e",
+   "paragraph_numberings": [],
+   "claim_numberings": [],
+   "missing_ending_paragraphs": [],
+   "improper_spec_paragraphs": [],
+   "improper_spec_phrases": "",
+   "has_tracked_changes": false,
+   "likely_patent": false,
+   "patent_detection_reason": "content_missing",
+   "title": "【摘要】一種專利草稿檢查系統，用於檢查專利草稿之缺失。",
+   "claims_section": "",
+   "abstract_section": "",
+   "drawings_section": "",
+   "cross_reference_section": "",
+   "background_section": "",
+   "detailed_description_section": "",
+   "summary_section": "",
+   "support_text_sha256": "7b5d840c6cdb7ef771f0b71801be701497198cdbff4184e937704bf663cb994e",
+   "claims": [],
+   "us_mismatch": "TW",
+   "epc_mismatch": "TW",
+   "epc_unsupported_language": null
+  },
+  {
+   "fixture": "tw_cycle2.docx",
+   "full_text_sha256": "4ec9ed5c4be59c28938bc955256eff0a7224fe3cf972ae86f52ae971fc8115fc",
+   "paragraph_numberings": [],
+   "claim_numberings": [],
+   "missing_ending_paragraphs": [],
+   "improper_spec_paragraphs": [],
+   "improper_spec_phrases": "",
+   "has_tracked_changes": false,
+   "likely_patent": false,
+   "patent_detection_reason": "content_missing",
+   "title": "【摘要】一種專利草稿檢查系統，用於檢查專利草稿之缺失。",
+   "claims_section": "",
+   "abstract_section": "",
+   "drawings_section": "",
+   "cross_reference_section": "",
+   "background_section": "",
+   "detailed_description_section": "",
+   "summary_section": "",
+   "support_text_sha256": "4ec9ed5c4be59c28938bc955256eff0a7224fe3cf972ae86f52ae971fc8115fc",
+   "claims": [],
+   "us_mismatch": "TW",
+   "epc_mismatch": "TW",
+   "epc_unsupported_language": null
+  },
+  {
+   "fixture": "tw_ok.docx",
+   "full_text_sha256": "a2180e82468a6676155e6e651da63e786251094d42cfe3649666494ef1f92a22",
+   "paragraph_numberings": [],
+   "claim_numberings": [],
+   "missing_ending_paragraphs": [],
+   "improper_spec_paragraphs": [],
+   "improper_spec_phrases": "",
+   "has_tracked_changes": false,
+   "likely_patent": false,
+   "patent_detection_reason": "content_missing",
+   "title": "【摘要】一種專利草稿檢查系統，用於檢查專利草稿之缺失。",
+   "claims_section": "",
+   "abstract_section": "",
+   "drawings_section": "",
+   "cross_reference_section": "",
+   "background_section": "",
+   "detailed_description_section": "",
+   "summary_section": "",
+   "support_text_sha256": "a2180e82468a6676155e6e651da63e786251094d42cfe3649666494ef1f92a22",
+   "claims": [],
+   "us_mismatch": "TW",
+   "epc_mismatch": "TW",
+   "epc_unsupported_language": null
+  },
+  {
+   "fixture": "us_ab.docx",
+   "full_text_sha256": "f70cb1fdeb7bbecb1a716f1f86a5407099756e3b56e92b142515fa27a9a77d6f",
+   "paragraph_numberings": [],
+   "claim_numberings": [],
+   "missing_ending_paragraphs": [],
+   "improper_spec_paragraphs": [],
+   "improper_spec_phrases": "",
+   "has_tracked_changes": false,
+   "likely_patent": true,
+   "patent_detection_reason": "patent_detected",
+   "title": "METHOD AND APPARATUS FOR TESTING PATENT DRAFTS",
+   "claims_section": "CLAIMS\n1. A system comprising: a processor; and a memory storing instructions.\n2. The system of claim 1, wherein the actuator moves the carrier to remove the defects.",
+   "abstract_section": "ABSTRACT\nA system analyzes a patent draft and reports drafting defects for a user in a browser.",
+   "drawings_section": "",
+   "cross_reference_section": "",
+   "background_section": "BACKGROUND OF THE INVENTION\nPatent drafting is error prone.",
+   "detailed_description_section": "DETAILED DESCRIPTION OF THE INVENTION\nA system 10 includes a processor 20 and a memory 30.",
+   "summary_section": "SUMMARY OF THE INVENTION\nA system receives a patent draft.",
+   "support_text_sha256": "c8cae7dfd69a2ac2cc2e39e1ccd633a0f0dbfcbddebeced716323f309c33fa88",
+   "claims": [
+    {
+     "id": 1,
+     "text": "A system comprising: a processor; and a memory storing instructions.",
+     "independent": true,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [],
+     "quoted_references": []
+    },
+    {
+     "id": 2,
+     "text": "The system of claim 1, wherein the actuator moves the carrier to remove the defects.",
+     "independent": false,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [
+      1
+     ],
+     "quoted_references": [
+      1
+     ]
+    }
+   ],
+   "us_mismatch": null,
+   "epc_mismatch": null,
+   "epc_unsupported_language": null
+  },
+  {
+   "fixture": "us_big.docx",
+   "full_text_sha256": "731449dce0309c883a33565057c9f6f07df096935f7d5cb9b5416018b8f50806",
+   "paragraph_numberings": [],
+   "claim_numberings": [],
+   "missing_ending_paragraphs": [],
+   "improper_spec_paragraphs": [],
+   "improper_spec_phrases": "",
+   "has_tracked_changes": false,
+   "likely_patent": true,
+   "patent_detection_reason": "patent_detected",
+   "title": "METHOD AND APPARATUS FOR TESTING PATENT DRAFTS",
+   "claims_section": "CLAIMS\n1. A system comprising: a processor; and a memory storing instructions.\n2. The system of claim 1, wherein the processor analyzes a claim tree.",
+   "abstract_section": "ABSTRACT\nA system analyzes a patent draft and reports drafting defects for a user.",
+   "drawings_section": "",
+   "cross_reference_section": "",
+   "background_section": "BACKGROUND OF THE INVENTION\nPatent drafting is error prone and drafters need automated checks for claim antecedent basis and specification support across jurisdictions.",
+   "detailed_description_section": "DETAILED DESCRIPTION OF THE INVENTION\nThe system 0 comprises a processor 100 and a memory 200 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 1 comprises a processor 101 and a memory 201 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 2 comprises a processor 102 and a memory 202 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 3 comprises a processor 103 and a memory 203 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 4 comprises a processor 104 and a memory 204 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 5 comprises a processor 105 and a memory 205 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 6 comprises a processor 106 and a memory 206 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 7 comprises a processor 107 and a memory 207 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 8 comprises a processor 108 and a memory 208 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 9 comprises a processor 109 and a memory 209 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 10 comprises a processor 110 and a memory 210 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 11 comprises a processor 111 and a memory 211 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 12 comprises a processor 112 and a memory 212 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 13 comprises a processor 113 and a memory 213 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 14 comprises a processor 114 and a memory 214 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 15 comprises a processor 115 and a memory 215 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 16 comprises a processor 116 and a memory 216 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 17 comprises a processor 117 and a memory 217 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 18 comprises a processor 118 and a memory 218 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 19 comprises a processor 119 and a memory 219 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 20 comprises a processor 120 and a memory 220 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 21 comprises a processor 121 and a memory 221 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 22 comprises a processor 122 and a memory 222 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 23 comprises a processor 123 and a memory 223 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 24 comprises a processor 124 and a memory 224 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 25 comprises a processor 125 and a memory 225 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 26 comprises a processor 126 and a memory 226 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 27 comprises a processor 127 and a memory 227 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 28 comprises a processor 128 and a memory 228 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 29 comprises a processor 129 and a memory 229 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 30 comprises a processor 130 and a memory 230 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 31 comprises a processor 131 and a memory 231 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 32 comprises a processor 132 and a memory 232 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 33 comprises a processor 133 and a memory 233 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 34 comprises a processor 134 and a memory 234 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 35 comprises a processor 135 and a memory 235 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 36 comprises a processor 136 and a memory 236 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 37 comprises a processor 137 and a memory 237 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 38 comprises a processor 138 and a memory 238 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 39 comprises a processor 139 and a memory 239 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 40 comprises a processor 140 and a memory 240 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 41 comprises a processor 141 and a memory 241 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 42 comprises a processor 142 and a memory 242 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 43 comprises a processor 143 and a memory 243 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 44 comprises a processor 144 and a memory 244 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 45 comprises a processor 145 and a memory 245 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 46 comprises a processor 146 and a memory 246 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 47 comprises a processor 147 and a memory 247 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 48 comprises a processor 148 and a memory 248 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 49 comprises a processor 149 and a memory 249 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 50 comprises a processor 150 and a memory 250 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 51 comprises a processor 151 and a memory 251 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 52 comprises a processor 152 and a memory 252 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 53 comprises a processor 153 and a memory 253 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 54 comprises a processor 154 and a memory 254 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 55 comprises a processor 155 and a memory 255 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 56 comprises a processor 156 and a memory 256 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 57 comprises a processor 157 and a memory 257 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 58 comprises a processor 158 and a memory 258 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 59 comprises a processor 159 and a memory 259 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 60 comprises a processor 160 and a memory 260 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 61 comprises a processor 161 and a memory 261 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 62 comprises a processor 162 and a memory 262 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 63 comprises a processor 163 and a memory 263 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 64 comprises a processor 164 and a memory 264 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 65 comprises a processor 165 and a memory 265 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 66 comprises a processor 166 and a memory 266 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 67 comprises a processor 167 and a memory 267 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 68 comprises a processor 168 and a memory 268 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 69 comprises a processor 169 and a memory 269 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 70 comprises a processor 170 and a memory 270 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 71 comprises a processor 171 and a memory 271 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 72 comprises a processor 172 and a memory 272 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 73 comprises a processor 173 and a memory 273 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 74 comprises a processor 174 and a memory 274 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 75 comprises a processor 175 and a memory 275 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 76 comprises a processor 176 and a memory 276 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 77 comprises a processor 177 and a memory 277 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 78 comprises a processor 178 and a memory 278 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 79 comprises a processor 179 and a memory 279 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 80 comprises a processor 180 and a memory 280 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 81 comprises a processor 181 and a memory 281 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 82 comprises a processor 182 and a memory 282 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 83 comprises a processor 183 and a memory 283 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 84 comprises a processor 184 and a memory 284 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 85 comprises a processor 185 and a memory 285 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 86 comprises a processor 186 and a memory 286 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 87 comprises a processor 187 and a memory 287 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 88 comprises a processor 188 and a memory 288 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 89 comprises a processor 189 and a memory 289 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 90 comprises a processor 190 and a memory 290 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 91 comprises a processor 191 and a memory 291 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 92 comprises a processor 192 and a memory 292 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 93 comprises a processor 193 and a memory 293 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 94 comprises a processor 194 and a memory 294 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 95 comprises a processor 195 and a memory 295 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 96 comprises a processor 196 and a memory 296 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 97 comprises a processor 197 and a memory 297 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 98 comprises a processor 198 and a memory 298 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 99 comprises a processor 199 and a memory 299 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 100 comprises a processor 200 and a memory 300 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 101 comprises a processor 201 and a memory 301 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 102 comprises a processor 202 and a memory 302 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 103 comprises a processor 203 and a memory 303 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 104 comprises a processor 204 and a memory 304 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 105 comprises a processor 205 and a memory 305 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 106 comprises a processor 206 and a memory 306 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 107 comprises a processor 207 and a memory 307 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 108 comprises a processor 208 and a memory 308 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 109 comprises a processor 209 and a memory 309 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 110 comprises a processor 210 and a memory 310 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 111 comprises a processor 211 and a memory 311 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 112 comprises a processor 212 and a memory 312 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 113 comprises a processor 213 and a memory 313 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 114 comprises a processor 214 and a memory 314 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 115 comprises a processor 215 and a memory 315 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 116 comprises a processor 216 and a memory 316 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 117 comprises a processor 217 and a memory 317 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 118 comprises a processor 218 and a memory 318 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 119 comprises a processor 219 and a memory 319 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 120 comprises a processor 220 and a memory 320 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 121 comprises a processor 221 and a memory 321 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 122 comprises a processor 222 and a memory 322 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 123 comprises a processor 223 and a memory 323 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 124 comprises a processor 224 and a memory 324 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 125 comprises a processor 225 and a memory 325 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 126 comprises a processor 226 and a memory 326 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 127 comprises a processor 227 and a memory 327 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 128 comprises a processor 228 and a memory 328 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 129 comprises a processor 229 and a memory 329 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 130 comprises a processor 230 and a memory 330 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 131 comprises a processor 231 and a memory 331 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 132 comprises a processor 232 and a memory 332 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 133 comprises a processor 233 and a memory 333 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 134 comprises a processor 234 and a memory 334 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 135 comprises a processor 235 and a memory 335 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 136 comprises a processor 236 and a memory 336 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 137 comprises a processor 237 and a memory 337 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 138 comprises a processor 238 and a memory 338 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 139 comprises a processor 239 and a memory 339 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 140 comprises a processor 240 and a memory 340 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 141 comprises a processor 241 and a memory 341 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 142 comprises a processor 242 and a memory 342 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 143 comprises a processor 243 and a memory 343 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 144 comprises a processor 244 and a memory 344 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 145 comprises a processor 245 and a memory 345 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 146 comprises a processor 246 and a memory 346 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 147 comprises a processor 247 and a memory 347 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 148 comprises a processor 248 and a memory 348 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 149 comprises a processor 249 and a memory 349 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 150 comprises a processor 250 and a memory 350 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 151 comprises a processor 251 and a memory 351 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 152 comprises a processor 252 and a memory 352 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 153 comprises a processor 253 and a memory 353 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 154 comprises a processor 254 and a memory 354 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 155 comprises a processor 255 and a memory 355 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 156 comprises a processor 256 and a memory 356 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 157 comprises a processor 257 and a memory 357 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 158 comprises a processor 258 and a memory 358 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 159 comprises a processor 259 and a memory 359 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 160 comprises a processor 260 and a memory 360 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 161 comprises a processor 261 and a memory 361 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 162 comprises a processor 262 and a memory 362 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 163 comprises a processor 263 and a memory 363 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 164 comprises a processor 264 and a memory 364 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 165 comprises a processor 265 and a memory 365 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 166 comprises a processor 266 and a memory 366 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 167 comprises a processor 267 and a memory 367 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 168 comprises a processor 268 and a memory 368 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 169 comprises a processor 269 and a memory 369 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 170 comprises a processor 270 and a memory 370 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 171 comprises a processor 271 and a memory 371 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 172 comprises a processor 272 and a memory 372 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 173 comprises a processor 273 and a memory 373 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 174 comprises a processor 274 and a memory 374 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 175 comprises a processor 275 and a memory 375 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 176 comprises a processor 276 and a memory 376 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 177 comprises a processor 277 and a memory 377 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 178 comprises a processor 278 and a memory 378 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.\nThe system 179 comprises a processor 279 and a memory 379 configured to store instructions that when executed cause the processor to analyze a patent draft and report drafting defects to a user without uploading any file to a server.",
+   "summary_section": "SUMMARY OF THE INVENTION\nA system receives a patent draft and reports defects.",
+   "support_text_sha256": "cf1ba52d78681275532cff0e66acc8c49e69ddb68e43267481f7ae5ab8a307fa",
+   "claims": [
+    {
+     "id": 1,
+     "text": "A system comprising: a processor; and a memory storing instructions.",
+     "independent": true,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [],
+     "quoted_references": []
+    },
+    {
+     "id": 2,
+     "text": "The system of claim 1, wherein the processor analyzes a claim tree.",
+     "independent": false,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [
+      1
+     ],
+     "quoted_references": [
+      1
+     ]
+    }
+   ],
+   "us_mismatch": null,
+   "epc_mismatch": null,
+   "epc_unsupported_language": null
+  },
+  {
+   "fixture": "us_clean.docx",
+   "full_text_sha256": "90f50fc4425af037751d9f44ccb73868b581298f830f15bceca8fba60de1ae71",
+   "paragraph_numberings": [],
+   "claim_numberings": [],
+   "missing_ending_paragraphs": [],
+   "improper_spec_paragraphs": [],
+   "improper_spec_phrases": "",
+   "has_tracked_changes": false,
+   "likely_patent": true,
+   "patent_detection_reason": "patent_detected",
+   "title": "METHOD AND APPARATUS FOR TESTING PATENT DRAFTS",
+   "claims_section": "CLAIMS\n1. A system comprising: a processor; and a memory storing instructions that, when executed, cause the system to analyze a patent draft.\n2. The system of claim 1, wherein the processor analyzes a claim tree.\n3. The system of claim 2, wherein the memory stores a rubric.",
+   "abstract_section": "ABSTRACT\nA system analyzes a patent draft and reports drafting defects for a user.",
+   "drawings_section": "BRIEF DESCRIPTION OF THE DRAWINGS\nFIG. 1 is a block diagram of the system.",
+   "cross_reference_section": "CROSS-REFERENCE TO RELATED APPLICATIONS\nNot applicable.",
+   "background_section": "BACKGROUND OF THE INVENTION\nPatent drafting is error prone. Drafters need automated checks for claim antecedent basis and specification support.",
+   "detailed_description_section": "DETAILED DESCRIPTION OF THE INVENTION\nAs shown in FIG. 1, a system 10 includes a processor 20 and a memory 30. The processor executes instructions stored in the memory.",
+   "summary_section": "SUMMARY OF THE INVENTION\nA system receives a patent draft and reports defects. The system comprises a processor and a memory.",
+   "support_text_sha256": "9340aeba0500b885cdd32f85ee5bfdcb4be70e6fb220ed5401fd1d34bc656b2e",
+   "claims": [
+    {
+     "id": 1,
+     "text": "A system comprising: a processor; and a memory storing instructions that, when executed, cause the system to analyze a patent draft.",
+     "independent": true,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [],
+     "quoted_references": []
+    },
+    {
+     "id": 2,
+     "text": "The system of claim 1, wherein the processor analyzes a claim tree.",
+     "independent": false,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [
+      1
+     ],
+     "quoted_references": [
+      1
+     ]
+    },
+    {
+     "id": 3,
+     "text": "The system of claim 2, wherein the memory stores a rubric.",
+     "independent": false,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [
+      2
+     ],
+     "quoted_references": [
+      2
+     ]
+    }
+   ],
+   "us_mismatch": null,
+   "epc_mismatch": null,
+   "epc_unsupported_language": null
+  },
+  {
+   "fixture": "us_cycle.docx",
+   "full_text_sha256": "da8b3bcb20f7da6655338d2b35430ea3798cec9406bfda4895fdae98b3a97178",
+   "paragraph_numberings": [],
+   "claim_numberings": [],
+   "missing_ending_paragraphs": [],
+   "improper_spec_paragraphs": [],
+   "improper_spec_phrases": "",
+   "has_tracked_changes": false,
+   "likely_patent": true,
+   "patent_detection_reason": "patent_detected",
+   "title": "METHOD AND APPARATUS FOR TESTING PATENT DRAFTS",
+   "claims_section": "CLAIMS\n1. A system comprising a processor and a memory.\n2. The system of claim 3, wherein the processor analyzes a claim tree.\n3. The system of claim 2, wherein the memory stores a rubric.",
+   "abstract_section": "ABSTRACT\nA system analyzes a patent draft and reports drafting defects for a user.",
+   "drawings_section": "",
+   "cross_reference_section": "",
+   "background_section": "BACKGROUND OF THE INVENTION\nPatent drafting is error prone.",
+   "detailed_description_section": "DETAILED DESCRIPTION OF THE INVENTION\nAs shown, a system includes a processor and a memory.",
+   "summary_section": "SUMMARY OF THE INVENTION\nA system receives a patent draft and reports defects.",
+   "support_text_sha256": "636130eacaf7615dc4b1cf9534f1b6aaf9fe3c97fe2fb9f27707ba1b2a168fc5",
+   "claims": [
+    {
+     "id": 1,
+     "text": "A system comprising a processor and a memory.",
+     "independent": true,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [],
+     "quoted_references": []
+    },
+    {
+     "id": 2,
+     "text": "The system of claim 3, wherein the processor analyzes a claim tree.",
+     "independent": false,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [
+      3
+     ],
+     "quoted_references": [
+      3
+     ]
+    },
+    {
+     "id": 3,
+     "text": "The system of claim 2, wherein the memory stores a rubric.",
+     "independent": false,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [
+      2
+     ],
+     "quoted_references": [
+      2
+     ]
+    }
+   ],
+   "us_mismatch": null,
+   "epc_mismatch": null,
+   "epc_unsupported_language": null
+  },
+  {
+   "fixture": "us_notrans.docx",
+   "full_text_sha256": "2431948c96c1bbf23a26a8da572437c7ddc8eb355adb53411e9dd372115fe062",
+   "paragraph_numberings": [],
+   "claim_numberings": [],
+   "missing_ending_paragraphs": [],
+   "improper_spec_paragraphs": [],
+   "improper_spec_phrases": "",
+   "has_tracked_changes": false,
+   "likely_patent": true,
+   "patent_detection_reason": "patent_detected",
+   "title": "METHOD AND APPARATUS FOR TESTING PATENT DRAFTS",
+   "claims_section": "CLAIMS\n1. A system including a processor and a memory.\n2. The system of claim 1 wherein the processor analyzes a claim tree.",
+   "abstract_section": "ABSTRACT\nA system analyzes a patent draft and reports drafting defects.",
+   "drawings_section": "",
+   "cross_reference_section": "",
+   "background_section": "BACKGROUND OF THE INVENTION\nPatent drafting is error prone.",
+   "detailed_description_section": "DETAILED DESCRIPTION OF THE INVENTION\nA system 10 includes a processor 20.",
+   "summary_section": "SUMMARY OF THE INVENTION\nA system receives a patent draft.",
+   "support_text_sha256": "6062947abfd1eadd8cf59b552f3213e44252a45beeb523479f7c0fa9b9d36008",
+   "claims": [
+    {
+     "id": 1,
+     "text": "A system including a processor and a memory.",
+     "independent": true,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [],
+     "quoted_references": []
+    },
+    {
+     "id": 2,
+     "text": "The system of claim 1 wherein the processor analyzes a claim tree.",
+     "independent": false,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [
+      1
+     ],
+     "quoted_references": [
+      1
+     ]
+    }
+   ],
+   "us_mismatch": null,
+   "epc_mismatch": null,
+   "epc_unsupported_language": null
+  },
+  {
+   "fixture": "us_noxref.docx",
+   "full_text_sha256": "e155ad0518d0e884f76b45d756acdbd9c00324cf148292fe91b098930604057c",
+   "paragraph_numberings": [],
+   "claim_numberings": [],
+   "missing_ending_paragraphs": [],
+   "improper_spec_paragraphs": [],
+   "improper_spec_phrases": "",
+   "has_tracked_changes": false,
+   "likely_patent": true,
+   "patent_detection_reason": "patent_detected",
+   "title": "METHOD AND APPARATUS FOR TESTING PATENT DRAFTS",
+   "claims_section": "CLAIMS\n1. A system comprising: a processor; and a memory storing instructions.\n2. The system of claim 1, wherein the processor analyzes a claim tree.",
+   "abstract_section": "ABSTRACT\nA system analyzes a patent draft and reports drafting defects for a user in a browser without uploading any file to a server.",
+   "drawings_section": "BRIEF DESCRIPTION OF THE DRAWINGS\nFIG. 1 is a block diagram of the system.",
+   "cross_reference_section": "",
+   "background_section": "BACKGROUND OF THE INVENTION\nPatent drafting is error prone.",
+   "detailed_description_section": "DETAILED DESCRIPTION OF THE INVENTION\nAs shown in FIG. 1, a system 10 includes a processor 20 and a memory 30.",
+   "summary_section": "SUMMARY OF THE INVENTION\nA system receives a patent draft and reports defects.",
+   "support_text_sha256": "1cc4d37c53137c5b31bbaaf00fb9a0c579a0d1addad5de8d04420286a3f1c19c",
+   "claims": [
+    {
+     "id": 1,
+     "text": "A system comprising: a processor; and a memory storing instructions.",
+     "independent": true,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [],
+     "quoted_references": []
+    },
+    {
+     "id": 2,
+     "text": "The system of claim 1, wherein the processor analyzes a claim tree.",
+     "independent": false,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [
+      1
+     ],
+     "quoted_references": [
+      1
+     ]
+    }
+   ],
+   "us_mismatch": null,
+   "epc_mismatch": null,
+   "epc_unsupported_language": null
+  },
+  {
+   "fixture": "us_self.docx",
+   "full_text_sha256": "2a309ff09fabc43a29c6580fa3f8882b85141a02f822f899f4c49feafa82d0b5",
+   "paragraph_numberings": [],
+   "claim_numberings": [],
+   "missing_ending_paragraphs": [],
+   "improper_spec_paragraphs": [],
+   "improper_spec_phrases": "",
+   "has_tracked_changes": false,
+   "likely_patent": true,
+   "patent_detection_reason": "patent_detected",
+   "title": "Method and apparatus for testing patent drafts",
+   "claims_section": "Claims\n1. A system comprising a processor.\n2. The system of claim 2, wherein the processor analyses a claim tree.",
+   "abstract_section": "Abstract\nA system analyses a patent draft and reports defects to a user for review.",
+   "drawings_section": "",
+   "cross_reference_section": "",
+   "background_section": "Background of the Invention\nPatent drafts contain errors.",
+   "detailed_description_section": "Detailed Description of the Invention\nA system 10 comprises a processor 20.",
+   "summary_section": "Summary of the Invention\nA system analyses drafts.",
+   "support_text_sha256": "04f4ebd3708f77f4cdb6e4a30e3be63ce1258f256d06779581c071337a4ba07e",
+   "claims": [
+    {
+     "id": 1,
+     "text": "A system comprising a processor.",
+     "independent": true,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [],
+     "quoted_references": []
+    },
+    {
+     "id": 2,
+     "text": "The system of claim 2, wherein the processor analyses a claim tree.",
+     "independent": false,
+     "multiple_dependent": false,
+     "method_claim": false,
+     "dependencies": [],
+     "quoted_references": []
+    }
+   ],
+   "us_mismatch": null,
+   "epc_mismatch": null,
+   "epc_unsupported_language": null
+  },
+  {
+   "fixture": "us_table.docx",
+   "full_text_sha256": "7ce0176c9cfe1a57dfe931ddfcf4bcd72eb5baaf2537ef521e492a4c3620844e",
+   "paragraph_numberings": [],
+   "claim_numberings": [],
+   "missing_ending_paragraphs": [],
+   "improper_spec_paragraphs": [],
+   "improper_spec_phrases": "",
+   "has_tracked_changes": false,
+   "likely_patent": true,
+   "patent_detection_reason": "patent_detected",
+   "title": "METHOD AND APPARATUS",
+   "claims_section": "",
+   "abstract_section": "ABSTRACT\nA system analyzes a patent draft and reports defects to a user.",
+   "drawings_section": "",
+   "cross_reference_section": "",
+   "background_section": "BACKGROUND OF THE INVENTION\nPatent drafting is error prone.",
+   "detailed_description_section": "DETAILED DESCRIPTION OF THE INVENTION\nA system 10 includes a processor 20.",
+   "summary_section": "SUMMARY OF THE INVENTION\nA system receives a patent draft.",
+   "support_text_sha256": "6062947abfd1eadd8cf59b552f3213e44252a45beeb523479f7c0fa9b9d36008",
+   "claims": [],
+   "us_mismatch": null,
+   "epc_mismatch": null,
+   "epc_unsupported_language": null
+  }
+ ]
+}

@@ -1,12 +1,11 @@
 # patentlint-go
 
 PatentLint's analysis core, rewritten in Go and compiled to WebAssembly.
-This repository is **stage S1** of the migration described in issue SIL-1025:
-it freezes the Python oracle, establishes the Pixi workspace, and proves the
-contract and compatibility layers before any patent rule is ported.
-
-Nothing here analyses a document yet. That is deliberate: S1 exists so that
-S2–S5 inherit a byte-exact target instead of a moving one.
+S1 froze the Python oracle, the Pixi workspace and the contract/compatibility
+layers. **S2 adds the US analysis chain**: a DOCX reader, the text/parse layer
+and every US rule, reproducing the frozen reports byte for byte
+(`pixi run analyze:diff`). The EPC chain is the remaining S2 work — see
+`docs/s2-status.md` for the exact boundary.
 
 ## Status
 
@@ -18,15 +17,26 @@ S2–S5 inherit a byte-exact target instead of a moving one.
 | Regex compatibility layer + consistency harness | done | `internal/regexcompat`, `pixi run regex:harness` |
 | Unicode and emission-order baselines | done | `pixi run unicode:report`, `pixi run order:report` |
 | `docxgo/v2` runtime WASM spike | done | `pixi run wasm:build`, `internal/docxspike` |
+| DOCX reader (numbering, headers, revisions, ZIP/XML limits) | done (S2) | `internal/docx`, `TestParagraphParity` |
+| US chain: sections, claims, spec, §112 walkers, rubric, report | done (S2) | `pixi run analyze:diff` — 8/8 reports byte-identical + the frozen cycle error |
+| EPC chain (G1–G7) | pending | `docs/s2-status.md` |
 
 ## Quick start
 
 ```bash
 pixi install                 # Go 1.26.7, Python 3.12.7, Node 22, pinned pydantic
-pixi run test                # Go test suite
+pixi run test                # Go test suite (includes the oracle parity tests)
+pixi run analyze:diff        # US reports vs the frozen oracle, byte for byte
+pixi run coverage            # check-emission coverage vs the 346-key registry
 pixi run regex:harness       # 101,661-case regex matrix vs. CPython
 pixi run wasm:build          # GOOS=js GOARCH=wasm build
 pixi run verify              # every S1 acceptance check in sequence
+```
+
+Analyse one document:
+
+```bash
+pixi run go run ./cmd/analyze -jurisdiction US oracle/fixtures/us_clean.docx
 ```
 
 The oracle regeneration step needs the PolyForm-Strict wheel, which is **not**
@@ -43,16 +53,26 @@ See `docs/compliance.md` for why the wheel is not vendored, and
 ## Layout
 
 ```
-internal/contract   ReportData model + byte-exact serializer + golden tests
-internal/jsonenc    pyFloat, ordered maps, serde_json escaping rules
+internal/contract     ReportData model + byte-exact serializer + golden tests
+internal/jsonenc      pyFloat, ordered maps, serde_json escaping rules
 internal/regexcompat  Python re -> regexp2 dialect translation
-internal/docxspike  docxgo/v2 read-only spike (paragraphs, tables, headers)
-cmd/regexharness    regex consistency matrix runner
-cmd/oraclecheck     contract-vs-oracle comparison
-cmd/unicodereport   Unicode table baseline
-cmd/orderreport     emission-order baseline
-oracle/             fixtures, oracle generator, frozen expected JSON
-docs/               contract, oracle, regex and compliance notes
+internal/rx           regexp2 facade: Python flags, rune indices, timeout
+internal/pystr        CPython str semantics (strip/split/space classes)
+internal/docx         DOCX reader: paragraphs, tables, numbering, headers, revisions, limits
+internal/docxspike    docxgo/v2 read-only spike (paragraphs, tables, headers)
+internal/parser       sections, title, claim parsing, detection, mismatch
+internal/patent       Claim / FigureReference domain types
+internal/analysis     US rule engines + generated lexicon + D1 numerals
+internal/pipeline     loaders, US pipeline, report assembly
+internal/report       frozen registry + rubric scorer
+cmd/analyze           analyse a .docx -> normalized ReportData JSON
+cmd/coverage          live/dead/unregistered check-key coverage
+cmd/regexharness      regex consistency matrix runner
+cmd/oraclecheck       contract-vs-oracle + frozen-hash verification
+cmd/unicodereport     Unicode table baseline
+cmd/orderreport       emission-order baseline
+oracle/               fixtures, oracle generator, frozen expected JSON
+docs/                 contract, oracle, regex, compliance and S2 status notes
 ```
 
 ## Boundaries
