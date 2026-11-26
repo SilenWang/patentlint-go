@@ -30,19 +30,21 @@ filesystem access.
 | `GOOS=js GOARCH=wasm CGO_ENABLED=0 go build` | succeeds |
 | cgo packages reachable from the spike | none |
 | `node wasm_exec_node.js dist/wasmspike.wasm` | prints the full report: 3 sections, 5 headers, table cells |
-| size | 5,785,070 B raw / 1,587,784 B gzip |
+| size | 5,785,064 B raw / 1,587,796 B gzip |
 | two builds byte-compare | identical |
 
 Measured value. The size is **not an acceptance threshold**: it moves with the
 build inputs (Go toolchain, embedded fixture, module graph) and the measurement
-is only meaningful next to the commit that produced it.
+is only meaningful next to the commit that produced it. The wasm binary also
+embeds Go's VCS stamp, so the figure below is from a **clean** checkout; an
+uncommitted tree reports a few bytes more (5,785,070 B raw measured dirty).
 
 | Measurement | Toolchain | Commit | raw | gzip |
 |---|---|---|---|---|
-| this line | Go 1.26.7 | S2 branch tip | 5,785,070 B | 1,587,784 B |
+| this line | Go 1.26.7 | S2 tip, clean tree | 5,785,064 B | 1,587,796 B |
 | S1 audit | Go 1.26.7 | `8328d05` | 5,785,064 B | 1,587,800 B |
 
-The ±tens-of-bytes spread between the two runs is the expected build-input
+The few-byte gzip difference between the two measured runs is build-input
 noise, not a regression. The figure is a spike size, not a budget: it includes
 docxgo and the embedded fixture. S4 owns the real budget.
 

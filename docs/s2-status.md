@@ -102,8 +102,8 @@ emits through sub-topic keys (which is what makes
 
 ## S1 audit carry-forward
 
-1. `docs/docx.md`: wasm size is the value measured on this tree (raw 5,785,070 B
-   / gzip 1,587,784 B, twice-built identical) and is marked build-input
+1. `docs/docx.md`: wasm size is the value measured on a clean S2 tree
+   (raw 5,785,064 B / gzip 1,587,796 B, twice-built identical) and is marked build-input
    dependent, not an acceptance threshold; the audit's `8328d05` numbers sit
    beside it.
 2. `pixi.toml`: `regex:harness` now says 721×47×3 / 101,661.
