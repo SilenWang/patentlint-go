@@ -1,6 +1,6 @@
 [workspace]
 name = "patentlint-go"
-version = "0.1.0"
+version = "1.0.0-rc.1"
 description = "PatentLint analysis core in Go/WASM — contract/oracle baseline plus US, EPC, CN, TW and CNIPA ST.36 analysis"
 channels = ["conda-forge"]
 platforms = ["linux-64"]
@@ -57,3 +57,12 @@ verify = { cmd = "bash scripts/verify.sh", description = "Run the full S1 accept
 "web:inputs" = { cmd = "python scripts/gen-adversarial.py --out .tmp-web-inputs", description = "Generate the adversarial and long benchmark DOCX inputs" }
 "web:test" = { cmd = "node scripts/e2e-web.mjs", description = "Headless-Chrome evidence: offline reload, abnormal inputs, cancel, low-end bench, lazy PDF" }
 "web:evidence" = { cmd = "bash scripts/web-build.sh && node scripts/web-wasm-check.mjs && node scripts/e2e-web.mjs && node scripts/web-update-check.mjs && node scripts/web-rollback-check.mjs", description = "Build and regenerate all S4 browser evidence" }
+
+# S5: full-corpus regression + difference attribution against the signed whitelist.
+"s5:regression" = { cmd = "go run ./cmd/s5report -out docs/evidence/s5/regression.json", description = "Re-analyse all 27 frozen fixtures, attribute every difference, write the S5 regression report" }
+"s5:check" = { cmd = "go run ./cmd/s5report -out docs/evidence/s5/regression.json && go test ./internal/reportdiff/ ./internal/analysis/ -run 'ReportDiff|Locative|FrozenReports' -v", description = "Regenerate the S5 regression report and run the attribution/matrix tests" }
+"s5:locative" = { cmd = "go run ./cmd/locative -out docs/evidence/s5/locative-matrix.json", description = "Regenerate the 120-case off-corpus locative matrix and its 位/verb residual classification" }
+"licenses:check" = { cmd = "bash scripts/licenses-check.sh", description = "Fail when a Go module dependency is missing from NOTICE" }
+"s5:drill" = { cmd = "node scripts/rollback-drill.mjs", description = "Run the incident drill (broken release + independent rollback) and write S5 evidence" }
+"dualrun:diff" = { cmd = "node scripts/dualrun-diff-test.mjs", description = "Prove the browser dual-run comparator agrees with Go: 0 differences on the frozen corpus, injected differences are attributed" }
+"dualrun:web" = { cmd = "node scripts/dualrun-web-check.mjs", description = "Headless-Chrome evidence: dual-run panel is off by default and fails closed without Pyodide/wheel" }

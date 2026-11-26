@@ -1,0 +1,76 @@
+{
+  "schema": "s5-rollback-drill/1",
+  "note": "Automated incident drill. Both scenarios run on temporary copies; the working release.json is not modified.",
+  "release": {
+    "app": "1.0.0-rc.1",
+    "id": "1.0.0-rc.1-1.0.0-rc.1-1.0.0-rc.1-d22508c7-913e3d30-9aa7e70a",
+    "core": "1.0.0-rc.1",
+    "pdf": "1.0.0-rc.1",
+    "previous": {
+      "app": "s4.0.0",
+      "core": "s4.0.0",
+      "pdf": "s4.0.0"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "broken-release",
+      "title": "A failed release does not activate; the previous release keeps working offline",
+      "script": "scripts/web-update-check.mjs",
+      "expected": "7/7 PASS",
+      "status": 0,
+      "ok": true,
+      "elapsedMs": 131350,
+      "passes": 7,
+      "failures": [],
+      "head": [
+        "PASS initial release is active — v1.0.0-rc.1",
+        "PASS update banner appears — true",
+        "PASS new release activates after reload — vupdate2",
+        "PASS v2 core is cached — /dist/core-update2.wasm, /dist/wasm_exec-update2.js",
+        "PASS broken release does not activate — vupdate2",
+        "PASS broken release leaves the v2 core cached — /dist/core-update2.wasm, /dist/wasm_exec-update2.js",
+        "PASS failed update still loads and analyzes offline — 7780086cd690ddda0c02fddb0bde55ee6590f09f6e19987c5a641f90a64e3fe2",
+        "== web:update-check: ok =="
+      ],
+      "tail": [
+        "PASS new release activates after reload — vupdate2",
+        "PASS v2 core is cached — /dist/core-update2.wasm, /dist/wasm_exec-update2.js",
+        "PASS broken release does not activate — vupdate2",
+        "PASS broken release leaves the v2 core cached — /dist/core-update2.wasm, /dist/wasm_exec-update2.js",
+        "PASS failed update still loads and analyzes offline — 7780086cd690ddda0c02fddb0bde55ee6590f09f6e19987c5a641f90a64e3fe2",
+        "== web:update-check: ok =="
+      ]
+    },
+    {
+      "id": "independent-rollback",
+      "title": "Core and PDF roll back independently; both versions stay on disk; SW id tracks the pair",
+      "script": "scripts/web-rollback-check.mjs",
+      "expected": "== web:rollback-check: ok ==",
+      "status": 0,
+      "ok": true,
+      "elapsedMs": 2460,
+      "passes": 7,
+      "failures": [],
+      "head": [
+        "PASS release b keeps a as previous — \"a\"",
+        "PASS build keeps both package versions on disk — core-a.wasm, core-b.wasm, pdf-report-a.js, pdf-report-b.js, release.json, wasm_exec-a.js, wasm_exec-b.js",
+        "PASS core rollback moves core to a — a",
+        "PASS core rollback leaves pdf at b — b",
+        "PASS pdf rollback moves pdf to a — a",
+        "PASS pdf rollback leaves core at b — b",
+        "PASS service worker release id tracks package versions — b-b-b-d22508c7-913e3d30-9aa7e70a vs b-a-b-d22508c7-913e3d30-9aa7e70a",
+        "== web:rollback-check: ok =="
+      ],
+      "tail": [
+        "PASS core rollback moves core to a — a",
+        "PASS core rollback leaves pdf at b — b",
+        "PASS pdf rollback moves pdf to a — a",
+        "PASS pdf rollback leaves core at b — b",
+        "PASS service worker release id tracks package versions — b-b-b-d22508c7-913e3d30-9aa7e70a vs b-a-b-d22508c7-913e3d30-9aa7e70a",
+        "== web:rollback-check: ok =="
+      ]
+    }
+  ],
+  "ok": true
+}

@@ -82,7 +82,9 @@ tripping the hard limit.
 
 ## Packages, cache layout and updates
 
-`pixi run web:build` produces:
+`S4_VERSION=s4.0.0 pixi run web:build` produces (the version string is
+embedded in the artifacts, so the numbers below correspond to `s4.0.0`; the
+default `s4-<short sha>` build differs by a few bytes):
 
 ```
 web/dist/core-<version>.wasm      9,890,087 B raw / 2,574,062 B gzip
@@ -192,7 +194,8 @@ pixi run test                 # includes internal/wasmapi oracle/error tests
 pixi run analyze:diff         # 27 passed (unchanged from S3)
 pixi run oracle:test          # manifest 28/28, fixtures 27/27, regex matrix 101,661
 pixi run coverage             # 333 emitted / 331 live (same as S3)
-pixi run web:build            # wasm + pdf package + icons + release.json + sw.js
+S4_VERSION=s4.0.0 pixi run web:build   # reproduce the numbers in this document
+# plain `pixi run web:build` uses s4-<short sha> and shifts the byte counts slightly
 pixi run web:wasm-check       # built WASM in Node: 27 passed
 pixi run web:test             # browser evidence, 42 checks
 pixi run web:update-check     # update / failed-install / offline behaviour

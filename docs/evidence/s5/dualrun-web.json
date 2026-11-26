@@ -1,0 +1,110 @@
+{
+  "results": [
+    {
+      "name": "fixture analysed before dual-run",
+      "ok": true,
+      "detail": "7780086cd690ddda0c02fddb0bde55ee6590f09f6e19987c5a641f90a64e3fe2"
+    },
+    {
+      "name": "dual-run panel is present",
+      "ok": true,
+      "detail": {
+        "present": true,
+        "visible": true,
+        "checked": false,
+        "fieldsHidden": true,
+        "runDisabled": true
+      }
+    },
+    {
+      "name": "dual-run is off by default",
+      "ok": true,
+      "detail": {
+        "present": true,
+        "visible": true,
+        "checked": false,
+        "fieldsHidden": true,
+        "runDisabled": true
+      }
+    },
+    {
+      "name": "unconfigured dual-run fails closed",
+      "ok": true,
+      "detail": {
+        "code": "pyodide_not_configured",
+        "message": "Dual-run needs a Pyodide URL and PatentLint's own wheel. Neither ships with this app; see docs/dual-run.md.",
+        "details": {
+          "pyodideIndexURL": null,
+          "wheel": false
+        }
+      }
+    },
+    {
+      "name": "unreachable Pyodide is a structured error",
+      "ok": true,
+      "detail": {
+        "code": "pyodide_load_failed",
+        "message": "script error",
+        "details": {}
+      }
+    },
+    {
+      "name": "analyzer still works after a dual-run failure",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "sha": "7780086cd690ddda0c02fddb0bde55ee6590f09f6e19987c5a641f90a64e3fe2"
+      }
+    },
+    {
+      "name": "enabling the view reveals the fields",
+      "ok": true,
+      "detail": {
+        "fieldsHidden": false,
+        "runDisabled": true
+      }
+    },
+    {
+      "name": "only the injected Pyodide load fails",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "checks": {
+    "panel": {
+      "present": true,
+      "visible": true,
+      "checked": false,
+      "fieldsHidden": true,
+      "runDisabled": true
+    },
+    "not_configured": {
+      "ok": false,
+      "error": {
+        "code": "pyodide_not_configured",
+        "message": "Dual-run needs a Pyodide URL and PatentLint's own wheel. Neither ships with this app; see docs/dual-run.md.",
+        "details": {
+          "pyodideIndexURL": null,
+          "wheel": false
+        }
+      }
+    },
+    "load_failed": {
+      "ok": false,
+      "error": {
+        "code": "pyodide_load_failed",
+        "message": "script error",
+        "details": {}
+      }
+    },
+    "after_failure": {
+      "ok": true,
+      "sha": "7780086cd690ddda0c02fddb0bde55ee6590f09f6e19987c5a641f90a64e3fe2"
+    }
+  },
+  "failures": [],
+  "consoleErrors": [],
+  "expectedLoadErrors": [
+    "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ]
+}
