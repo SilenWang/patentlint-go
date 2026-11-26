@@ -28,6 +28,49 @@
       }
     },
     {
+      "name": "browser compare tail hashes UTF-8 strings and completes",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "identical": true,
+        "byteIdentical": true,
+        "left_sha256": "c6a565b65ca6e009cdc04827610638db921e60888b7cb80c973f7639a8b8c868",
+        "right_sha256": "c6a565b65ca6e009cdc04827610638db921e60888b7cb80c973f7639a8b8c868",
+        "differences": 0
+      }
+    },
+    {
+      "name": "number-spelling differences reach the difference report",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "identical": false,
+        "byteIdentical": false,
+        "left_sha256": "c6a565b65ca6e009cdc04827610638db921e60888b7cb80c973f7639a8b8c868",
+        "right_sha256": "7780086cd690ddda0c02fddb0bde55ee6590f09f6e19987c5a641f90a64e3fe2",
+        "unclassified": 5,
+        "paths": [
+          "rubric_grade.section_grades[0].effective_weight",
+          "rubric_grade.section_grades[1].effective_weight",
+          "rubric_grade.section_grades[2].effective_weight",
+          "rubric_grade.section_grades[3].effective_weight",
+          "rubric_grade.section_grades[4].effective_weight"
+        ]
+      }
+    },
+    {
+      "name": "non-PEP-427 wheel name is a structured error",
+      "ok": true,
+      "detail": {
+        "code": "python_wheel_name_invalid",
+        "message": "Wheel file name must look like \"patentlint-1.0.0-py3-none-any.whl\" (\"patentlint.whl\" is not a PEP 427 wheel filename). Rename the file and choose it again; Pyodide's package installer only accepts PEP 427 names.",
+        "details": {
+          "wheelName": "patentlint.whl",
+          "example": "patentlint-1.0.0-py3-none-any.whl"
+        }
+      }
+    },
+    {
       "name": "unconfigured dual-run fails closed",
       "ok": true,
       "detail": {
@@ -77,6 +120,40 @@
       "checked": false,
       "fieldsHidden": true,
       "runDisabled": true
+    },
+    "compare_self": {
+      "ok": true,
+      "identical": true,
+      "byteIdentical": true,
+      "left_sha256": "c6a565b65ca6e009cdc04827610638db921e60888b7cb80c973f7639a8b8c868",
+      "right_sha256": "c6a565b65ca6e009cdc04827610638db921e60888b7cb80c973f7639a8b8c868",
+      "differences": 0
+    },
+    "compare_number_spelling": {
+      "ok": true,
+      "identical": false,
+      "byteIdentical": false,
+      "left_sha256": "c6a565b65ca6e009cdc04827610638db921e60888b7cb80c973f7639a8b8c868",
+      "right_sha256": "7780086cd690ddda0c02fddb0bde55ee6590f09f6e19987c5a641f90a64e3fe2",
+      "unclassified": 5,
+      "paths": [
+        "rubric_grade.section_grades[0].effective_weight",
+        "rubric_grade.section_grades[1].effective_weight",
+        "rubric_grade.section_grades[2].effective_weight",
+        "rubric_grade.section_grades[3].effective_weight",
+        "rubric_grade.section_grades[4].effective_weight"
+      ]
+    },
+    "bad_wheel_name": {
+      "ok": false,
+      "error": {
+        "code": "python_wheel_name_invalid",
+        "message": "Wheel file name must look like \"patentlint-1.0.0-py3-none-any.whl\" (\"patentlint.whl\" is not a PEP 427 wheel filename). Rename the file and choose it again; Pyodide's package installer only accepts PEP 427 names.",
+        "details": {
+          "wheelName": "patentlint.whl",
+          "example": "patentlint-1.0.0-py3-none-any.whl"
+        }
+      }
     },
     "not_configured": {
       "ok": false,

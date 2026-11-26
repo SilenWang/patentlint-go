@@ -33,6 +33,11 @@
       "detail": "23/23 reports"
     },
     {
+      "name": "string input hashes as UTF-8 bytes",
+      "ok": true,
+      "detail": "71dc40cda6a1941243b0c18d0bca50a8e9caa3ebb624048f968c33a3ce6a982b"
+    },
+    {
       "name": "injection changed the document",
       "ok": true
     },
@@ -81,6 +86,14 @@
     {
       "name": "number spelling difference is reported",
       "ok": true
+    },
+    {
+      "name": "number spelling keeps the source text",
+      "ok": true,
+      "detail": {
+        "left": "1e16",
+        "right": "1e+16"
+      }
     },
     {
       "name": "key-order-only difference is reported",

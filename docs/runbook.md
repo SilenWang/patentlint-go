@@ -29,11 +29,11 @@ pixi run web:wasm-check          # built WASM vs every frozen report
 pixi run test
 pixi run analyze:diff            # 27/27
 pixi run s5:regression           # 23/23 reports, 0 unclassified
-pixi run dualrun:diff            # comparator contract, 11 checks
+pixi run dualrun:diff            # comparator contract, 13 checks
 pixi run web:test                # M8 + offline + abnormal-input evidence (42 checks)
 pixi run web:update-check        # update activation, failed release safety (7/7)
 pixi run web:rollback-check      # independent core/pdf rollback (7/7)
-pixi run dualrun:web             # dual-run UI boundary (headless)
+pixi run dualrun:web             # dual-run UI + compare tail (headless Chrome)
 ```
 
 `web:build` refuses cgo and prunes `dist/` to the current and previous release,

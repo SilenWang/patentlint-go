@@ -1,0 +1,76 @@
+{
+  "schema": "s5-dualrun-live-browser/1",
+  "date": "2026-11-27",
+  "ticket": "SIL-1027",
+  "build": "1.0.0-rc.1",
+  "commit_base": "92d3147",
+  "browser": "ego-browser (Chromium), http://127.0.0.1:4173",
+  "python_runtime": {
+    "pyodide": "0.27.7",
+    "index_url": "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/",
+    "dependencies": ["pydantic==2.10.5", "python-docx==1.2.0", "snowballstemmer==2.2.0", "click>=8.1,<9"]
+  },
+  "wheel": {
+    "name": "patentlint-1.0.0-py3-none-any.whl",
+    "sha256": "a2d9d43e1303d07f5edecd18659a52c6241b3a11cd920fd2e0e5b656b4f1e8da",
+    "note": "PolyForm-Strict; read from disk for this run and not committed."
+  },
+  "flow": "upload fixture -> analyze with Go/WASM -> enable dual-run -> load Pyodide from CDN -> install pinned deps + local wheel -> Compare",
+  "cases": [
+    {
+      "fixture": "cn_ok.docx",
+      "jurisdiction": "CN",
+      "ok": true,
+      "error": null,
+      "summary": "5 field differences: 0 whitelisted, 5 unclassified (3409 ms)",
+      "unclassified": 5,
+      "whitelisted": 0,
+      "differences": [
+        { "path": "rubric_grade.section_grades[0].effective_weight", "kind": "changed", "go": "20", "python": "20.0" },
+        { "path": "rubric_grade.section_grades[1].effective_weight", "kind": "changed", "go": "10", "python": "10.0" },
+        { "path": "rubric_grade.section_grades[2].effective_weight", "kind": "changed", "go": "45", "python": "45.0" },
+        { "path": "rubric_grade.section_grades[3].effective_weight", "kind": "changed", "go": "15", "python": "15.0" },
+        { "path": "rubric_grade.section_grades[4].effective_weight", "kind": "changed", "go": "10", "python": "10.0" }
+      ]
+    },
+    {
+      "fixture": "us_clean.docx",
+      "jurisdiction": "US",
+      "ok": true,
+      "error": null,
+      "summary": "5 field differences: 0 whitelisted, 5 unclassified (50 ms)",
+      "unclassified": 5,
+      "whitelisted": 0,
+      "differences": [
+        { "path": "rubric_grade.section_grades[0].effective_weight", "kind": "changed", "go": "20", "python": "20.0" },
+        { "path": "rubric_grade.section_grades[1].effective_weight", "kind": "changed", "go": "10", "python": "10.0" },
+        { "path": "rubric_grade.section_grades[2].effective_weight", "kind": "changed", "go": "45", "python": "45.0" },
+        { "path": "rubric_grade.section_grades[3].effective_weight", "kind": "changed", "go": "15", "python": "15.0" },
+        { "path": "rubric_grade.section_grades[4].effective_weight", "kind": "changed", "go": "10", "python": "10.0" }
+      ]
+    },
+    {
+      "fixture": "tw_ok.docx",
+      "jurisdiction": "TW",
+      "ok": true,
+      "error": null,
+      "summary": "5 field differences: 0 whitelisted, 5 unclassified (69 ms)",
+      "unclassified": 5,
+      "whitelisted": 0,
+      "differences": [
+        { "path": "rubric_grade.section_grades[0].effective_weight", "kind": "changed", "go": "20", "python": "20.0" },
+        { "path": "rubric_grade.section_grades[1].effective_weight", "kind": "changed", "go": "10", "python": "10.0" },
+        { "path": "rubric_grade.section_grades[2].effective_weight", "kind": "changed", "go": "45", "python": "45.0" },
+        { "path": "rubric_grade.section_grades[3].effective_weight", "kind": "changed", "go": "15", "python": "15.0" },
+        { "path": "rubric_grade.section_grades[4].effective_weight", "kind": "changed", "go": "10", "python": "10.0" }
+      ]
+    }
+  ],
+  "aggregate": {
+    "cases_run": 3,
+    "cases_ok": 3,
+    "mismatched_fields_outside_effective_weight_spelling": 0,
+    "console_errors": 0
+  },
+  "note": "Before the SIL-1027 fix the same flow failed at the final compare with pyodide_load_failed / TypeError: digest value is not an ArrayBuffer or ArrayBufferView."
+}

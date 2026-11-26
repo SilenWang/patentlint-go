@@ -37,8 +37,8 @@ contract, and `docs/m8-gate.md` for the approved M8 v1 performance gate.
 | Offline PWA: manifest, versioned SW caches, update + failed-install safety, independent rollback | done (S4) | `web/`, `pixi run web:update-check`, `pixi run web:rollback-check` |
 | Lazy print/PDF package (9,320 B, system CJK fonts) | done (S4) | `web/pdf/report.js`, `docs/evidence/s4/pdf-print-view.png` |
 | Low-end bounds and browser evidence | done (S4; M8 v1 approved 2026-11-26) | `docs/evidence/s4/evidence.json`, `docs/m8-gate.md` |
-| Dual-run comparator (Go + browser) and difference attribution | done (S5) | `internal/reportdiff`, `web/lib/reportdiff.js`, `pixi run dualrun:diff` — 11/11 |
-| Optional Pyodide comparison, off by default, fails closed | done (S5) | `web/dualrun.js`, `pixi run dualrun:web` — 8/8 |
+| Dual-run comparator (Go + browser) and difference attribution | done (S5) | `internal/reportdiff`, `web/lib/reportdiff.js`, `pixi run dualrun:diff` — 13/13 |
+| Optional Pyodide comparison, off by default, fails closed; compare tail covered in Chromium | done (S5; browser defect fixed 2026-11-27) | `web/dualrun.js`, `pixi run dualrun:web` — 11/11 |
 | Corpus-wide regression + attribution report | done (S5) | `pixi run s5:regression` → `docs/evidence/s5/regression.json` |
 | Off-corpus locative matrix and residual classification | done (S5) | `pixi run s5:locative` → `docs/evidence/s5/locative-matrix.json` |
 | Release candidate `1.0.0-rc.1`, changelog, NOTICE, runbook | done (S5) | `CHANGELOG.md`, `NOTICE`, `docs/runbook.md` |
@@ -67,7 +67,7 @@ pixi run web:serve -- --port 4173
 pixi run s5:regression       # 27 fixtures: bytes + attribution -> docs/evidence/s5
 pixi run s5:locative         # 120-case off-corpus locative matrix
 pixi run dualrun:diff        # JS and Go comparators agree
-pixi run dualrun:web         # dual-run UI boundary (headless)
+pixi run dualrun:web         # dual-run UI + compare tail in headless Chromium
 pixi run licenses:check      # every Go module is in NOTICE
 pixi run s5:drill            # broken release + independent rollback drill
 S5_VERSION=1.0.0-rc.1 pixi run web:build
