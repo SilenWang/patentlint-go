@@ -2,6 +2,35 @@
  "registry_count": 346,
  "fixtures": [
   {
+   "fixture": "cn_dtd",
+   "sections": {
+    "specification_checks": {
+     "count": 9,
+     "sha256": "f490c847d60d7baa2dbb09149370c8f3635c041e7e92e944fe4a1dfffbaf7686",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 21,
+     "sha256": "f412d6f873652824bb810a193830a067ee6fa4a4d187612c224a3b1a214af268",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 3,
+     "sha256": "1c645acfcd15a1db56606fbf74fd1e9b2887a571f3c4f125c0f4d0155e76074d",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 3,
+     "sha256": "a334a12010368aa0e8c640d7d032991ccea744c41b7fee8b38db082e4dc15657",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  },
+  {
    "fixture": "cn_ok",
    "sections": {
     "specification_checks": {
@@ -14,6 +43,37 @@
      "count": 21,
      "sha256": "5132fca69633fc3be3998bef1b51f4c158d8771d62e0a23cbf4285029c3e47e0",
      "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 3,
+     "sha256": "1c645acfcd15a1db56606fbf74fd1e9b2887a571f3c4f125c0f4d0155e76074d",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 3,
+     "sha256": "3358b8af1b7439929ed63d044e91248cac946ef1deba92c015435f0521caa5f6",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  },
+  {
+   "fixture": "cn_rejects",
+   "sections": {
+    "specification_checks": {
+     "count": 9,
+     "sha256": "96b5677978986d78e079580ca440bb2f3aa69fac00b2761f188cf2e6ed1b9a87",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 21,
+     "sha256": "81ca4223f872ef290d65c1dc957571d9d7d88c63898ada6b60475292365b6593",
+     "unregistered": [
+      "check.cn.claims.subjectConsistencyParseUnclear.verify"
+     ],
      "registry_order_violations": []
     },
     "abstract_checks": {
@@ -48,6 +108,64 @@
     "abstract_checks": {
      "count": 3,
      "sha256": "1c645acfcd15a1db56606fbf74fd1e9b2887a571f3c4f125c0f4d0155e76074d",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 3,
+     "sha256": "a334a12010368aa0e8c640d7d032991ccea744c41b7fee8b38db082e4dc15657",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  },
+  {
+   "fixture": "cn_xml",
+   "sections": {
+    "specification_checks": {
+     "count": 9,
+     "sha256": "f490c847d60d7baa2dbb09149370c8f3635c041e7e92e944fe4a1dfffbaf7686",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 21,
+     "sha256": "11039952520171e748dacc46a961611d04a03a339f23b30d7a69e0f1930e30c7",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 3,
+     "sha256": "eaa0ea14dcd92a09d091e858ff48141d575e4bfbccbae831970d02a3560f26a7",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 3,
+     "sha256": "a334a12010368aa0e8c640d7d032991ccea744c41b7fee8b38db082e4dc15657",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  },
+  {
+   "fixture": "cn_zip",
+   "sections": {
+    "specification_checks": {
+     "count": 9,
+     "sha256": "f490c847d60d7baa2dbb09149370c8f3635c041e7e92e944fe4a1dfffbaf7686",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 21,
+     "sha256": "11039952520171e748dacc46a961611d04a03a339f23b30d7a69e0f1930e30c7",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 3,
+     "sha256": "eaa0ea14dcd92a09d091e858ff48141d575e4bfbccbae831970d02a3560f26a7",
      "unregistered": [],
      "registry_order_violations": []
     },
@@ -189,6 +307,35 @@
     "claims_checks": {
      "count": 24,
      "sha256": "f8a9da5996200dac72bd9d8b29058731fec6bf8ed6cbc077c683e038b7102dd8",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "abstract_checks": {
+     "count": 4,
+     "sha256": "be30d55ea4da692bc3f1a69139806f807ebcefc416a43814a08e572b2330f25f",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "drawings_checks": {
+     "count": 2,
+     "sha256": "0ffd44f78ed9c273d10a5284a113b9b0459a1538348dd312d9f481bf70b07cb9",
+     "unregistered": [],
+     "registry_order_violations": []
+    }
+   }
+  },
+  {
+   "fixture": "tw_rejects",
+   "sections": {
+    "specification_checks": {
+     "count": 14,
+     "sha256": "3df0595986712f65d84de7ac1ebb09f519e80ece7140e4ebfaff96d3ca409ae3",
+     "unregistered": [],
+     "registry_order_violations": []
+    },
+    "claims_checks": {
+     "count": 24,
+     "sha256": "bde42d5e02eda122e96e918323f8a7fde351a18a60d3af17b84c669433a544ef",
      "unregistered": [],
      "registry_order_violations": []
     },

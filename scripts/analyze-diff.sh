@@ -1,40 +1,50 @@
 #!/usr/bin/env bash
-# S2 acceptance: re-analyse every US and EPC fixture and compare byte for byte
-# with the frozen oracle. Dependency-loop fixtures must fail with the contract
-# error. CN/TW belong to S3.
+# Re-analyse every frozen fixture and compare byte for byte with the oracle.
+#
+# Covers all four jurisdictions and both CN input formats:
+#   US / EPC / CN / TW .docx, plus CNIPA .xml and converter .zip packages.
+# The four dependency-loop fixtures must fail with the frozen contract error.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
+# Fixtures frozen as a RecursionError in the oracle (contract error, exit 3).
+error_fixtures=" cn_cycle epc_cycle tw_cycle2 us_cycle "
+
 pass=0
 fail=0
-for fixture in oracle/fixtures/*.docx; do
-  name=$(basename "$fixture" .docx)
-  case "$name" in
-    cn_*|tw_*) continue ;;
+for fixture in oracle/fixtures/*.docx oracle/fixtures/*.xml oracle/fixtures/*.zip; do
+  name=$(basename "$fixture")
+  stem="${name%%.*}"
+  case "$stem" in
+    cn_*) jur=CN ;;
+    tw_*) jur=TW ;;
+    epc_*) jur=EPC ;;
+    us_*|empty*) jur=US ;;
+    *) echo "FAIL $name: no jurisdiction mapping"; fail=$((fail+1)); continue ;;
   esac
-  if [[ "$name" == *_cycle ]]; then
-    if go run ./cmd/analyze "$fixture" >"$tmp/$name.out" 2>"$tmp/$name.err"; then
-      echo "FAIL $name: expected a contract error"
+  if [[ "$error_fixtures" == *" $stem "* ]]; then
+    if go run ./cmd/analyze -jurisdiction "$jur" "$fixture" >"$tmp/$stem.out" 2>"$tmp/$stem.err"; then
+      echo "FAIL $stem: expected a contract error"
       fail=$((fail+1))
-    elif grep -q '^PL_ERR:claim_cycle|' "$tmp/$name.out"; then
-      echo "ok   $name (frozen contract error)"
+    elif grep -q '^PL_ERR:claim_cycle|' "$tmp/$stem.out"; then
+      echo "ok   $stem (frozen contract error)"
       pass=$((pass+1))
     else
-      echo "FAIL $name: unexpected error"
-      cat "$tmp/$name.err"
+      echo "FAIL $stem: unexpected error"
+      cat "$tmp/$stem.err"
       fail=$((fail+1))
     fi
     continue
   fi
-  go run ./cmd/analyze -out "$tmp/$name.json" "$fixture"
-  if cmp -s "$tmp/$name.json" "oracle/expected/fixtures/$name.json"; then
-    echo "ok   $name (byte-identical)"
+  go run ./cmd/analyze -jurisdiction "$jur" -out "$tmp/$stem.json" "$fixture"
+  if cmp -s "$tmp/$stem.json" "oracle/expected/fixtures/$stem.json"; then
+    echo "ok   $stem (byte-identical)"
     pass=$((pass+1))
   else
-    echo "FAIL $name differs from oracle/expected/fixtures/$name.json"
+    echo "FAIL $stem differs from oracle/expected/fixtures/$stem.json"
     fail=$((fail+1))
   fi
 done

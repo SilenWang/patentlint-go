@@ -38,13 +38,22 @@ func TestOracleCoverageMatchesAuditBaseline(t *testing.T) {
 			baseline.Expected.LiveCount, baseline.Expected.DeadCount, baseline.Expected.UnregisteredCount,
 			len(live), len(dead), len(unregistered))
 	}
-	// The Go core must not emit a key the registry does not know.
+	// The Go core may only emit keys the registry knows, plus the four
+	// keys the oracle itself emits without registering (S3 runtime union).
+	// Any other unregistered key is a port bug.
+	knownUnregistered := map[string]bool{}
+	for _, key := range unregistered {
+		knownUnregistered[key] = true
+	}
 	if goEmitted, err := scanDir(filepath.Join(root, "internal"), filepath.Join(root, "cmd")); err != nil {
 		t.Fatalf("scan Go emit sites: %v", err)
 	} else {
 		for _, key := range goEmitted {
-			if _, ok := reg.Lookup(key); !ok {
-				t.Errorf("Go emits unregistered key %q", key)
+			if _, ok := reg.Lookup(key); ok {
+				continue
+			}
+			if !knownUnregistered[key] {
+				t.Errorf("Go emits unregistered key %q (not in the oracle's unregistered set)", key)
 			}
 		}
 	}

@@ -47,6 +47,10 @@ const (
 	CodeZipLimit      = "zip_limit_exceeded"
 	CodeXMLDepthLimit = "xml_depth_exceeded"
 	CodeXMLNodeLimit  = "xml_node_limit_exceeded"
+	CodeXMLNotPatent  = "xml_not_patent"
+	CodeXMLMalformed  = "xml_malformed"
+	CodeZipNoXML      = "zip_no_xml"
+	CodeZipCorrupt    = "zip_corrupt"
 )
 
 // InputError is an unsupported-input failure carrying a stable machine code.
@@ -81,6 +85,11 @@ var InputErrorMessages = map[string]string{
 		"Try re-saving it from Word.",
 	CodeXMLNodeLimit: "This document's XML has more elements than the analyzer allows. " +
 		"Try re-saving it from Word.",
+	CodeXMLNotPatent: "This XML file is not a CNIPA patent document. Export the filing XML " +
+		"from the CNIPA editor and upload that instead.",
+	CodeXMLMalformed: "This XML file could not be parsed. It may be incomplete or corrupted.",
+	CodeZipNoXML:     "No CNIPA patent XML was found in this Zip package. Upload the Zip produced by the CNIPA editor, or the .xml file directly.",
+	CodeZipCorrupt:   "This Zip file could not be opened. It may be corrupted.",
 }
 
 // Limits bounds a package read. Zero fields fall back to DefaultLimits.
@@ -112,6 +121,9 @@ func DefaultLimits() Limits {
 		MaxParagraphs: 200_000,
 	}
 }
+
+// Or fills zero fields with the production defaults.
+func (l Limits) Or() Limits { return l.or() }
 
 func (l Limits) or() Limits {
 	d := DefaultLimits()

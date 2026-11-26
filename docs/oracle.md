@@ -15,7 +15,7 @@ number changes, the oracle changed and the migration must be re-baselined.
 | python-docx | 1.2.0 |
 | snowballstemmer | 2.2.0 |
 | Go toolchain | 1.26.7 (UCD 15, matches CPython 3.12) |
-| Fixtures | 18 DOCX files, sha256 per file in `MANIFEST.json` |
+| Fixtures | 23 files (20 DOCX, 1 CNIPA XML, 1 converter ZIP, 1 XML with an internal DTD entity), sha256 per file in `MANIFEST.json` |
 
 The pydantic pin is load-bearing: 2.14.x formats `1e16` as `1e+16`, while
 2.10.5 emits `1e16`. `pixi.toml` sets `PYTHONNOUSERSITE=1` so a host-installed
@@ -40,8 +40,19 @@ appends one `\n`. Nothing else is normalized:
 | `reportdata_empty.json` | 23 top-level fields at defaults |
 | `reportdata_full.json` | every field populated, including nested rubric, ordered maps and nullable flags |
 | `float_probes.json` | 21 float encodings, including NaN/±Inf → `null` |
-| `fixtures/*.json` | 14 normalized reports (one per non-error fixture) |
+| `fixtures/*.json` | 19 normalized reports (one per non-error fixture) |
 | `case_index.json` | input/output sha256, check-item counts, rubric letter |
+
+### CNIPA ST.36 fixtures
+
+S3 adds the CN XML/ZIP routes to the frozen corpus:
+
+- `cn_xml.xml` — CNIPA filing XML (`cn-application-body`, `description`,
+  `cn-claims`, `cn-abstract`, `cn-drawings`), route `CN` + `.xml`.
+- `cn_zip.zip` — the same XML inside a converter package (`patent.xml`),
+  route `CN` + `.zip`.
+- `cn_dtd.xml` — an internal DTD entity (`<!ENTITY mark "…">`) referenced from
+  `<invention-title>`; pins the entity-expansion boundary.
 
 ### Error cases
 

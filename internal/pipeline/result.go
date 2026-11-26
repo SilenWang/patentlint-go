@@ -89,6 +89,16 @@ type Result struct {
 	EpcClaimsChecks        []contract.CheckItem
 	EpcAbstractChecks      []contract.CheckItem
 	EpcDrawingsChecks      []contract.CheckItem
+
+	// CN/TW pre-computed check lists.
+	CNSpecificationChecks []contract.CheckItem
+	CNClaimsChecks        []contract.CheckItem
+	CNAbstractChecks      []contract.CheckItem
+	CNDrawingsChecks      []contract.CheckItem
+	TWSpecificationChecks []contract.CheckItem
+	TWClaimsChecks        []contract.CheckItem
+	TWAbstractChecks      []contract.CheckItem
+	TWDrawingsChecks      []contract.CheckItem
 }
 
 // TotalClaims is independent + dependent.
@@ -99,9 +109,9 @@ func (r *Result) specificationChecks() []contract.CheckItem {
 	case contract.JurisdictionEPC:
 		return r.EpcSpecificationChecks
 	case contract.JurisdictionCN:
-		return nil
+		return r.CNSpecificationChecks
 	case contract.JurisdictionTW:
-		return nil
+		return r.TWSpecificationChecks
 	}
 	return r.usSpecificationChecks()
 }
@@ -110,8 +120,10 @@ func (r *Result) claimsChecks() []contract.CheckItem {
 	switch r.Jurisdiction {
 	case contract.JurisdictionEPC:
 		return r.EpcClaimsChecks
-	case contract.JurisdictionCN, contract.JurisdictionTW:
-		return nil
+	case contract.JurisdictionCN:
+		return r.CNClaimsChecks
+	case contract.JurisdictionTW:
+		return r.TWClaimsChecks
 	}
 	return r.usClaimsChecks()
 }
@@ -120,8 +132,10 @@ func (r *Result) abstractChecks() []contract.CheckItem {
 	switch r.Jurisdiction {
 	case contract.JurisdictionEPC:
 		return r.EpcAbstractChecks
-	case contract.JurisdictionCN, contract.JurisdictionTW:
-		return nil
+	case contract.JurisdictionCN:
+		return r.CNAbstractChecks
+	case contract.JurisdictionTW:
+		return r.TWAbstractChecks
 	}
 	return r.usAbstractChecks()
 }
@@ -130,8 +144,10 @@ func (r *Result) drawingsChecks() []contract.CheckItem {
 	switch r.Jurisdiction {
 	case contract.JurisdictionEPC:
 		return r.EpcDrawingsChecks
-	case contract.JurisdictionCN, contract.JurisdictionTW:
-		return nil
+	case contract.JurisdictionCN:
+		return r.CNDrawingsChecks
+	case contract.JurisdictionTW:
+		return r.TWDrawingsChecks
 	}
 	return r.usDrawingsChecks()
 }

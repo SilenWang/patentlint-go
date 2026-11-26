@@ -27,29 +27,9 @@ type LoadedDocument struct {
 	Document                *docx.Document
 }
 
-// invisibleChars are stripped from every paragraph before analysis.
-var invisibleChars = map[rune]string{
-	'\u200b': "",
-	'\u200c': "",
-	'\u200d': "",
-	'\ufeff': "",
-	'\u00a0': " ",
-}
-
 // NormalizeUnicode strips invisible whitespace and turns NBSP into a regular
-// space. Scope is exactly the five characters above.
-func NormalizeUnicode(text string) string {
-	var b strings.Builder
-	b.Grow(len(text))
-	for _, r := range text {
-		if dst, ok := invisibleChars[r]; ok {
-			b.WriteString(dst)
-			continue
-		}
-		b.WriteRune(r)
-	}
-	return b.String()
-}
+// space. Scope is exactly the five characters in docx_loader._INVISIBLE_CHARS.
+func NormalizeUnicode(text string) string { return parser.NormalizeUnicode(text) }
 
 // claimsHeader is the loader-level claims boundary. It is narrower than the
 // section extractor's header list ("We hereby claim: " and "Claimed are:" do

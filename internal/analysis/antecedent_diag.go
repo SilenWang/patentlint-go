@@ -100,6 +100,20 @@ func refSpan(text, referenceForm string, refOffset contract.Value) (int, int, bo
 	return start, end, true
 }
 
+// runeIndexWithin is the rune offset of the last occurrence of sub in s
+// (Python str.rfind returns code-point indices; strings.LastIndex returns a
+// byte index, which is wrong for multi-byte CJK prefixes).
+func runeIndexWithin(s, sub string) int {
+	if sub == "" {
+		return -1
+	}
+	byteIdx := pystr.RFind(pystr.Lower(s), pystr.Lower(sub))
+	if byteIdx < 0 {
+		return -1
+	}
+	return len([]rune(s[:byteIdx]))
+}
+
 // excerptAroundReference anchors the trail on the flagged reference.
 func excerptAroundReference(text, term, referenceForm string, refOffset contract.Value) (beforeCtx, afterCtx contract.Value, offset contract.Value) {
 	if text == "" || term == "" {
@@ -108,7 +122,7 @@ func excerptAroundReference(text, term, referenceForm string, refOffset contract
 	runes := []rune(text)
 	idx := -1
 	if start, _, ok := refSpan(text, referenceForm, refOffset); ok {
-		inner := pystr.RFind(pystr.Lower(referenceForm), pystr.Lower(term))
+		inner := runeIndexWithin(referenceForm, term)
 		if inner < 0 {
 			inner = maxInt(0, len([]rune(referenceForm))-len([]rune(term)))
 		}
@@ -117,7 +131,7 @@ func excerptAroundReference(text, term, referenceForm string, refOffset contract
 		refIdx := pystr.Find(pystr.Lower(text), pystr.Lower(referenceForm))
 		if refIdx >= 0 {
 			refIdx = len([]rune(text[:refIdx]))
-			inner := pystr.RFind(pystr.Lower(referenceForm), pystr.Lower(term))
+			inner := runeIndexWithin(referenceForm, term)
 			if inner < 0 {
 				inner = maxInt(0, len([]rune(referenceForm))-len([]rune(term)))
 			}

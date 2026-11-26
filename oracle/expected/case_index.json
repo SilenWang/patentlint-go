@@ -14,6 +14,15 @@
    "python_recursion_limit": 1000
   },
   {
+   "fixture": "cn_dtd.xml",
+   "jurisdiction": "CN",
+   "input_sha256": "319fc98de12e07c049cc6d6d8760938da4642a6be2fde5d4857e491f5e8bb872",
+   "outcome": "report",
+   "output_sha256": "edfc85abad9248a3fb383b6867889ef1811c4c7749b9f4a06a9b3f1f9d5f6f9c",
+   "check_items": 36,
+   "rubric_letter": "-"
+  },
+  {
    "fixture": "cn_ok.docx",
    "jurisdiction": "CN",
    "input_sha256": "1630d903526657536da228a1a5b905099c5ab798eeddbaac5d24170fe6031944",
@@ -23,6 +32,15 @@
    "rubric_letter": "A"
   },
   {
+   "fixture": "cn_rejects.docx",
+   "jurisdiction": "CN",
+   "input_sha256": "b1ae653b520c6a2e867676c7c5af32aa915e50e802cc7e8be655519ec9b5c609",
+   "outcome": "report",
+   "output_sha256": "8bc589449b973d0abdb29c7a24b964f9a7cd175cfd5874b1c411bdc25a0cb0d2",
+   "check_items": 36,
+   "rubric_letter": "A-"
+  },
+  {
    "fixture": "cn_unclear.docx",
    "jurisdiction": "CN",
    "input_sha256": "113e207e697af9ca60d27be461a4ee2bb276fee4cf2df2c828ba7bb6ab2112c5",
@@ -30,6 +48,24 @@
    "output_sha256": "d9b1aff8ffb1afd533013231dab26310b19d1d08156cd2eb95ec42fa1d4cbd1a",
    "check_items": 36,
    "rubric_letter": "-"
+  },
+  {
+   "fixture": "cn_xml.xml",
+   "jurisdiction": "CN",
+   "input_sha256": "0bab6f2a4f12b6a1e9d6a5e442f1f62235ee31a5ff500ca200e9424e0033ddee",
+   "outcome": "report",
+   "output_sha256": "a19f4b192675a5f40dee8c2a090ebc375e9fbc2923b68705038f8db671235161",
+   "check_items": 36,
+   "rubric_letter": "A-"
+  },
+  {
+   "fixture": "cn_zip.zip",
+   "jurisdiction": "CN",
+   "input_sha256": "b225f85e0600e325e94c5260e1029604bb823998755d902be57f4ebd015fd54e",
+   "outcome": "report",
+   "output_sha256": "a19f4b192675a5f40dee8c2a090ebc375e9fbc2923b68705038f8db671235161",
+   "check_items": 36,
+   "rubric_letter": "A-"
   },
   {
    "fixture": "empty.docx",
@@ -93,6 +129,15 @@
    "output_sha256": "da9c92395d5d61e0b0cde7853a688aabc3da9e0f9d11b5a86a4096c7f1dde3f4",
    "check_items": 44,
    "rubric_letter": "A"
+  },
+  {
+   "fixture": "tw_rejects.docx",
+   "jurisdiction": "TW",
+   "input_sha256": "92bbaf0aafd9887fc1f1fc93ed0dd889c12141afb62cffb62ca52728eab37adb",
+   "outcome": "report",
+   "output_sha256": "453d4871707a3446e4c1c8aab14f39e6c231bd66159602afabc389470e29a6eb",
+   "check_items": 44,
+   "rubric_letter": "-"
   },
   {
    "fixture": "us_ab.docx",

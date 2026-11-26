@@ -2,10 +2,11 @@
 
 PatentLint's analysis core, rewritten in Go and compiled to WebAssembly.
 S1 froze the Python oracle, the Pixi workspace and the contract/compatibility
-layers. **S2 adds the US and EPC analysis chains**: a DOCX reader, the
-text/parse layer and every rule for both jurisdictions, reproducing the frozen
-reports byte for byte (`pixi run analyze:diff` → 12/12). See
-`docs/s2-status.md` for the evidence and the remaining precision layers.
+layers. S2 added the US and EPC analysis chains. **S3 adds CN, TW and CNIPA
+ST.36**: 五书 / `【】` section grouping, both claim parsers, every CN/TW rule,
+the CNIPA XML/ZIP routes and eleven new frozen reports — all byte-identical to
+the oracle (`pixi run analyze:diff` → 23/23). See `docs/s3-status.md` for the
+evidence and the documented precision layers.
 
 ## Status
 
@@ -21,13 +22,17 @@ reports byte for byte (`pixi run analyze:diff` → 12/12). See
 | US chain: sections, claims, spec, §112 walkers, rubric, report | done (S2) | `pixi run analyze:diff` — 8/8 reports byte-identical + the frozen cycle error |
 | EPC chain (G1–G7) | done (S2) | `pixi run analyze:diff` — `epc_min` / `epc_xref` byte-identical, `epc_cycle` frozen contract error |
 | Check-emission coverage 341 live / 5 dead / 4 unregistered | done (S2) | `pixi run coverage`, gate in `cmd/coverage/main_test.go` |
+| CN DOCX chain: 五书 grouping, claim parser, 24+9+3+3 checks | done (S3) | `pixi run analyze:diff` — `cn_ok` / `cn_unclear` / `cn_rejects` byte-identical |
+| TW DOCX chain: `【】` grouping, symbol table, 23+14+4+2 checks | done (S3) | `pixi run analyze:diff` — `tw_ok` / `tw_rejects` byte-identical |
+| CNIPA XML / ZIP (ST.36) + unified input errors | done (S3) | `cn_xml`, `cn_zip`, `cn_dtd` byte-identical; `TestParseCNIPAXML*` |
+| Coverage reconciled with the runtime union (Go 331 emitted) | done (S3) | `pixi run coverage`, `docs/s3-status.md` |
 
 ## Quick start
 
 ```bash
 pixi install                 # Go 1.26.7, Python 3.12.7, Node 22, pinned pydantic
 pixi run test                # Go test suite (includes the oracle parity tests)
-pixi run analyze:diff        # US reports vs the frozen oracle, byte for byte
+pixi run analyze:diff        # US/EPC/CN/TW reports (docx, XML, ZIP) vs the frozen oracle
 pixi run coverage            # check-emission coverage vs the 346-key registry
 pixi run regex:harness       # 101,661-case regex matrix vs. CPython
 pixi run wasm:build          # GOOS=js GOARCH=wasm build
@@ -38,6 +43,10 @@ Analyse one document:
 
 ```bash
 pixi run go run ./cmd/analyze -jurisdiction US oracle/fixtures/us_clean.docx
+pixi run go run ./cmd/analyze -jurisdiction CN oracle/fixtures/cn_ok.docx
+pixi run go run ./cmd/analyze -jurisdiction TW oracle/fixtures/tw_ok.docx
+pixi run go run ./cmd/analyze -jurisdiction CN oracle/fixtures/cn_xml.xml
+pixi run go run ./cmd/analyze -jurisdiction CN oracle/fixtures/cn_zip.zip
 ```
 
 The oracle regeneration step needs the PolyForm-Strict wheel, which is **not**
@@ -61,10 +70,11 @@ internal/rx           regexp2 facade: Python flags, rune indices, timeout
 internal/pystr        CPython str semantics (strip/split/space classes)
 internal/docx         DOCX reader: paragraphs, tables, numbering, headers, revisions, limits
 internal/docxspike    docxgo/v2 read-only spike (paragraphs, tables, headers)
-internal/parser       sections, title, claim parsing, detection, mismatch
+internal/parser       US/EPC sections + CN 五书/TW 【】 loaders + claim parsers
+                      + CNIPA XML/ZIP (ST.36)
 internal/patent       Claim / FigureReference domain types
-internal/analysis     US rule engines + generated lexicon + D1 numerals
-internal/pipeline     loaders, US pipeline, report assembly
+internal/analysis     US/EPC/CN/TW rule engines, walkers, D1 numerals
+internal/pipeline     loaders, per-jurisdiction pipelines, report assembly
 internal/report       frozen registry + rubric scorer
 cmd/analyze           analyse a .docx -> normalized ReportData JSON
 cmd/coverage          live/dead/unregistered check-key coverage
