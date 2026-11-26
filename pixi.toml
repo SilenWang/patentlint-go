@@ -48,3 +48,12 @@ coverage = { cmd = "bash scripts/coverage.sh", description = "Report check-emiss
 "unicode:report" = { cmd = "bash scripts/unicode-report.sh", description = "Compare Go 1.26 Unicode tables with the CPython 3.12.7 oracle" }
 "order:report" = { cmd = "bash scripts/order-report.sh", description = "Report the emission-order baseline for the frozen fixtures" }
 verify = { cmd = "bash scripts/verify.sh", description = "Run the full S1 acceptance sweep" }
+"web:build" = { cmd = "bash scripts/web-build.sh", description = "Build the installable PWA: WASM core, PDF package, icons, release.json, service worker" }
+"web:icons" = { cmd = "python scripts/make-icons.py", description = "Re-render the PWA icons" }
+"web:serve" = { cmd = "python scripts/web-serve.py", description = "Serve the built PWA locally with correct MIME types" }
+"web:wasm-check" = { cmd = "node scripts/web-wasm-check.mjs", description = "Run the built WASM core in Node and compare every frozen report" }
+"web:rollback-check" = { cmd = "node scripts/web-rollback-check.mjs", description = "Prove core and PDF packages roll back independently" }
+"web:update-check" = { cmd = "node scripts/web-update-check.mjs", description = "Prove a new release activates and a broken release leaves the old one serving offline" }
+"web:inputs" = { cmd = "python scripts/gen-adversarial.py --out .tmp-web-inputs", description = "Generate the adversarial and long benchmark DOCX inputs" }
+"web:test" = { cmd = "node scripts/e2e-web.mjs", description = "Headless-Chrome evidence: offline reload, abnormal inputs, cancel, low-end bench, lazy PDF" }
+"web:evidence" = { cmd = "bash scripts/web-build.sh && node scripts/web-wasm-check.mjs && node scripts/e2e-web.mjs && node scripts/web-update-check.mjs && node scripts/web-rollback-check.mjs", description = "Build and regenerate all S4 browser evidence" }

@@ -1,0 +1,667 @@
+{
+  "release": {
+    "app": "s4.0.0",
+    "core": {
+      "bytes": 9890087,
+      "gzipBytes": 2574062,
+      "sha256": "898238031257aa3df7c8e67a173b9a33cd76759e932b1e7c9a1e56e8c7c852d2",
+      "url": "/dist/core-s4.0.0.wasm",
+      "version": "s4.0.0",
+      "wasmExec": "/dist/wasm_exec-s4.0.0.js"
+    },
+    "generatedAt": "2026-11-26T13:22:28Z",
+    "id": "s4.0.0-s4.0.0-s4.0.0-89823803-689b5a8d-1e89ba0c",
+    "pdf": {
+      "bytes": 9320,
+      "gzipBytes": 3555,
+      "sha256": "689b5a8d0e59ad8fc221e5aacc7c33b8b6f23d3bf47a1e3c42f8265e15a4ebc2",
+      "url": "/dist/pdf-report-s4.0.0.js",
+      "version": "s4.0.0"
+    },
+    "previous": null
+  },
+  "m8": {
+    "coreGzipBytes": 3145728,
+    "firstLoadBytes": 3774873.6,
+    "coldStartMs4x": 3000,
+    "analyzeCnOkMs4x": 1500,
+    "analyzeLongMs4x": 15000,
+    "repeatHeapDeltaBytes": 67108864,
+    "maxMainThreadGapMs": 500
+  },
+  "results": [
+    {
+      "name": "service worker caches shell, core and pdf",
+      "ok": true,
+      "detail": [
+        "pl-shell-s4.0.0-s4.0.0-s4.0.0-89823803-689b5a8d-1e89ba0c",
+        "pl-core-s4.0.0-s4.0.0-s4.0.0-89823803-689b5a8d-1e89ba0c",
+        "pl-pdf-s4.0.0-s4.0.0-s4.0.0-89823803-689b5a8d-1e89ba0c"
+      ]
+    },
+    {
+      "name": "core package is precached",
+      "ok": true,
+      "detail": [
+        "/dist/core-s4.0.0.wasm",
+        "/dist/wasm_exec-s4.0.0.js"
+      ]
+    },
+    {
+      "name": "pdf package is precached",
+      "ok": true,
+      "detail": [
+        "/dist/pdf-report-s4.0.0.js"
+      ]
+    },
+    {
+      "name": "UI renders a graded report",
+      "ok": true,
+      "detail": {
+        "grade": "A",
+        "score": "Score 98 / 100",
+        "sub": "cn_ok.docx · 101 ms wall time · 91 ms engine · sha256 7780086cd690",
+        "groups": [
+          "Specification",
+          "Claims",
+          "Drawings",
+          "Abstract"
+        ],
+        "all": "(36)",
+        "fix": "(0)",
+        "review": "(2)",
+        "pass": "(34)",
+        "error": null
+      }
+    },
+    {
+      "name": "cn_ok exposes all 36 checks",
+      "ok": true,
+      "detail": "(36)"
+    },
+    {
+      "name": "no upload during analysis",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "report sha matches the frozen oracle",
+      "ok": true,
+      "detail": {
+        "uiSha": "7780086cd690",
+        "oracleSha": "7780086cd690"
+      }
+    },
+    {
+      "name": "offline reload boots the app",
+      "ok": true,
+      "detail": {
+        "ready": true,
+        "build": "s4.0.0",
+        "initMs": 150,
+        "initHeapBytes": 0,
+        "release": {
+          "app": "s4.0.0",
+          "core": {
+            "bytes": 9890087,
+            "gzipBytes": 2574062,
+            "sha256": "898238031257aa3df7c8e67a173b9a33cd76759e932b1e7c9a1e56e8c7c852d2",
+            "url": "/dist/core-s4.0.0.wasm",
+            "version": "s4.0.0",
+            "wasmExec": "/dist/wasm_exec-s4.0.0.js"
+          },
+          "generatedAt": "2026-11-26T13:22:28Z",
+          "id": "s4.0.0-s4.0.0-s4.0.0-89823803-689b5a8d-1e89ba0c",
+          "pdf": {
+            "bytes": 9320,
+            "gzipBytes": 3555,
+            "sha256": "689b5a8d0e59ad8fc221e5aacc7c33b8b6f23d3bf47a1e3c42f8265e15a4ebc2",
+            "url": "/dist/pdf-report-s4.0.0.js",
+            "version": "s4.0.0"
+          },
+          "previous": null
+        },
+        "busy": false
+      }
+    },
+    {
+      "name": "offline analysis returns the oracle bytes",
+      "ok": true,
+      "detail": {
+        "sha": "7780086cd690ddda0c02fddb0bde55ee6590f09f6e19987c5a641f90a64e3fe2",
+        "want": "7780086cd690ddda0c02fddb0bde55ee6590f09f6e19987c5a641f90a64e3fe2"
+      }
+    },
+    {
+      "name": "offline state is visible",
+      "ok": true,
+      "detail": {
+        "state": "offline",
+        "label": "Offline"
+      }
+    },
+    {
+      "name": "abnormal truncated → not_word_package",
+      "ok": true,
+      "detail": {
+        "wallMs": 2,
+        "maxGapMs": 0,
+        "ok": false,
+        "code": "not_word_package",
+        "message": "This is an Office or Zip file, but not a Word document. Check that you uploaded the .docx specification.",
+        "sha": "",
+        "workerMs": 2,
+        "heapBytes": 0,
+        "pageHeapBytes": 1964485
+      }
+    },
+    {
+      "name": "abnormal truncated keeps the page responsive",
+      "ok": true,
+      "detail": "0 ms max main-thread gap"
+    },
+    {
+      "name": "abnormal encrypted → encrypted_office",
+      "ok": true,
+      "detail": {
+        "wallMs": 1,
+        "maxGapMs": 0,
+        "ok": false,
+        "code": "encrypted_office",
+        "message": "This file is password protected, so its text cannot be read. Remove the password in Word and upload it again.",
+        "sha": "",
+        "workerMs": 0,
+        "heapBytes": 0,
+        "pageHeapBytes": 2483317
+      }
+    },
+    {
+      "name": "abnormal encrypted keeps the page responsive",
+      "ok": true,
+      "detail": "0 ms max main-thread gap"
+    },
+    {
+      "name": "abnormal zip-bomb → zip_limit_exceeded",
+      "ok": true,
+      "detail": {
+        "wallMs": 1,
+        "maxGapMs": 0,
+        "ok": false,
+        "code": "zip_limit_exceeded",
+        "message": "This document expands to more data than the analyzer allows. Reduce embedded images or split the document.",
+        "sha": "",
+        "workerMs": 1,
+        "heapBytes": 0,
+        "pageHeapBytes": 2160062
+      }
+    },
+    {
+      "name": "abnormal zip-bomb keeps the page responsive",
+      "ok": true,
+      "detail": "0 ms max main-thread gap"
+    },
+    {
+      "name": "abnormal claim-cycle → claim_cycle",
+      "ok": true,
+      "detail": {
+        "wallMs": 89,
+        "maxGapMs": 50,
+        "ok": false,
+        "code": "claim_cycle",
+        "message": "The claims reference each other in a loop, so no report can be built. Break the cycle and analyze again.",
+        "sha": "",
+        "workerMs": 88,
+        "heapBytes": 0,
+        "pageHeapBytes": 2369113
+      }
+    },
+    {
+      "name": "abnormal claim-cycle keeps the page responsive",
+      "ok": true,
+      "detail": "50 ms max main-thread gap"
+    },
+    {
+      "name": "abnormal oversize → input_too_large",
+      "ok": true,
+      "detail": {
+        "wallMs": 13,
+        "ok": false,
+        "code": "input_too_large"
+      }
+    },
+    {
+      "name": "adversarial input terminates inside the 30 s bound",
+      "ok": true,
+      "detail": "25164 ms"
+    },
+    {
+      "name": "adversarial input keeps the page responsive",
+      "ok": true,
+      "detail": "50 ms max main-thread gap"
+    },
+    {
+      "name": "adversarial input returns a structured outcome",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "analyzer recovers after adversarial input",
+      "ok": true,
+      "detail": "7780086cd690ddda0c02fddb0bde55ee6590f09f6e19987c5a641f90a64e3fe2"
+    },
+    {
+      "name": "oversized slow draft hits the 30 s timeout",
+      "ok": true,
+      "detail": "timeout in 30000 ms"
+    },
+    {
+      "name": "timeout does not freeze the page",
+      "ok": true,
+      "detail": "50 ms max main-thread gap"
+    },
+    {
+      "name": "analyzer is usable after a timeout",
+      "ok": true,
+      "detail": "7780086cd690ddda0c02fddb0bde55ee6590f09f6e19987c5a641f90a64e3fe2"
+    },
+    {
+      "name": "UI shows an encrypted-document explanation",
+      "ok": true,
+      "detail": {
+        "title": "This draft could not be analyzed",
+        "body": "This file is password protected, so its text cannot be read. Remove the password in Word and upload it again.",
+        "code": "code: encrypted_office"
+      }
+    },
+    {
+      "name": "cancel button appears during a long run",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "cancel stops the run within 5 s",
+      "ok": true,
+      "detail": {
+        "code": "code: cancelled",
+        "title": "Analysis cancelled",
+        "busy": false
+      }
+    },
+    {
+      "name": "analyzer is usable after cancel",
+      "ok": true,
+      "detail": "7780086cd690ddda0c02fddb0bde55ee6590f09f6e19987c5a641f90a64e3fe2"
+    },
+    {
+      "name": "cold start under 4x throttle",
+      "ok": true,
+      "detail": "267 ms"
+    },
+    {
+      "name": "cn_ok analysis under 4x throttle",
+      "ok": true,
+      "detail": "23 ms"
+    },
+    {
+      "name": "long document under 4x throttle",
+      "ok": true,
+      "detail": "9100 ms"
+    },
+    {
+      "name": "repeated long runs do not grow the heap",
+      "ok": true,
+      "detail": "0 bytes"
+    },
+    {
+      "name": "core gzip size within budget",
+      "ok": true,
+      "detail": "2574062 bytes"
+    },
+    {
+      "name": "first-load transfer within budget",
+      "ok": true,
+      "detail": "2639603 bytes (first load), 9079 bytes (cached cold reload)"
+    },
+    {
+      "name": "no console errors during the benchmark",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "PDF package is not loaded during analysis",
+      "ok": true,
+      "detail": {
+        "requestsBefore": 0,
+        "midRequests": 0
+      }
+    },
+    {
+      "name": "PDF package loads on first export",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "PDF print view is generated locally",
+      "ok": true,
+      "detail": {
+        "version": "s4.0.0",
+        "opened": 1,
+        "htmlBytes": 13042,
+        "hasChecks": true,
+        "hasCjk": true,
+        "scriptSrc": [
+          "http://127.0.0.1:42949/dist/pdf-report-s4.0.0.js"
+        ]
+      }
+    },
+    {
+      "name": "core and pdf roll back independently",
+      "ok": true,
+      "detail": [
+        "PASS core rollback moves core to a — a",
+        "PASS core rollback leaves pdf at b — b",
+        "PASS pdf rollback moves pdf to a — a",
+        "PASS pdf rollback leaves core at b — b",
+        "PASS service worker release id tracks package versions — b-b-b-89823803-689b5a8d-1e89ba0c vs b-a-b-89823803-689b5a8d-1e89ba0c",
+        "== web:rollback-check: ok =="
+      ]
+    },
+    {
+      "name": "no uncaught console errors in the whole run",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "checks": {
+    "cacheState": {
+      "names": [
+        "pl-shell-s4.0.0-s4.0.0-s4.0.0-89823803-689b5a8d-1e89ba0c",
+        "pl-core-s4.0.0-s4.0.0-s4.0.0-89823803-689b5a8d-1e89ba0c",
+        "pl-pdf-s4.0.0-s4.0.0-s4.0.0-89823803-689b5a8d-1e89ba0c"
+      ],
+      "pl-shell-s4.0.0-s4.0.0-s4.0.0-89823803-689b5a8d-1e89ba0c": [
+        "/",
+        "/index.html",
+        "/app.js",
+        "/app.css",
+        "/worker.js",
+        "/manifest.webmanifest",
+        "/icons/icon-192.png",
+        "/icons/icon-512.png",
+        "/icons/maskable-512.png",
+        "/release.json"
+      ],
+      "pl-core-s4.0.0-s4.0.0-s4.0.0-89823803-689b5a8d-1e89ba0c": [
+        "/dist/core-s4.0.0.wasm",
+        "/dist/wasm_exec-s4.0.0.js"
+      ],
+      "pl-pdf-s4.0.0-s4.0.0-s4.0.0-89823803-689b5a8d-1e89ba0c": [
+        "/dist/pdf-report-s4.0.0.js"
+      ]
+    },
+    "ui": {
+      "grade": "A",
+      "score": "Score 98 / 100",
+      "sub": "cn_ok.docx · 101 ms wall time · 91 ms engine · sha256 7780086cd690",
+      "groups": [
+        "Specification",
+        "Claims",
+        "Drawings",
+        "Abstract"
+      ],
+      "all": "(36)",
+      "fix": "(0)",
+      "review": "(2)",
+      "pass": "(34)",
+      "error": null
+    },
+    "cancel": {
+      "visible": true,
+      "ms": 255,
+      "code": "code: cancelled",
+      "title": "Analysis cancelled",
+      "busy": false
+    },
+    "benchPage": {
+      "firstLoadMs": 1474,
+      "offlineLoadMs": 240,
+      "errors": []
+    }
+  },
+  "offline": {
+    "loadMs": 240,
+    "state": {
+      "ready": true,
+      "build": "s4.0.0",
+      "initMs": 150,
+      "initHeapBytes": 0,
+      "release": {
+        "app": "s4.0.0",
+        "core": {
+          "bytes": 9890087,
+          "gzipBytes": 2574062,
+          "sha256": "898238031257aa3df7c8e67a173b9a33cd76759e932b1e7c9a1e56e8c7c852d2",
+          "url": "/dist/core-s4.0.0.wasm",
+          "version": "s4.0.0",
+          "wasmExec": "/dist/wasm_exec-s4.0.0.js"
+        },
+        "generatedAt": "2026-11-26T13:22:28Z",
+        "id": "s4.0.0-s4.0.0-s4.0.0-89823803-689b5a8d-1e89ba0c",
+        "pdf": {
+          "bytes": 9320,
+          "gzipBytes": 3555,
+          "sha256": "689b5a8d0e59ad8fc221e5aacc7c33b8b6f23d3bf47a1e3c42f8265e15a4ebc2",
+          "url": "/dist/pdf-report-s4.0.0.js",
+          "version": "s4.0.0"
+        },
+        "previous": null
+      },
+      "busy": false
+    },
+    "run": {
+      "wallMs": 78,
+      "maxGapMs": 50,
+      "ok": true,
+      "code": null,
+      "message": null,
+      "sha": "7780086cd690ddda0c02fddb0bde55ee6590f09f6e19987c5a641f90a64e3fe2",
+      "workerMs": 78,
+      "heapBytes": 0,
+      "pageHeapBytes": 1767818
+    }
+  },
+  "abnormal": [
+    {
+      "name": "truncated",
+      "want": "not_word_package",
+      "wallMs": 2,
+      "maxGapMs": 0,
+      "ok": false,
+      "code": "not_word_package",
+      "message": "This is an Office or Zip file, but not a Word document. Check that you uploaded the .docx specification.",
+      "sha": "",
+      "workerMs": 2,
+      "heapBytes": 0,
+      "pageHeapBytes": 1964485
+    },
+    {
+      "name": "encrypted",
+      "want": "encrypted_office",
+      "wallMs": 1,
+      "maxGapMs": 0,
+      "ok": false,
+      "code": "encrypted_office",
+      "message": "This file is password protected, so its text cannot be read. Remove the password in Word and upload it again.",
+      "sha": "",
+      "workerMs": 0,
+      "heapBytes": 0,
+      "pageHeapBytes": 2483317
+    },
+    {
+      "name": "zip-bomb",
+      "want": "zip_limit_exceeded",
+      "wallMs": 1,
+      "maxGapMs": 0,
+      "ok": false,
+      "code": "zip_limit_exceeded",
+      "message": "This document expands to more data than the analyzer allows. Reduce embedded images or split the document.",
+      "sha": "",
+      "workerMs": 1,
+      "heapBytes": 0,
+      "pageHeapBytes": 2160062
+    },
+    {
+      "name": "claim-cycle",
+      "want": "claim_cycle",
+      "wallMs": 89,
+      "maxGapMs": 50,
+      "ok": false,
+      "code": "claim_cycle",
+      "message": "The claims reference each other in a loop, so no report can be built. Break the cycle and analyze again.",
+      "sha": "",
+      "workerMs": 88,
+      "heapBytes": 0,
+      "pageHeapBytes": 2369113
+    },
+    {
+      "name": "oversize",
+      "want": "input_too_large",
+      "wallMs": 13,
+      "ok": false,
+      "code": "input_too_large"
+    },
+    {
+      "name": "adversarial",
+      "want": "terminates",
+      "wallMs": 25164,
+      "maxGapMs": 50,
+      "ok": true,
+      "code": null,
+      "message": null,
+      "sha": "2b53194a7806c55b82d8296b794f5947e99fb63b7aadbf28282619ff45442eb0",
+      "workerMs": 25162,
+      "heapBytes": 0,
+      "pageHeapBytes": 4363724
+    },
+    {
+      "name": "timeout",
+      "want": "timeout",
+      "wallMs": 30000,
+      "maxGapMs": 50,
+      "ok": false,
+      "code": "timeout",
+      "message": "The analysis exceeded 30 seconds and was stopped. Very large or malformed documents can do this; the page stayed responsive.",
+      "sha": null,
+      "workerMs": null,
+      "heapBytes": null,
+      "pageHeapBytes": 1432204
+    }
+  ],
+  "bench": {
+    "cpuThrottle": 4,
+    "viewport": "412x915@2.625",
+    "coldStartMs": 267,
+    "workerInitMs": 95,
+    "cnOkMs": 23,
+    "longRuns": [
+      {
+        "wallMs": 9146,
+        "maxGapMs": 51,
+        "ok": true,
+        "code": null,
+        "message": null,
+        "sha": "f58dd619ed0f4e17427a60cc56f143c2551f2dad3e27465d88e1de1884e68c8c",
+        "workerMs": 9144,
+        "heapBytes": 0,
+        "pageHeapBytes": 2392196
+      },
+      {
+        "wallMs": 9100,
+        "maxGapMs": 51,
+        "ok": true,
+        "code": null,
+        "message": null,
+        "sha": "f58dd619ed0f4e17427a60cc56f143c2551f2dad3e27465d88e1de1884e68c8c",
+        "workerMs": 9098,
+        "heapBytes": 0,
+        "pageHeapBytes": 2494928
+      },
+      {
+        "wallMs": 8822,
+        "maxGapMs": 51,
+        "ok": true,
+        "code": null,
+        "message": null,
+        "sha": "f58dd619ed0f4e17427a60cc56f143c2551f2dad3e27465d88e1de1884e68c8c",
+        "workerMs": 8821,
+        "heapBytes": 0,
+        "pageHeapBytes": 2597032
+      }
+    ],
+    "longMs": 9100,
+    "slowMs": 30001,
+    "initialLoadBytes": 2639603,
+    "initialLoadDetail": [
+      "/index.html 2668",
+      "/app.css 3762",
+      "/app.js 8302",
+      "/manifest.webmanifest 745",
+      "/release.json 600",
+      "/icons/icon-192.png 1708",
+      "/icons/icon-192.png 1708",
+      "/worker.js 1821",
+      "/dist/wasm_exec-s4.0.0.js 4352",
+      "/dist/core-s4.0.0.wasm 2574062",
+      "/sw.js 2137",
+      "/release.json 600",
+      "/index.html 2668",
+      "/index.html 2668",
+      "/app.js 8302",
+      "/app.css 3762",
+      "/worker.js 1821",
+      "/manifest.webmanifest 745",
+      "/icons/icon-192.png 1708",
+      "/icons/icon-512.png 4722",
+      "/icons/maskable-512.png 5050",
+      "/dist/pdf-report-s4.0.0.js 3555",
+      "/sw.js 2137"
+    ],
+    "transferBytes": 9079,
+    "transferDetail": [
+      "/index.html 2668",
+      "/sw.js 2137",
+      "/sw.js 2137",
+      "/sw.js 2137"
+    ],
+    "heapDeltaBytes": 0,
+    "coreGzipBytes": 2574062,
+    "errors": []
+  },
+  "pdf": {
+    "requestsBefore": 0,
+    "midRequests": 0,
+    "after": 1,
+    "version": "s4.0.0",
+    "opened": 1,
+    "htmlBytes": 13042,
+    "hasChecks": true,
+    "hasCjk": true,
+    "scriptSrc": [
+      "http://127.0.0.1:42949/dist/pdf-report-s4.0.0.js"
+    ]
+  },
+  "rollback": {
+    "status": 0,
+    "output": [
+      "PASS core rollback moves core to a — a",
+      "PASS core rollback leaves pdf at b — b",
+      "PASS pdf rollback moves pdf to a — a",
+      "PASS pdf rollback leaves core at b — b",
+      "PASS service worker release id tracks package versions — b-b-b-89823803-689b5a8d-1e89ba0c vs b-a-b-89823803-689b5a8d-1e89ba0c",
+      "== web:rollback-check: ok =="
+    ]
+  },
+  "firstLoadMs": 1474,
+  "consoleErrors": [],
+  "failures": []
+}

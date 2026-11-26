@@ -14,3 +14,9 @@ dist/
 # Python caches from oracle tooling
 __pycache__/
 *.pyc
+
+# PWA build output (regenerate with `pixi run web:build`)
+web/dist/
+web/release.json
+web/sw.js
+.tmp-web-inputs/
