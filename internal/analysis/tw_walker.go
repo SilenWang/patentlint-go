@@ -38,14 +38,25 @@ var (
 	twClaimPrefixRe = rx.MustCompile(`^[\s\u3000]*\d+\s*[.．]\s*`)
 )
 
+// twTrailingVerbs mirrors the fixture-facing part of _TRAILING_VERB_DENYLIST.
+// 耦接 / 位於 / 固定於 are absent on purpose (the wheel keeps 耦接 as part of the
+// element name and only strips a verb when it is the final token).
+var (
+	twListIntroAfter = rx.MustCompile(`(?:包括|包含|具有|具備|具备)[：:]\s*(.+)$`)
+	twListIntroSplit = rx.MustCompile(`[；;、]|以及|和|與|与`)
+)
+
 var twTrailingVerbs = []string{
-	"連接", "連結", "耦接", "接觸", "固定", "安裝", "設置", "位於", "形成",
-	"包含", "包括", "具有", "具備", "延伸", "支撐", "驅動", "接收", "發送",
-	"輸出", "輸入", "執行", "處理", "分析", "控制", "偵測", "檢測", "計算",
-	"判斷", "決定", "產生", "提供", "儲存", "讀取", "寫入", "傳輸", "顯示",
-	"運作", "啟動", "旋轉", "移動", "滑動", "容納", "夾持", "鎖固", "焊接",
-	"為", "是",
+	"連接", "連結", "接觸", "固定", "安裝", "設置", "形成", "包含", "包括",
+	"具有", "具備", "延伸", "支撐", "驅動", "接收", "發送", "輸出", "輸入",
+	"執行", "處理", "分析", "控制", "偵測", "檢測", "計算", "判斷", "決定",
+	"產生", "提供", "儲存", "讀取", "寫入", "傳輸", "顯示", "運作", "啟動",
+	"旋轉", "移動", "滑動", "容納", "夾持", "鎖固", "焊接", "位", "為", "是",
 }
+
+// twTrailingDirections mirrors clean_noun_phrase_tw's single-character locative
+// suffixes (基板上 → 基板).
+var twTrailingDirections = []string{"上", "下", "中", "前"}
 
 // twIntroTerms returns the normalized introductions a claim contributes.
 func twIntroTerms(claim patent.Claim) []string {
@@ -85,6 +96,16 @@ func twIntroTerms(claim patent.Claim) []string {
 		keep := strings.HasPrefix(raw, "一") && !strings.HasPrefix(raw, "一種") && !strings.HasPrefix(raw, "一個")
 		add(raw, keep)
 	}
+	// Bare-noun list items after 包括：/包含： (TW drafters use both scripts).
+	if m := twListIntroAfter.Search(body); m != nil {
+		for _, part := range twListIntroSplit.Split(m.Group(1)) {
+			item := pystr.Strip(part)
+			item = strings.TrimSuffix(item, "。")
+			if cnPureCJKTerm.Match(item) {
+				add(item, false)
+			}
+		}
+	}
 	return out
 }
 
@@ -103,6 +124,19 @@ func twNormalizeTerm(text string) string {
 	for _, q := range []string{"一種", "一個", "多個", "複數個", "複數", "數個", "兩", "一"} {
 		if strings.HasPrefix(t, q) && len([]rune(t)) > len([]rune(q))+1 {
 			t = t[len(q):]
+			break
+		}
+	}
+	if cut := interiorVerbCut(t, twTrailingVerbs); cut > 0 {
+		t = string([]rune(t)[:cut])
+	}
+	for _, d := range twTrailingDirections {
+		if strings.HasSuffix(t, d) {
+			r := []rune(t)
+			next := string(r[:len(r)-len([]rune(d))])
+			if len([]rune(next)) >= 2 {
+				t = next
+			}
 			break
 		}
 	}
@@ -189,6 +223,10 @@ func CheckTWAntecedentBasis(doc *parser.TwPatentDocument) []*contract.OrderedMap
 				strings.Contains(term, "：") || strings.Contains(term, ":") {
 				continue
 			}
+			if strings.Contains(rawNoun, "申請專利範圍") || strings.Contains(rawNoun, "請求項") ||
+				strings.Contains(rawNoun, "權利要求") {
+				continue
+			}
 			if seenTerms[term] {
 				continue
 			}
@@ -207,7 +245,7 @@ func CheckTWAntecedentBasis(doc *parser.TwPatentDocument) []*contract.OrderedMap
 					}
 				}
 			}
-			if resolved != "" {
+			if resolved != "" || hasBareMention(claim.Text, term, 3) {
 				continue
 			}
 

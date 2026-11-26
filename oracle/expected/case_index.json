@@ -23,6 +23,15 @@
    "rubric_letter": "-"
   },
   {
+   "fixture": "cn_loc.docx",
+   "jurisdiction": "CN",
+   "input_sha256": "14fe1ec55752fc69ea6a3aab6f00a4c19d07ef070549827806f0b973e11f78c6",
+   "outcome": "report",
+   "output_sha256": "8035391688b7bc92ece6a0859a2bfb122d65747ffafb81e968bce8dcd0a0be62",
+   "check_items": 36,
+   "rubric_letter": "-"
+  },
+  {
    "fixture": "cn_ok.docx",
    "jurisdiction": "CN",
    "input_sha256": "1630d903526657536da228a1a5b905099c5ab798eeddbaac5d24170fe6031944",
@@ -129,6 +138,15 @@
    "error_type": "RecursionError",
    "error_message": "maximum recursion depth exceeded",
    "python_recursion_limit": 1000
+  },
+  {
+   "fixture": "tw_loc.docx",
+   "jurisdiction": "TW",
+   "input_sha256": "4c52407e9ee69607309b9f9ed343b591fad71fb4728d59460aa16c3aed7ed323",
+   "outcome": "report",
+   "output_sha256": "69ab34cb294cfcd889b1d8df13192b7f1a6022e5e80620b65f47b72ac009b717",
+   "check_items": 44,
+   "rubric_letter": "A"
   },
   {
    "fixture": "tw_ok.docx",

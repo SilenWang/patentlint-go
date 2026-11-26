@@ -26,6 +26,11 @@
    "bytes": 331
   },
   {
+   "name": "cn_loc.docx",
+   "sha256": "14fe1ec55752fc69ea6a3aab6f00a4c19d07ef070549827806f0b973e11f78c6",
+   "bytes": 37008
+  },
+  {
    "name": "cn_ok.docx",
    "sha256": "1630d903526657536da228a1a5b905099c5ab798eeddbaac5d24170fe6031944",
    "bytes": 36985
@@ -86,6 +91,11 @@
    "bytes": 37032
   },
   {
+   "name": "tw_loc.docx",
+   "sha256": "4c52407e9ee69607309b9f9ed343b591fad71fb4728d59460aa16c3aed7ed323",
+   "bytes": 37034
+  },
+  {
    "name": "tw_ok.docx",
    "sha256": "1bef963f187634b21bcd76ac68c3bd53584db710025aaee9e66a041aabd61e32",
    "bytes": 37031
@@ -144,8 +154,8 @@
  "expected": [
   {
    "path": "oracle/expected/case_index.json",
-   "sha256": "71032532363bdf3eaa32537a1f6c5c31c94be2095decbb50c3dda9f1d96c9fa9",
-   "bytes": 7841
+   "sha256": "41e035bbc84add246ac755a3dde40b35b1806264ca493f0cd13a94b844a16969",
+   "bytes": 8457
   },
   {
    "path": "oracle/expected/check_order.json",
@@ -156,6 +166,11 @@
    "path": "oracle/expected/fixtures/cn_dtd.json",
    "sha256": "edfc85abad9248a3fb383b6867889ef1811c4c7749b9f4a06a9b3f1f9d5f6f9c",
    "bytes": 10247
+  },
+  {
+   "path": "oracle/expected/fixtures/cn_loc.json",
+   "sha256": "8035391688b7bc92ece6a0859a2bfb122d65747ffafb81e968bce8dcd0a0be62",
+   "bytes": 18286
   },
   {
    "path": "oracle/expected/fixtures/cn_ok.json",
@@ -206,6 +221,11 @@
    "path": "oracle/expected/fixtures/tw_cycle.json",
    "sha256": "32b3fd0b04e5d86320c281bf5fb6881bd4742cffff8ac75c0bc26a61029fd946",
    "bytes": 13483
+  },
+  {
+   "path": "oracle/expected/fixtures/tw_loc.json",
+   "sha256": "69ab34cb294cfcd889b1d8df13192b7f1a6022e5e80620b65f47b72ac009b717",
+   "bytes": 15349
   },
   {
    "path": "oracle/expected/fixtures/tw_ok.json",

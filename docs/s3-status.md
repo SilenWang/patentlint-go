@@ -55,7 +55,7 @@ ok   us_notrans (byte-identical)
 ok   us_noxref (byte-identical)
 ok   us_self (byte-identical)
 ok   us_table (byte-identical)
-== analyze:diff: 25 passed, 0 failed ==
+== analyze:diff: 27 passed, 0 failed ==
 ```
 
 `byte-identical` is a `cmp` against `oracle/expected/fixtures/<name>.json`.
@@ -66,7 +66,7 @@ ok   us_table (byte-identical)
 The frozen oracle was refreshed from the pinned wheel
 (`a2d9d43e…`) with the S1/S2 dependency pins; the previously frozen reports
 are unchanged (`git diff oracle/expected/fixtures/` shows additions only).
-S3 adds seven report snapshots and one entity-expansion case:
+S3 adds nine report snapshots and one entity-expansion case:
 
 | Fixture | Input | What it pins |
 |---|---|---|
@@ -74,6 +74,8 @@ S3 adds seven report snapshots and one entity-expansion case:
 | `tw_rejects.docx` | TW `【】` | bare `發明名稱` header, missing claim `。`, missing title |
 | `tw_ante.docx` | TW `【】` + one un-introduced reference | `antecedentBasis.verify` tile, one `散熱模組` finding (pool 5, confidence 35 after the spec cross-check) |
 | `tw_repeat.docx` | TW `【】` + the same reference in claims 2 and 3 | per-claim dedup: two findings, one per claim |
+| `cn_loc.docx` | CN, locative/verb phrases (`设置于…上`, `位于…上`, `耦接`, `包含`, `固定于`) | term boundary, display form, confidence and finding count |
+| `tw_loc.docx` | the TW twin of the above | same, `位於`, `耦接`, `固定於` |
 | `cn_xml.xml` | CNIPA filing XML | XML section/claims/abstract/figure extraction |
 | `cn_zip.zip` | converter package | ZIP entry discovery (`patent.xml` inside) |
 | `cn_dtd.xml` | XML + internal DTD entity | entity expansion inside the XML boundary |
@@ -160,7 +162,7 @@ The 15 registered keys the Go core does not emit split **6 live + 9 dead**:
 
 | Acceptance item | Evidence |
 |---|---|
-| CN/TW/ST.36 corpus L1+L2 zero diff, no diff outside the whitelist | `pixi run analyze:diff` 25/25; no whitelist entries were added |
+| CN/TW/ST.36 corpus L1+L2 zero diff, no diff outside the whitelist | `pixi run analyze:diff` 27/27; no whitelist entries were added |
 | 4 jurisdiction routing, error copy, container magic order match Python | `cmd/analyze` routes US/EPC/CN/TW and CN `.xml`/`.zip`; `TestInferJurisdiction` / `TestAnalyseRoutesWithoutJurisdictionFlag` exercise the no-flag path; `internal/docx` `DetectContainer` + `InputErrorMessages` mirror `file_format` |
 | CN/TW claims, dependency graph, antecedent/support, symbol table and all related rules | CN antecedent + §26 第4款 support (`cn_unclear`); TW antecedent + §26 第2項 support (`tw_ante`); all 36/44 check items byte-identical |
 | Tables, revisions, numbering, XML entities and resource limits have automated tests | tables/revisions: `internal/docx` (`TestParagraphParity`, `TestResourceLimits`, `TestContainerSniffing`); numbering: `TestCNBackfillNumprClaimPrefixes`, `TestCNPresplitMidParagraphClaim` + loader parity; XML entities/limits: `TestParseCNIPAXMLInternalEntity`, `TestParseCNIPAXMLDepthLimit`, `TestParseCNIPAXMLEntityAmplification`, `TestExtractCNXMLFromZIPLimits` |
@@ -181,19 +183,28 @@ more complete than it is.
    mis-cuts can only add a `verify` D1 finding, never hide one.
 2. **CN antecedent walker depth.** Intro pool, reference capture, filters,
    confidence and the full diagnostics shape are ported (they are what
-   `cn_unclear` pins). The oracle's R32/R52/R68 bridging, 該等 contamination
-   pass and DYM Jaccard suggestions are not; residual direction is extra
-   findings.
+   `cn_unclear` and `cn_loc` pin). Reference-phrase normalisation is aligned
+   with the wheel for the common locative/verb shapes: trailing verbs
+   (`设置`/`包含`/`连接`), interior predicates (`包含存储器` → `…`), single
+   locative suffixes (`基板上` → `基板`, `基板上`/`基板上方` distinction),
+   and the rule that `耦接`/`位于`/`固定于` stay part of the element name.
+   The display `reference_form` is prefix + normalised term, and a bare
+   mention of the term inside the claim suppresses the finding (R7). Not
+   ported: R32/R52/R68 bridging, the 該等 contamination pass and DYM Jaccard
+   suggestions; residual direction there is extra findings, never hidden
+   ones.
 3. **TW antecedent walker depth.** The fixture-facing contract is ported end
    to end (pool with quantifier + bare-noun keys, prefix capture, exact /
    longest-prefix resolution, filters, symbol-table flags, per-claim dedup,
    the formal-prefix +5 in the confidence formula, diagnostics, ancestor
-   enrichment) and `tw_ante` / `tw_repeat` are byte-identical. The
-   oracle's measured rescue tiers (R7 bare-noun, R9 possessive, R32/R52
-   bridging, R61b/R61c symbol-table DYM and paren anchors, R66 predicate tails)
-   are not ported. Residual direction is extra `verify` findings, never hidden
-   ones; the `tipo_authoritative_anchor` field is emitted as `false` for the
-   same reason (no paren-anchor silencing yet).
+   enrichment) and `tw_ante` / `tw_repeat` / `tw_loc` are byte-identical. The
+   locative/verb normalisation mirrors the wheel: `位於` → `位` residual is
+   cut, `基板上` → `基板`, `耦接` and `固定於` stay part of the name, and an
+   interior predicate (`包含記憶體`) cuts the element before it. Not ported:
+   R9 possessive, R32/R52 bridging, R61b/R61c symbol-table DYM and paren
+   anchors, R66 predicate tails. Residual direction is extra `verify`
+   findings, never hidden ones; `tipo_authoritative_anchor` is emitted as
+   `false` for the same reason (no paren-anchor silencing yet).
 4. **TW specification support depth.** Five tiers (symbol table, normalized
    exact, raw exact, char window, numeral-stripped) and the inventory are
    ported; the oracle's `_normalize_for_spec_support_tw` cleaning cascade and

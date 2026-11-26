@@ -39,15 +39,30 @@ var (
 	cnTrailingSystem = rx.MustCompile(`系统$`)
 )
 
+// cnTrailingVerbs mirrors the fixture-facing part of
+// _TRAILING_VERB_DENYLIST_CN. 耦接 / 位於 / 固定於 are deliberately absent:
+// the wheel keeps them as part of the element name (clean_noun_phrase only
+// strips the trailing verb when it is final, and 耦接 is not in its list).
 var cnTrailingVerbs = []string{
 	"检查", "分析", "处理", "存储", "生成", "控制", "计算", "检测", "判断",
-	"确定", "获取", "提供", "包括", "包含", "具有", "用于", "设置", "连接",
-	"安装", "形成", "配置", "驱动", "接收", "发送", "输出", "输入", "读取",
-	"写入", "执行", "实现", "选择", "调整", "改变", "增加", "减少", "消除",
-	"避免", "抑制", "补偿", "转换", "编码", "解码", "加密", "解密", "传输",
-	"通信", "显示", "指示", "记录", "保存", "更新", "删除", "替换", "组合",
-	"分离", "支撑", "旋转", "移动", "滑动", "固定", "耦接", "连接",
+	"确定", "获取", "提供", "包括", "包含", "具有", "含有", "具备", "设有",
+	"用于", "设置", "连接", "安装", "形成", "配置", "驱动", "接收", "发送",
+	"输出", "输入", "读取", "写入", "执行", "实现", "选择", "调整", "改变",
+	"增加", "减少", "消除", "避免", "抑制", "补偿", "转换", "编码", "解码",
+	"加密", "解密", "传输", "通信", "显示", "指示", "记录", "保存", "更新",
+	"删除", "替换", "组合", "分离", "支撑", "旋转", "移动", "滑动", "运作",
+	"启动", "转动", "通过", "经由", "基于", "根据", "依据", "固定", "位",
 }
+
+// cnTrailingDirections mirrors clean_noun_phrase_cn's single-character locative
+// suffixes (基板上 → 基板). Compound forms (表面/侧面/下方/中间 …) survive.
+var cnTrailingDirections = []string{"上", "下", "中", "前", "处"}
+
+// cnVerbObjectIntro keys the object of a locative/placement verb
+// (设置于该基板上 → 基板): the wheel's intro extractor registers the element
+// even without an article.
+var cnVerbObjectIntro = rx.MustCompile(`(?:设置于|位于|安装于|固定于|贴合于|连接于)(?:该|所述|前述)?([^\s，。；：、及与和之的该将能须应皆被于以并且其而还另时在由]{2,12})`)
+var cnLeadingPreposition = []string{"于", "在", "到", "自", "由", "从", "向", "对"}
 
 // cnNormalizeTerm mirrors the fixture-facing part of normalize_reference_term_cn:
 // strip a leading reference prefix/quantifier, then trailing generic heads and
@@ -73,6 +88,23 @@ func cnNormalizeTerm(text string) string {
 		stripped := cnTrailingSystem.ReplaceAll(t, "")
 		if len([]rune(stripped)) >= 2 {
 			t = stripped
+		}
+	}
+	// Interior verb (散热模组包含存储器 → 散热模组): the wheel's
+	// clean_noun_phrase cuts at the first interior predicate and keeps the
+	// element in front of it. 耦接 / 固定於 / 位於 are not predicates here.
+	if cut := interiorVerbCut(t, cnTrailingVerbs); cut > 0 {
+		t = string([]rune(t)[:cut])
+	}
+	// A single locative suffix (基板上 → 基板); compound forms survive.
+	for _, d := range cnTrailingDirections {
+		if strings.HasSuffix(t, d) {
+			r := []rune(t)
+			next := string(r[:len(r)-len([]rune(d))])
+			if len([]rune(next)) >= 2 {
+				t = next
+			}
+			break
 		}
 	}
 	// Trailing verbs, unless the head ends in a noun-forming suffix.
@@ -107,6 +139,66 @@ func cnNormalizeTerm(text string) string {
 	return t
 }
 
+// interiorVerbCut returns the rune index at which the earliest interior verb
+// starts (0 when there is none). The verb must be followed by more text, so a
+// trailing verb stays for the trailing-verb pass.
+func interiorVerbCut(t string, verbs []string) int {
+	best := -1
+	for _, v := range verbs {
+		if v == "位" {
+			continue
+		}
+		idx := strings.Index(t, v)
+		if idx <= 0 {
+			continue
+		}
+		runeIdx := len([]rune(t[:idx]))
+		after := len([]rune(t)) - (runeIdx + len([]rune(v)))
+		if after < 1 {
+			continue
+		}
+		if best < 0 || runeIdx < best {
+			best = runeIdx
+		}
+	}
+	return best
+}
+
+// hasBareMention reports whether the term appears article-less in the claim
+// text (R7 bare-noun rescue): a multi-character noun introduced without the
+// 所述/該/前述 reference form has antecedent basis by implication. Mirrors the
+// fixture-facing part of the wheel's has_bare_noun_introduction_*.
+func hasBareMention(text, term string, minLen int) bool {
+	if term == "" || len([]rune(term)) < minLen {
+		return false
+	}
+	runes := []rune(text)
+	termRunes := []rune(term)
+	for i := 0; i+len(termRunes) <= len(runes); i++ {
+		if string(runes[i:i+len(termRunes)]) != term {
+			continue
+		}
+		prev1 := ""
+		prev2 := ""
+		if i >= 1 {
+			prev1 = string(runes[i-1])
+		}
+		if i >= 2 {
+			prev2 = string(runes[i-2 : i])
+		}
+		switch prev2 {
+		case "所述", "前述", "該等", "該些":
+			continue
+		}
+		switch prev1 {
+		case "述", "該", "该", "前":
+			continue
+		}
+		return true
+	}
+	return false
+}
+
 // cnIntros returns the normalized introductions a claim contributes to the
 // walker pool and the spec-support inventory.
 func cnIntros(claim patent.Claim) []string {
@@ -131,6 +223,13 @@ func cnIntros(claim patent.Claim) []string {
 	}
 	for _, m := range cnQuantifierIntro.FindAll(body) {
 		add(m.Group(1))
+	}
+	// Object of a locative/placement verb (设置于该基板上 → 基板): the wheel's
+	// intro extractor keys the element even without an article.
+	for _, m := range cnVerbObjectIntro.FindAll(body) {
+		// The wheel keys the locative phrase with its preposition (于该基板);
+		// spec-support later strips the preposition to get the element (基板).
+		add("于" + m.Group(1))
 	}
 	// Bare-noun list items after 包括：/包含： (e.g. "包括：处理器；以及存储器").
 	if m := cnListIntroAfter.Search(body); m != nil {
@@ -178,9 +277,6 @@ func cnAncestorChain(claim patent.Claim, claims []patent.Claim) []cnAncestor {
 	}
 	return out
 }
-
-// twFormalPrefixes is the TW-surface subset (the TW walker's prefix set).
-var twFormalPrefixes = map[string]bool{"前述": true, "所述": true, "said": true}
 
 // confidenceScore mirrors compute_confidence_score for the CJK term signals.
 // The formal-register prefixes (前述/所述/said, shared formalPrefixes) add +5.
@@ -267,10 +363,32 @@ func CheckCNAntecedentBasis(doc *parser.CnPatentDocument) []*contract.OrderedMap
 				strings.Contains(term, "：") || strings.Contains(term, ":") {
 				continue
 			}
-			if _, ok := intros[term]; ok {
+			// Claim citations survive the interior-verb cut in the raw capture
+			// (该处理器分析申请专利范围树); the wheel filters them before the
+			// cut, so the guard must look at the raw noun too.
+			if strings.Contains(rawNoun, "权利要求") || strings.Contains(rawNoun, "申请专利范围") ||
+				strings.Contains(rawNoun, "请求项") || strings.Contains(rawNoun, "权利要 求") {
 				continue
 			}
-			referenceForm := prefix + rawNoun
+			resolved := false
+			if _, ok := intros[term]; ok {
+				resolved = true
+			} else {
+				bestLen := 0
+				for intro := range intros {
+					if len([]rune(intro)) >= 2 && len([]rune(intro)) > bestLen &&
+						strings.HasPrefix(term, intro) {
+						bestLen = len([]rune(intro))
+						resolved = true
+					}
+				}
+			}
+			if resolved || hasBareMention(claim.Text, term, 4) {
+				continue
+			}
+			// The wheel's display form is prefix + normalized term (R64), not
+			// the raw capture (该基板上 → 该基板).
+			referenceForm := prefix + term
 			k := key{term, referenceForm}
 			if seen[k] {
 				continue
@@ -453,6 +571,12 @@ func CheckCNSpecSupport(doc *parser.CnPatentDocument, antecedent []*contract.Ord
 		for _, norm := range cnIntros(claim) {
 			if len([]rune(norm)) < 2 || len([]rune(norm)) > 10 {
 				continue
+			}
+			for _, prep := range cnLeadingPreposition {
+				if strings.HasPrefix(norm, prep) && len([]rune(norm)) > len([]rune(prep))+1 {
+					norm = norm[len(prep):]
+					break
+				}
 			}
 			rejected := false
 			for _, lead := range cnSpecSupportLeadingRejects {
