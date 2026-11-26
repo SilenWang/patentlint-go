@@ -76,7 +76,7 @@ corpus is still byte-identical.
 | cold start (4×, warm cache) | ≤ 3,000 ms | 286 ms | pass |
 | `cn_ok` (4×) | ≤ 1,500 ms | 24 ms | pass |
 | 600-paragraph draft (4×) | ≤ 15,000 ms | 9,251 / 8,794 / 8,933 ms | pass |
-| cancel settles | ≤ 5,000 ms | 51 ms worst main-thread gap | pass |
+| cancel settles | ≤ 5,000 ms | 254 ms | pass |
 | longest main-thread block | < 500 ms | 51 ms | pass |
 | heap growth, three long runs | < 64 MiB | 0 B (page JS heap) | pass |
 

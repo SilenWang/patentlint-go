@@ -29,8 +29,9 @@ host. This approximates a mid-range phone rather than a desktop.
 | M8.8 | Heap growth across three identical long runs | < 64 MiB | 0 B (page JS heap) | pass |
 
 The S5 release-candidate re-run measured 2,574,051 B / 2,657,559 B / 286 ms /
-24 ms / 9,251 ms / 51 ms / 51 ms / 0 B on the same profile; every row stays
-inside the gate. See `docs/evidence/s5/s4-recheck/evidence.json`.
+24 ms / 9,251 ms / 254 ms / 51 ms / 0 B on the same profile; every row stays
+inside the gate (M8.6 is the cancel-settle time, M8.7 the worst main-thread
+gap). See `docs/evidence/s5/s4-recheck/evidence.json`.
 
 Not gated, but bounded and evidenced:
 
