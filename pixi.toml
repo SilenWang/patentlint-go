@@ -51,6 +51,7 @@ verify = { cmd = "bash scripts/verify.sh", description = "Run the full S1 accept
 "web:build" = { cmd = "bash scripts/web-build.sh", description = "Build the installable PWA: WASM core, PDF package, icons, release.json, service worker" }
 "web:icons" = { cmd = "python scripts/make-icons.py", description = "Re-render the PWA icons" }
 "web:serve" = { cmd = "python scripts/web-serve.py", description = "Serve the built PWA locally with correct MIME types" }
+"web:screenshot" = { cmd = "node scripts/home-screenshot.mjs", description = "Capture the README screenshot of the built home page into docs/screenshot-home.png" }
 "web:wasm-check" = { cmd = "node scripts/web-wasm-check.mjs", description = "Run the built WASM core in Node and compare every frozen report" }
 "web:rollback-check" = { cmd = "node scripts/web-rollback-check.mjs", description = "Prove core and PDF packages roll back independently" }
 "web:update-check" = { cmd = "node scripts/web-update-check.mjs", description = "Prove a new release activates and a broken release leaves the old one serving offline" }

@@ -3,8 +3,9 @@
 PatentLint 1.0.0 is distributed under **PolyForm-Strict-1.0.0**, which
 prohibits redistribution. The Go implementation in this repository is a
 clean-room reimplementation of *behaviour* (the observable `ReportData`
-contract), not a translation of Python source, and this repository is
-**private**.
+contract), not a translation of Python source. The repository is now
+**public**: what it publishes is original Go source and derived expectations,
+never the PolyForm-Strict implementation itself.
 
 ## What is committed
 
@@ -22,9 +23,11 @@ contract), not a translation of Python source, and this repository is
 
 1. **Never** commit the wheel or the unpacked Python package. `oracle/vendor/*.whl`
    is gitignored; CI and reviewers supply the wheel through `PATENTLINT_WHEEL`.
-2. **Never** publish this repository or its contents publicly until the
-   licence path in SIL-1025 is resolved (authorisation or confirmed
-   clean-room boundary).
+2. **Never** commit or publish the wheel or the unpacked Python package.
+   `oracle/vendor/*.whl` is gitignored; CI and reviewers supply the wheel
+   through `PATENTLINT_WHEEL`. Making the repository public does not relax this:
+   PolyForm-Strict-1.0.0 permits no redistribution of the original, so the
+   boundary is the artifact, not the repository's visibility.
 3. Do not copy Python source text into Go comments beyond short quoted
    identifiers needed to document a contract (field names, status strings).
    Behaviour is specified by the oracle, not by reading implementation lines.

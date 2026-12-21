@@ -75,7 +75,8 @@ All errors are structured and leave the app usable for the next file.
 
 ## Licence
 
-This build is private and not redistributed. It is a clean-room
-reimplementation of PatentLint's observable behaviour (PolyForm-Strict-1.0.0).
-The original wheel and Python source are not included. Third-party notices are
-in `NOTICE`; the compliance boundary is in `docs/compliance.md`.
+This build is public source and redistributes none of the reference
+implementation. It is a clean-room reimplementation of PatentLint's observable
+behaviour (PolyForm-Strict-1.0.0); the original wheel and Python source are not
+included. Third-party notices are in `NOTICE`; the compliance boundary is in
+`docs/compliance.md`.

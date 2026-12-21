@@ -124,7 +124,8 @@ previous pair, and the reverse rollback is available.
 - The dual-run view is the only opt-in network path (Pyodide URL + user's
   wheel URL, if used).
 - The PolyForm-Strict wheel and Python source are never committed or published;
-  the repository stays private until the licence path in SIL-1025 is resolved.
+  making this repository public did not change that boundary (see
+  `docs/compliance.md`).
 
 ## M8 gate
 

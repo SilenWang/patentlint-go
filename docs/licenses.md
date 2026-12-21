@@ -18,8 +18,8 @@ what each class of dependency means for distribution.
 PatentLint 1.0.0 is PolyForm-Strict. The Go implementation is a clean-room
 reimplementation of observable behaviour, and the frozen oracle JSON is derived
 output used as a test fixture. `docs/compliance.md` states the boundary and the
-rules that keep it: no wheel, no Python source, private repository, oracle JSON
-reviewed first if disclosure risk changes.
+rules that keep it: no wheel, no Python source, oracle JSON reviewed first if
+disclosure risk changes.
 
 The optional browser dual run does not weaken this: the wheel is read from the
 user's disk in their own browser and is never fetched by the app on its own,
