@@ -5,6 +5,16 @@ offline-installable PWA around it. It checks a US, EPC, CN or TW patent draft
 against drafting rules entirely inside the browser tab: no account, no server,
 no file upload.
 
+> [!NOTE]
+> **This is primarily a learning project.** Both its product form — a browser
+> tool that grades a patent draft against drafting rules — and the logic behind
+> the checks are modelled on [patentlint.com](https://patentlint.com). What is
+> modelled is that product's *observable* behaviour — the reports it produces,
+> check by check, captured here as the frozen oracle. The implementation itself
+> is written from scratch against that behaviour: it contains none of the
+> reference's code, and no PolyForm-Strict wheel or Python source lives in this
+> repository or in any build of it (see [Boundaries](#boundaries)).
+
 ![The PatentLint home page: drop a draft, pick a jurisdiction, analyse locally](docs/screenshot-home.png)
 
 ## What it is
@@ -65,8 +75,9 @@ pixi task list          # every task in the workspace
 ## Boundaries
 
 - This is a clean-room reimplementation of the **observable behaviour** of
-  PatentLint 1.0.0 (PolyForm-Strict-1.0.0). It redistributes none of the
-  original implementation: the wheel
+  PatentLint 1.0.0 (PolyForm-Strict-1.0.0); its product form and the checks it
+  reports follow [patentlint.com](https://patentlint.com) (see the note above).
+  It redistributes none of the original implementation: the wheel
   (`patentlint-1.0.0-py3-none-any.whl`) and the Python source are **not** in
   this repository and are not part of any package built from it.
   `oracle/MANIFEST.json` pins the wheel's sha256 and the versions the frozen

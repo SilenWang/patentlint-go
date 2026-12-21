@@ -14,6 +14,10 @@
   quick start and a docs index; the per-stage status table it carried is
   dropped, and the evidence it summarised stays in `docs/s2-status.md` …
   `docs/s5-status.md`.
+- README gains a short note at the top: this is a learning project whose
+  product form and check logic follow [patentlint.com](https://patentlint.com),
+  with the clean-room boundary (observable behaviour modelled, no wheel, no
+  Python source) stated in the same breath.
 
 ### Added
 
