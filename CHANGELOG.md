@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- The repository is **public**. `NOTICE`, `docs/compliance.md`,
+  `docs/licenses.md`, `docs/runbook.md`, `docs/migration-limits.md`,
+  `docs/release-notes-1.0.0-rc.1.md` and the README now describe a public
+  clean-room reimplementation instead of a private one. The boundary that
+  matters is unchanged: no PolyForm-Strict wheel and no Python source are
+  committed, published or bundled.
+- README is reduced to what the project is, a home-page screenshot, the Pixi
+  quick start and a docs index; the per-stage status table it carried is
+  dropped, and the evidence it summarised stays in `docs/s2-status.md` …
+  `docs/s5-status.md`.
+
+### Added
+
+- `docs/screenshot-home.png`, captured from the built PWA home page by
+  `pixi run web:screenshot` (`scripts/home-screenshot.mjs`, headless Chrome
+  over CDP).
+
 ## 1.0.0-rc.1 — 2026-11-26
 
 First release candidate for the Go/WASM implementation, after S1–S4 passed

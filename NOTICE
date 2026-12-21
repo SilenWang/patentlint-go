@@ -1,9 +1,10 @@
 PatentLint Go/WASM — third-party notices
 ========================================
 
-This repository is a private, clean-room reimplementation of the observable
-behaviour of PatentLint 1.0.0 (PolyForm-Strict-1.0.0). It is not published and
-does not redistribute the original implementation. See docs/compliance.md.
+This repository is a public, clean-room reimplementation of the observable
+behaviour of PatentLint 1.0.0 (PolyForm-Strict-1.0.0). It redistributes none of
+the original implementation: the wheel and the Python source stay out of this
+repository and out of every package built from it. See docs/compliance.md.
 
 Bundled in the browser package
 ------------------------------

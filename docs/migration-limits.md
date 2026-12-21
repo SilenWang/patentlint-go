@@ -62,7 +62,8 @@ frozen corpus is byte-identical.
 
 ## Compliance boundary
 
-- Repository private; no wheel, no Python source, no public distribution.
+- Public source, original work only: no wheel, no Python source, no
+  redistribution of the reference implementation.
 - The oracle JSON is derived behaviour, kept as a test fixture.
 - The optional Pyodide dual run reads the wheel from the user's disk only.
 
